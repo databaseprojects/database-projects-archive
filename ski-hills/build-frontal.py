@@ -117,6 +117,11 @@ DEPTH_GRIDS = {
 # one stroke. Hills not listed skip the test.
 ZBUF_TOL = {
     "sunlight-mountain-resort": 12.0,
+    # Snowbird (job 20261130sbz). At elevation 30 the far-slope contours drew
+    # through the foreground ridges (left edge and along the bottom below the
+    # base), stacking into dark bands. Contours only; runs, lifts, camera
+    # and frame are unchanged. Not the cancelled ridge clip.
+    "snowbird": 12.0,
 }
 ZBUF_N = 2000
 # Each hill has its own tolerance, in pixels. The skyline test leaves
