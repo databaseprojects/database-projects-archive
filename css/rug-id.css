@@ -333,6 +333,111 @@
   }
 }
 
+/* Region dropdown. Same fold as the tag drop on other pages, under rk- prefixes.
+   Content stays visible until html.rk-ready. */
+
+html.rk-ready .rk-group,
+html.rk-ready .rk-group .rk-type,
+html.rk-ready #baluch-sheet {
+  display: none;
+}
+
+html.rk-ready .rk-group.rk-open {
+  display: block;
+}
+
+html.rk-ready .rk-group.rk-open .rk-type.rk-show,
+html.rk-ready .rk-group.rk-open #baluch-sheet.rk-show {
+  display: block;
+}
+
+.rk-tagfold {
+  flex: 1 0 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0.55rem 0 0;
+}
+
+.rk-tagfold[hidden] {
+  display: none;
+}
+
+.rk-tags-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  height: auto;
+  margin: 0 0 0.15rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  line-height: 0;
+  appearance: none;
+}
+
+.rk-tags-toggle:focus-visible {
+  outline: 1px solid #000;
+  outline-offset: 3px;
+}
+
+.rk-tags-toggle svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  transition: transform 0.22s ease;
+}
+
+.rk-tagfold.rk-drop-open .rk-tags-toggle svg {
+  transform: rotate(180deg);
+}
+
+.rk-tagdrop {
+  display: grid;
+  grid-template-rows: 0fr;
+  max-width: 100%;
+}
+
+.rk-tagfold.rk-drop-motion .rk-tagdrop {
+  transition: grid-template-rows 0.22s ease;
+}
+
+.rk-tagfold.rk-drop-open .rk-tagdrop {
+  grid-template-rows: 1fr;
+}
+
+.rk-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  min-height: 0;
+  max-width: 100%;
+  overflow: hidden;
+  row-gap: 0.45rem;
+}
+
+.rk-tagfold.rk-drop-open .rk-tags {
+  overflow: visible;
+  padding-top: 0.45rem;
+}
+
+.rk-tags button.vsf-tag {
+  appearance: none;
+  -webkit-appearance: none;
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rk-tagdrop,
+  .rk-tags-toggle svg {
+    transition: none;
+  }
+}
+
 /* Baluch Rugs sheet, now inside Rug ID (#baluch-sheet). The map frame reuses .vsf-lb-* from site.css. */
 
 .br-embed {
