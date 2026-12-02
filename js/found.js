@@ -1573,6 +1573,40 @@ var FP_TIME = {
     });
   }
 
+  /* Layout left edge that keeps the painted box inside the board.
+     Unrotated, unscaled prints use the same wall as before. A turned or
+     scaled print is inset by the extra its corners need. */
+  function agXLimits(b, W, pad) {
+    var sc = b.sc > 0 ? b.sc : 1;
+    var rot = b.rot ? b.rot * Math.PI / 180 : 0;
+    var extra = 0;
+    if (sc !== 1 || rot) {
+      var c = Math.abs(Math.cos(rot));
+      var s = Math.abs(Math.sin(rot));
+      var vw = (b.w * c + b.h * s) * sc;
+      extra = (vw - b.w) / 2;
+      if (!(extra > 0)) extra = 0;
+    }
+    var minX = pad + extra;
+    var maxX = Math.max(minX, W - b.w - pad - extra);
+    return { minX: minX, maxX: maxX };
+  }
+
+  function containAgX(b, W, pad, reflect) {
+    var lim = agXLimits(b, W, pad);
+    if (b.x < lim.minX) {
+      b.x = lim.minX;
+      if (!reflect) return;
+      b.vx = Math.abs(b.vx);
+      if (b.tvx != null) b.tvx = Math.abs(b.tvx);
+    } else if (b.x > lim.maxX) {
+      b.x = lim.maxX;
+      if (!reflect) return;
+      b.vx = -Math.abs(b.vx);
+      if (b.tvx != null) b.tvx = -Math.abs(b.tvx);
+    }
+  }
+
   function applyAntigravity(g, seeds, opts) {
     opts = opts || {};
     var resume = !!opts.resume;
@@ -1813,6 +1847,7 @@ var FP_TIME = {
           u = u * u * (3 - 2 * u);
           b.x = b.shufX0 + (b.shufX1 - b.shufX0) * u;
           b.y = b.shufY0 + (b.shufY1 - b.shufY0) * u;
+          containAgX(b, W, pad, false);
           b.held = true;
           b.vx = 0;
           b.vy = 0;
@@ -1835,7 +1870,12 @@ var FP_TIME = {
           }
           b.tile.style.setProperty("--fp-rot", b.rot.toFixed(2) + "deg");
         }
-        if (b.driftAt != null && ts < b.driftAt) continue;
+        if (b.driftAt != null && ts < b.driftAt) {
+          var xHold = b.x;
+          containAgX(b, W, pad, false);
+          if (b.x !== xHold) b.tile.style.setProperty("--fp-nx", b.x.toFixed(1) + "px");
+          continue;
+        }
         var th2 = tileHeight(b.tile, b.w);
         if (Math.abs(th2 - b.h) > 2) b.h = th2;
         var ramp = 1;
@@ -1850,24 +1890,15 @@ var FP_TIME = {
           b.vx = b.tvx * ramp;
           b.vy = b.tvy * ramp;
         }
-        var x0 = b.x;
         var y0 = b.y;
         b.x += b.vx * dt;
         b.y += b.vy * dt;
-        var maxXb = Math.max(pad, W - b.w - pad);
+        /* A print that begins a fraction past the wall used to be treated as
+           already off the board, so a rightward drift never bounced. Contain
+           every print, including those. */
+        containAgX(b, W, pad, true);
         var maxYb = Math.max(minY, H - b.h - pad);
-        /* Off the board already: keep that spot and drift. A hit from inside still bounces. */
-        var wasInX = x0 >= pad && x0 <= maxXb;
         var wasInY = y0 >= minY && y0 <= maxYb;
-        if (wasInX && b.x < pad) {
-          b.x = pad;
-          b.vx = Math.abs(b.vx);
-          if (b.tvx != null) b.tvx = Math.abs(b.tvx);
-        } else if (wasInX && b.x > maxXb) {
-          b.x = maxXb;
-          b.vx = -Math.abs(b.vx);
-          if (b.tvx != null) b.tvx = -Math.abs(b.tvx);
-        }
         if (wasInY && b.y < minY) {
           b.y = minY;
           b.vy = Math.abs(b.vy);
@@ -1915,12 +1946,14 @@ var FP_TIME = {
       var th = tileHeight(b.tile, b.w || tw);
       if (th > 0) b.h = th;
       var bw = b.w || tw;
-      var maxX = Math.max(pad, gw - bw - pad);
+      b.w = bw;
+      var xLim = agXLimits(b, gw, pad);
       var maxY = Math.max(minY, gh - b.h - pad);
-      var tx = pad + Math.random() * Math.max(1, maxX - pad);
+      var xSpan = Math.max(0, xLim.maxX - xLim.minX);
+      var tx = xLim.minX + Math.random() * xSpan;
       var ty = minY + Math.random() * Math.max(1, maxY - minY);
       if (Math.abs(tx - b.x) < 12 && Math.abs(ty - b.y) < 12) {
-        tx = pad + Math.random() * Math.max(1, maxX - pad);
+        tx = xLim.minX + Math.random() * xSpan;
         ty = minY + Math.random() * Math.max(1, maxY - minY);
       }
       b.shufX0 = b.x;
@@ -3144,7 +3177,8 @@ var FP_TIME = {
       };
       hi.src = src;
     }
-    showHint(lb, back ? "click to flip" : "esc to close");
+    if (back) lb.classList.add("fp-can-flip");
+    else showHint(lb, "esc to close");
     lb.addEventListener("click", function (e) {
       /* The second click of a double-click that opened the gallery. */
       if (e.detail > 1) return;
@@ -3183,7 +3217,6 @@ var FP_TIME = {
         lb._side = next;
         tile.setAttribute("data-fp-side", next);
         showFace(tile, url);
-        showHint(lb, next === "b" ? "back" : "front");
         setTimeout(function () {
           if (lb._closing) return;
           fillOpenBox(big, big);
