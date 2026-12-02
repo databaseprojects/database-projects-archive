@@ -21,7 +21,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 HTML_PATH = ROOT / "index.html"
 TAGS_PATH = ROOT / "photo-tags.json"
+CLUMPS_PATH = ROOT / "tag-clumps.json"
 OUT_PATH = ROOT / "data" / "index.v1.json"
+CLUMP_ORDER = (
+    "colour and print condition",
+    "people",
+    "animals",
+    "houses and buildings",
+    "trees",
+)
 
 THUMB = (
     "https://res.cloudinary.com/{cloud}/image/upload/f_auto/q_auto/"
@@ -178,6 +186,40 @@ def match_index(photos, key):
     return hits[0] if hits else None
 
 
+def clump_rank():
+    """Map each named tag to a clump number (1-5). Unlisted tags are 6 (leftover)."""
+    if not CLUMPS_PATH.exists():
+        return {}
+    data = json.loads(CLUMPS_PATH.read_text(encoding="utf-8"))
+    rank = {}
+    for index, name in enumerate(CLUMP_ORDER, start=1):
+        for tag in data.get(name) or []:
+            if tag and tag not in rank:
+                rank[tag] = index
+    return rank
+
+
+def sort_key(tag, rank):
+    return (rank.get(tag, 6), tag.casefold(), tag)
+
+
+def order_vocab(vocab, tgs, rank):
+    """Rebuild the tags array in clump order and remap per-photo indexes."""
+    new = sorted(vocab, key=lambda tag: sort_key(tag, rank))
+    remap = {old: i for i, old in enumerate(new)}
+    # remap by position in the old vocab
+    pos = [remap[name] for name in vocab]
+    new_tgs = []
+    for row in tgs:
+        new_tgs.append([pos[i] for i in row])
+    return new, new_tgs
+
+
+def sort_names(names):
+    """A–Z, case-insensitive, for featuredTags and tag group lists."""
+    return sorted(list(names or []), key=lambda tag: (tag.casefold(), tag))
+
+
 def tag_ids(names, vocab, vocab_at):
     ids = []
     for name in names:
@@ -279,6 +321,10 @@ def build(tags, tiles, previous=None, fetch_ar=None):
             sv[str(index)] = row["sv"]
         if row.get("loc"):
             loc[str(index)] = row["loc"]
+    rank = clump_rank()
+    vocab, tgs = order_vocab(vocab, tgs, rank)
+    featured = sort_names(tags.get("featuredTags") or [])
+    groups = [sort_names(group) for group in (tags.get("tagGroups") or [])]
     return {
         "v": 1,
         "cloud": cloud,
@@ -292,9 +338,9 @@ def build(tags, tiles, previous=None, fetch_ar=None):
         "tags": vocab,
         "sv": sv,
         "loc": loc,
-        "featuredTags": list(tags.get("featuredTags") or []),
+        "featuredTags": featured,
         "minTagCount": tags.get("minTagCount", 3),
-        "tagGroups": tags.get("tagGroups") or [],
+        "tagGroups": groups,
     }
 
 
