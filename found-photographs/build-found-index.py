@@ -209,6 +209,7 @@ def rows_from_index(previous, photos):
     rows = []
     used = set()
     sv = previous.get("sv") or {}
+    loc = previous.get("loc") or {}
     for index, key in enumerate(previous.get("key") or []):
         photo_at = match_index(photos, key)
         if photo_at is not None:
@@ -220,6 +221,7 @@ def rows_from_index(previous, photos):
             "bk": bk or "",
             "ar": ar,
             "sv": sv.get(str(index), ""),
+            "loc": loc.get(str(index)),
             "photo": photo_at,
             "old_tg": (previous.get("tg") or [None])[index] if index < len(previous.get("tg") or []) else None,
         })
@@ -260,6 +262,7 @@ def build(tags, tiles, previous=None, fetch_ar=None):
     ars = []
     tgs = []
     sv = {}
+    loc = {}
     for index, row in enumerate(rows):
         keys.append(row["key"])
         bks.append(row["bk"] or "")
@@ -274,6 +277,8 @@ def build(tags, tiles, previous=None, fetch_ar=None):
             tgs.append(tag_ids(unique_tags(photos[photo_at]), vocab, vocab_at))
         if row.get("sv"):
             sv[str(index)] = row["sv"]
+        if row.get("loc"):
+            loc[str(index)] = row["loc"]
     return {
         "v": 1,
         "cloud": cloud,
@@ -286,6 +291,7 @@ def build(tags, tiles, previous=None, fetch_ar=None):
         "tg": tgs,
         "tags": vocab,
         "sv": sv,
+        "loc": loc,
         "featuredTags": list(tags.get("featuredTags") or []),
         "minTagCount": tags.get("minTagCount", 3),
         "tagGroups": tags.get("tagGroups") or [],
@@ -305,6 +311,7 @@ def scaled_payload(index, times):
         "tg": [],
         "tags": index["tags"],
         "sv": index.get("sv") or {},
+        "loc": index.get("loc") or {},
         "featuredTags": index.get("featuredTags") or [],
         "minTagCount": index.get("minTagCount", 3),
         "tagGroups": index.get("tagGroups") or [],
