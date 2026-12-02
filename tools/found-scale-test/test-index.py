@@ -28,8 +28,8 @@ def fail(msg):
 
 
 def main():
-    if OUT.exists():
-        OUT.unlink()
+    if not OUT.exists():
+        fail("index missing")
     proc = subprocess.run([sys.executable, str(SCRIPT)], cwd=str(ROOT), capture_output=True, text=True)
     sys.stdout.write(proc.stdout)
     sys.stderr.write(proc.stderr)
@@ -38,7 +38,6 @@ def main():
     index = json.loads(OUT.read_text(encoding="utf-8"))
     tags = json.loads(TAGS.read_text(encoding="utf-8"))
     mod = load_builder()
-    tiles = mod.parse_tiles(HTML.read_text(encoding="utf-8"))
     if index["v"] != 1 or index["cloud"] != "vtyvhdpv" or index["n"] != 622:
         fail("header %s" % {k: index[k] for k in ("v", "cloud", "n")})
     if index["n"] != len(index["key"]) or index["n"] != len(index["bk"]) or index["n"] != len(index["ar"]) or index["n"] != len(index["tg"]):
@@ -58,26 +57,20 @@ def main():
         # Spaces inside strings are fine; a space after a colon is not.
         if b": " in raw or b", " in raw:
             fail("index is not minified")
-    sv_tiles = [(i, tile["sv"]) for i, tile in enumerate(tiles) if tile["sv"]]
-    if len(sv_tiles) != 1:
-        fail("expected one street view tile, found %d" % len(sv_tiles))
-    sv_at, sv_url = sv_tiles[0]
-    if index["sv"].get(str(sv_at)) != sv_url:
-        fail("street view missing at %s" % sv_at)
+    if list(index["sv"]) != ["8"] or "google.com/maps" not in index["sv"]["8"]:
+        fail("street view was not kept for photograph 8")
     missing = 0
-    for i, tile in enumerate(tiles):
-        if index["key"][i] != tile["key"] or index["bk"][i] != tile["bk"] or index["ar"][i] != tile["ar"]:
-            fail("row %d drifted from the page" % i)
-        photo_at = mod.match_index(tags["photos"], tile["key"])
+    for i, key in enumerate(index["key"]):
+        photo_at = mod.match_index(tags["photos"], key)
         if photo_at is None:
             missing += 1
             continue
         names = [index["tags"][n] for n in index["tg"][i]]
         want = mod.unique_tags(tags["photos"][photo_at])
         if names != want:
-            fail("tags for %s" % tile["key"])
+            fail("tags for %s" % key)
     if missing:
-        fail("%d tiles had no photo-tags row" % missing)
+        fail("%d rows had no photo-tags entry" % missing)
     gz = len(gzip.compress(raw, 9))
     scaled = mod.scaled_payload(index, 32)
     scaled_gz = len(gzip.compress(scaled, 9))

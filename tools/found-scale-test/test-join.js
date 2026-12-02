@@ -8,7 +8,6 @@ var path = require("path");
 var root = path.resolve(__dirname, "../..");
 var foundSrc = fs.readFileSync(path.join(root, "js/found.js"), "utf8");
 var tags = JSON.parse(fs.readFileSync(path.join(root, "found-photographs/photo-tags.json"), "utf8"));
-var html = fs.readFileSync(path.join(root, "found-photographs/index.html"), "utf8");
 
 function extractFunction(src, name) {
   var needle = "function " + name + "(";
@@ -37,25 +36,18 @@ var prelude = [
 
 var api = new Function(prelude + "\nreturn { addId: addId, idSet: idSet, entryMatches: entryMatches, tilesById: tilesById, tagTiles: tagTiles };")();
 
-function parseTiles(markup) {
-  var out = [];
-  var re = /<figure\b([^>]*)>/g;
-  var m;
-  while ((m = re.exec(markup))) {
-    var attrs = m[1];
-    function attr(name) {
-      var hit = attrs.match(new RegExp("\\b" + name + '="([^"]*)"'));
-      return hit ? hit[1] : "";
-    }
-    out.push({
-      order: +(attr("data-order") || out.length + 1),
-      front: attr("data-front"),
-      back: attr("data-back"),
+function tilesFromPhotos(photos) {
+  return photos.map(function (entry, i) {
+    var file = entry.file || "photo";
+    var back = entry.back && (entry.back.publicId || entry.back.file) || "";
+    var backName = String(back).split("/").pop();
+    return {
+      order: i + 1,
+      front: "https://res.cloudinary.com/vtyvhdpv/image/upload/f_auto,q_auto,c_limit,w_800,h_800/found-photographs/found-photographs/" + file + ".jpg",
+      back: backName ? "https://res.cloudinary.com/vtyvhdpv/image/upload/f_auto,q_auto,c_limit,w_800,h_800/found-photographs/found-photographs/" + backName + ".jpg" : "",
       src: ""
-    });
-  }
-  out.sort(function (a, b) { return a.order - b.order; });
-  return out;
+    };
+  });
 }
 
 function makeTile(rec) {
@@ -135,8 +127,8 @@ if (!/tilesById\(allTiles\(\)\)/.test(mountSrc)) {
   process.exit(1);
 }
 
-var records = parseTiles(html);
 var photos = tags.photos;
+var records = tilesFromPhotos(photos);
 if (records.length !== 622 || photos.length !== 622) {
   console.error("FAIL unexpected counts", records.length, photos.length);
   process.exit(1);
