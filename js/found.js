@@ -3178,7 +3178,6 @@ var FP_TIME = {
       hi.src = src;
     }
     if (back) lb.classList.add("fp-can-flip");
-    else showHint(lb, "esc to close");
     lb.addEventListener("click", function (e) {
       /* The second click of a double-click that opened the gallery. */
       if (e.detail > 1) return;
