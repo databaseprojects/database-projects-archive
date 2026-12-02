@@ -9,7 +9,8 @@
   var tags = document.getElementById("rk-tags");
   if (!nav || !fold || !toggle || !drop || !tags) return;
 
-  var JUMPS = { checks: true, "pile-knot-weave": true, sources: true };
+  /* In-page section anchors, not tags. They scroll and leave the filter alone. */
+  var SECTION_JUMPS = { checks: true, "pile-knot-weave": true, sources: true };
   var REGIONS = {
     turkmen: [
       { id: "amu-darya", label: "Amu Darya" },
@@ -118,7 +119,7 @@
     }
     var id = raw;
     try { id = decodeURIComponent(raw); } catch (e) {}
-    if (JUMPS[id]) {
+    if (SECTION_JUMPS[id]) {
       out.jump = true;
       out.scroll = document.getElementById(id);
       return out;
@@ -282,7 +283,7 @@
     var link = node.closest("a[href^='#']");
     if (!link || !nav.contains(link)) return;
     var id = link.getAttribute("href").slice(1);
-    if (JUMPS[id]) {
+    if (SECTION_JUMPS[id]) {
       if (current.tag) {
         e.preventDefault();
         var jumpEl = document.getElementById(id);
@@ -293,7 +294,7 @@
     if (!REGIONS[id]) return;
     e.preventDefault();
     if (current.tag === id) {
-      setOpen(!fold.classList.contains("rk-drop-open"));
+      select("", "");
       return;
     }
     select(id, "");
@@ -319,7 +320,9 @@
     if (!node || !node.closest) return;
     var btn = node.closest("button[data-rk-region]");
     if (!btn || !tags.contains(btn)) return;
-    select(current.tag, btn.getAttribute("data-rk-region"));
+    var region = btn.getAttribute("data-rk-region");
+    if (current.region === region) select(current.tag, "");
+    else select(current.tag, region);
   });
 
   tags.addEventListener("keydown", function (e) {
