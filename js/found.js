@@ -3725,6 +3725,50 @@ var FP_TIME = {
     return false;
   }
 
+  /* One pass over the tiles. Each id string from addId points at the tiles
+     that carry it, so a photo finds its print by lookup instead of scanning
+     every tile and rebuilding both id sets. */
+  function tilesById(tiles) {
+    var map = new Map();
+    var i;
+    var tile;
+    var img;
+    var set;
+    var key;
+    var bucket;
+    for (i = 0; i < tiles.length; i++) {
+      tile = tiles[i];
+      img = tile.querySelector("img");
+      set = idSet([
+        tile.getAttribute("data-front") || "",
+        tile.getAttribute("data-back") || "",
+        img ? (img.getAttribute("src") || "") : ""
+      ]);
+      for (key in set) {
+        bucket = map.get(key);
+        if (!bucket) {
+          bucket = [];
+          map.set(key, bucket);
+        }
+        bucket.push(tile);
+      }
+    }
+    return map;
+  }
+
+  function tagTiles(entry, byId) {
+    var tags = Array.isArray(entry.tags) ? entry.tags : [];
+    var entrySet = idSet([entry.publicId || "", entry.file || ""]);
+    var key;
+    var hits;
+    var i;
+    for (key in entrySet) {
+      hits = byId.get(key);
+      if (!hits) continue;
+      for (i = 0; i < hits.length; i++) hits[i]._fpTags = tags.slice();
+    }
+  }
+
   function tagButton(tag) {
     var btn = document.createElement("button");
     btn.type = "button";
@@ -4378,6 +4422,7 @@ var FP_TIME = {
     var photos = Array.isArray(data.photos) ? data.photos : [];
     var counts = {};
     photoTags = [];
+    var byId = tilesById(allTiles());
     photos.forEach(function (entry) {
       var tags = Array.isArray(entry.tags) ? entry.tags : [];
       var seen = {};
@@ -4389,10 +4434,7 @@ var FP_TIME = {
         counts[tag] = (counts[tag] || 0) + 1;
       });
       photoTags.push(list);
-      allTiles().forEach(function (tile) {
-        if (!entryMatches(entry, tile)) return;
-        tile._fpTags = tags.slice();
-      });
+      tagTiles(entry, byId);
     });
     renderBar(data.featuredTags || [], counts, data.minTagCount, data.tagGroups);
   }
