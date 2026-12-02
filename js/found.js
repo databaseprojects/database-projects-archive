@@ -116,6 +116,7 @@ var FP_TIME = {
       bk: fpIndex.bk[id] || "",
       ar: ar,
       sv: (fpIndex.sv && fpIndex.sv[String(id)]) || "",
+      loc: (fpIndex.loc && fpIndex.loc[String(id)]) || null,
       tags: names
     };
   }
@@ -3029,7 +3030,6 @@ var FP_TIME = {
     }, FP_TIME.LB_CLOSE);
   }
 
-  var FP_STREET_VIEW = "https://www.google.com/maps/@49.1640345,-123.1508345,3a,39.4y,49.79h,87.19t/data=!3m7!1e1!3m5!1sJJILwv4Qfcgqe0m6MTGuLg!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D2.8115008902333756%26panoid%3DJJILwv4Qfcgqe0m6MTGuLg%26yaw%3D49.788455987928074!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MDkyOC4wIKXMDSoASAFQAw%3D%3D";
 
   function svLatLon(src) {
     var m = String(src || "").match(/!1d(-?\d+(?:\.\d+)?)!2d(-?\d+(?:\.\d+)?)/);
@@ -3045,15 +3045,26 @@ var FP_TIME = {
     return { x: x, y: y };
   }
 
-  function mountStreetMap(lb, lat, lon) {
+  function fpLocOf(tile) {
+    var loc = tile && tile._fpLoc;
+    if (loc && isFinite(loc.lat) && isFinite(loc.lon)) return loc;
+    var pos = tile ? svLatLon(tile.getAttribute("data-sv")) : null;
+    return pos ? { lat: pos.lat, lon: pos.lon, z: 15 } : null;
+  }
+
+  function mountStreetMap(lb, loc) {
+    var lat = +loc.lat;
+    var lon = +loc.lon;
+    var z = Math.max(1, Math.min(16, Math.round(+loc.z || 15)));
+    var href = loc.sv || ("https://www.google.com/maps/search/?api=1&query=" + lat + "," + lon);
     var box = document.createElement("div");
     box.className = "vsf-lb-map";
+    box.setAttribute("data-href", href);
     box.addEventListener("click", function (e) {
       e.preventDefault();
       e.stopPropagation();
-      window.open(FP_STREET_VIEW, "_blank", "noopener,noreferrer");
+      window.open(href, "_blank", "noopener,noreferrer");
     });
-    var z = 15;
     var p = fpTileXY(lat, lon, z);
     var tx = Math.floor(p.x);
     var ty = Math.floor(p.y);
@@ -3078,10 +3089,10 @@ var FP_TIME = {
     var dot = document.createElement("button");
     dot.type = "button";
     dot.className = "vsf-lb-dot";
-    dot.setAttribute("aria-label", "click for Street View");
+    dot.setAttribute("aria-label", loc.sv ? "click for Street View" : "open in maps");
     var label = document.createElement("div");
     label.className = "vsf-lb-map-label";
-    label.textContent = "click to see present day";
+    label.textContent = loc.sv ? "click to see present day" : "open in maps";
     box.appendChild(tiles);
     box.appendChild(dot);
     box.appendChild(label);
@@ -3164,9 +3175,8 @@ var FP_TIME = {
       frame.appendChild(cue);
     }
     lb.appendChild(frame);
-    var sv = tile.getAttribute("data-sv");
-    var svPos = svLatLon(sv);
-    if (svPos) mountStreetMap(lb, svPos.lat, svPos.lon);
+    var loc = fpLocOf(tile);
+    if (loc) mountStreetMap(lb, loc);
     document.body.appendChild(lb);
     document.body.classList.add("fp-lb-lock");
     if (big.complete && big.naturalWidth) onOpenLoad();
@@ -3373,6 +3383,7 @@ var FP_TIME = {
     else tile.removeAttribute("data-back");
     if (photo.sv) tile.setAttribute("data-sv", photo.sv);
     else tile.removeAttribute("data-sv");
+    tile._fpLoc = photo.loc;
     tile.setAttribute("data-fp-side", "a");
     tile.style.setProperty("--fp-ar", String(photo.ar));
     var face = tile.querySelector("img");
