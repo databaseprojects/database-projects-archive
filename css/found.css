@@ -711,8 +711,13 @@ html.fp-item-dragging * {
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
   -webkit-user-drag: none;
   user-select: none;
-  cursor: pointer;
+  cursor: default;
   pointer-events: auto;
+}
+
+.fp-lb.fp-can-flip .fp-lb-frame > img,
+.fp-lb.fp-can-flip > img {
+  cursor: pointer;
 }
 
 .fp-lb.fp-lb-flip > .fp-lb-frame > img,
