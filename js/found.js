@@ -4903,7 +4903,7 @@ var FP_TIME = {
     return out;
   }
 
-  function renderBar(featured, counts, minTagCount, groups) {
+  function renderBar(featured, counts, minTagCount, groups, ordered) {
     var bar = document.querySelector(".fp-tags");
     if (!bar) return;
     while (bar.firstChild) bar.removeChild(bar.firstChild);
@@ -4918,23 +4918,18 @@ var FP_TIME = {
     clear.textContent = "\u00d7";
     bar.appendChild(clear);
     var seen = {};
-    var tags = [];
+    var featuredSet = {};
+    (featured || []).forEach(function (tag) { if (tag) featuredSet[tag] = true; });
+    var source = (ordered && ordered.length) ? ordered : Object.keys(counts);
+    source.forEach(function (tag) {
+      if (!tag || seen[tag]) return;
+      if (!featuredSet[tag] && (!(tag in counts) || counts[tag] < minTagCount)) return;
+      seen[tag] = true;
+      bar.appendChild(tagButton(tag));
+    });
     (featured || []).forEach(function (tag) {
       if (!tag || seen[tag]) return;
       seen[tag] = true;
-      tags.push(tag);
-    });
-    var rest = [];
-    Object.keys(counts).forEach(function (tag) {
-      if (seen[tag] || counts[tag] < minTagCount) return;
-      rest.push(tag);
-    });
-    rest.sort(function (a, b) {
-      if (counts[a] !== counts[b]) return counts[b] - counts[a];
-      return a < b ? -1 : a > b ? 1 : 0;
-    });
-    rest.forEach(function (tag) { tags.push(tag); });
-    clusterTagGroups(tags, counts, groups).forEach(function (tag) {
       bar.appendChild(tagButton(tag));
     });
   }
@@ -4966,7 +4961,7 @@ var FP_TIME = {
       if (pid == null) pid = +tile.getAttribute("data-order");
       if (photoTags[pid]) tile._fpTags = photoTags[pid].slice();
     });
-    renderBar(data.featuredTags || [], counts, data.minTagCount, data.tagGroups);
+    renderBar(data.featuredTags || [], counts, data.minTagCount, data.tagGroups, data.tags);
   }
 
   function mount(data) {
@@ -4991,7 +4986,7 @@ var FP_TIME = {
       photoTags.push(list);
       tagTiles(entry, byId);
     });
-    renderBar(data.featuredTags || [], counts, data.minTagCount, data.tagGroups);
+    renderBar(data.featuredTags || [], counts, data.minTagCount, data.tagGroups, data.tags);
   }
 
   document.addEventListener("click", function (e) {
