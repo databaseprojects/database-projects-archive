@@ -3288,6 +3288,34 @@ var FP_TIME = {
     shuffledTiles = items.slice();
   }
 
+  /* A finished tag-exit animation keeps fill:both, so scale stays 0 after
+     the tile is pooled and shown again. That paints an empty cell. */
+  function dropTagFill(tile) {
+    var anims = tile.getAnimations ? tile.getAnimations() : [];
+    var i;
+    for (i = 0; i < anims.length; i++) {
+      if (anims[i].id === "fp-tag") anims[i].cancel();
+    }
+  }
+
+  function unleaveTile(tile) {
+    dropTagFill(tile);
+    if (!tile.classList.contains("fp-tag-leave") && tile.style.position !== "fixed") return;
+    tile.classList.remove("fp-tag-leave");
+    tile.hidden = false;
+    tile.style.position = "";
+    tile.style.left = "";
+    tile.style.top = "";
+    tile.style.width = "";
+    tile.style.height = "";
+    tile.style.margin = "";
+    tile.style.maxWidth = "";
+    tile.style.pointerEvents = "";
+    tile.style.zIndex = "";
+    tile.style.transition = "";
+    tile.style.scale = "";
+  }
+
   function makeTile(id) {
     var tile = fpPool.pop();
     if (!tile) {
@@ -3299,6 +3327,8 @@ var FP_TIME = {
       img.decoding = "async";
       img.setAttribute("referrerpolicy", "no-referrer");
       tile.appendChild(img);
+    } else {
+      dropTagFill(tile);
     }
     var photo = fpPhoto(id);
     tile.className = "fp-tile";
@@ -3321,6 +3351,7 @@ var FP_TIME = {
 
   function releaseTile(tile) {
     if (!tile) return;
+    dropTagFill(tile);
     if (lazyIo) {
       try { lazyIo.unobserve(tile); } catch (e) {}
     }
@@ -3441,6 +3472,7 @@ var FP_TIME = {
     for (r = 0; r < want.length; r++) {
       var tile = fpById.get(want[r]);
       if (!tile) tile = makeTile(want[r]);
+      else unleaveTile(tile);
       tile.style.setProperty("--fp-tile-w", tw);
       g.appendChild(tile);
     }
@@ -3482,6 +3514,7 @@ var FP_TIME = {
     for (i = 0; i < ids.length; i++) {
       var tile = fpById.get(ids[i]);
       if (!tile) tile = makeTile(ids[i]);
+      else unleaveTile(tile);
       tile.style.setProperty("--fp-tile-w", tw);
       g.appendChild(tile);
     }
@@ -4170,6 +4203,7 @@ var FP_TIME = {
   }
 
   function clearLeave(tile) {
+    stopTagAnim(tile);
     tile.classList.remove("fp-tag-leave");
     tile.style.position = "";
     tile.style.left = "";
