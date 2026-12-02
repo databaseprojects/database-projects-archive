@@ -29,6 +29,14 @@ CLUMP_ORDER = (
     "animals",
     "houses and buildings",
     "trees",
+    "vehicles",
+    "plants and flowers",
+    "water",
+    "landscape, sky and weather",
+    "roads and streets",
+    "furniture and indoor objects",
+    "events, places and seasons",
+    "other",
 )
 
 THUMB = (
@@ -187,7 +195,7 @@ def match_index(photos, key):
 
 
 def clump_rank():
-    """Map each named tag to a clump number (1-5). Unlisted tags are 6 (leftover)."""
+    """Map each named tag to a clump number. Unlisted tags sort after every named clump."""
     if not CLUMPS_PATH.exists():
         return {}
     data = json.loads(CLUMPS_PATH.read_text(encoding="utf-8"))
@@ -200,7 +208,7 @@ def clump_rank():
 
 
 def sort_key(tag, rank):
-    return (rank.get(tag, 6), tag.casefold(), tag)
+    return (rank.get(tag, len(CLUMP_ORDER) + 1), tag.casefold(), tag)
 
 
 def order_vocab(vocab, tgs, rank):
