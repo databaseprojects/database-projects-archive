@@ -11,6 +11,7 @@
   }
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var ns = "http://www.w3.org/2000/svg";
+  var reflows = [];
 
   function mercX(lon) {
     return (lon + 180) / 360;
@@ -340,6 +341,11 @@
       apply(parseInt(range.value, 10) || 0, true);
     });
 
+    reflows.push(function () {
+      layout();
+      paint(false);
+    });
+
     var resizeTimer = 0;
     function schedule() {
       window.clearTimeout(resizeTimer);
@@ -392,4 +398,8 @@
 
   var nodes = document.querySelectorAll(".region-timeline[data-region]");
   for (var n = 0; n < nodes.length; n++) mount(nodes[n]);
+
+  window.rkRegionTimelineReflow = function () {
+    for (var i = 0; i < reflows.length; i++) reflows[i]();
+  };
 })();
