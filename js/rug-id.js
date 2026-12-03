@@ -10,7 +10,26 @@
   if (!nav || !fold || !toggle || !drop || !tags) return;
 
   /* In-page section anchors, not tags. They scroll and leave the filter alone. */
-  var SECTION_JUMPS = { checks: true, "pile-knot-weave": true, sources: true };
+  var SECTION_JUMPS = {
+    checks: true,
+    "pile-knot-weave": true,
+    sources: true,
+    "open-knot": true,
+    "open-pile": true,
+    "open-structure": true,
+    "open-motifs": true,
+    "open-colours": true,
+    "open-edges": true,
+    "baluch-motifs": true,
+    "baluch-knot": true,
+    "baluch-pile": true,
+    "baluch-structure": true,
+    "baluch-colours": true,
+    "baluch-edges": true,
+    "baluch-region": true,
+    "baluch-marks": true,
+    "baluch-size": true
+  };
   var REGIONS = {
     turkmen: [
       { id: "amu-darya", label: "Amu Darya" },

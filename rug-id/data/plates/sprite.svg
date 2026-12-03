@@ -1,0 +1,292 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <!--
+    One plate system. Ink #111. Structure stroke 1.35. Yarn and worn tufts 2.2.
+    Named brown weft #5c4034. Goat-hair cord #241812. Ground is the page.
+    Abrash bands keep the shades already used for that schematic.
+    Labels are Courier, 12. No scale bar: a measurement stays in the caption.
+  -->
+  <defs>
+    <symbol id="plate-back" viewBox="0 0 200 140">
+      <g fill="#111">
+        <circle cx="46" cy="36" r="2.2"/><circle cx="78" cy="34" r="2"/><circle cx="112" cy="38" r="2.4"/><circle cx="148" cy="33" r="2"/>
+        <circle cx="40" cy="62" r="2"/><circle cx="74" cy="66" r="2.3"/><circle cx="108" cy="60" r="2"/><circle cx="146" cy="64" r="2.2"/>
+        <circle cx="48" cy="92" r="2.1"/><circle cx="82" cy="88" r="2"/><circle cx="116" cy="94" r="2.4"/><circle cx="150" cy="90" r="2"/>
+      </g>
+    </symbol>
+
+    <symbol id="plate-grid" viewBox="0 0 200 140">
+      <g fill="#111">
+        <circle cx="40" cy="32" r="2"/><circle cx="72" cy="32" r="2"/><circle cx="104" cy="32" r="2"/><circle cx="136" cy="32" r="2"/><circle cx="168" cy="32" r="2"/>
+        <circle cx="40" cy="64" r="2"/><circle cx="72" cy="64" r="2"/><circle cx="104" cy="64" r="2"/><circle cx="136" cy="64" r="2"/><circle cx="168" cy="64" r="2"/>
+        <circle cx="40" cy="96" r="2"/><circle cx="72" cy="96" r="2"/><circle cx="104" cy="96" r="2"/><circle cx="136" cy="96" r="2"/><circle cx="168" cy="96" r="2"/>
+      </g>
+    </symbol>
+
+    <symbol id="plate-fringe" viewBox="0 0 180 150">
+      <g fill="none" stroke="#111" stroke-width="1.35" stroke-linecap="round">
+        <path d="M36 18v78M60 18v90M84 18v84M108 18v96M132 18v80"/>
+        <path d="M24 70h132"/>
+      </g>
+    </symbol>
+
+    <symbol id="plate-sewn" viewBox="0 0 180 150">
+      <g fill="none" stroke="#111" stroke-width="1.35" stroke-linecap="round">
+        <path d="M28 28h124v40H28z"/>
+        <path d="M36 86v36M60 86v44M84 86v38M108 86v46M132 86v34"/>
+        <path d="M28 78h124" stroke-dasharray="3 3"/>
+      </g>
+    </symbol>
+
+    <symbol id="plate-abrash" viewBox="0 0 200 120">
+      <rect x="24" y="16" width="152" height="18" fill="#6e1c1c"/>
+      <rect x="24" y="34" width="152" height="18" fill="#8a3030"/>
+      <rect x="24" y="52" width="152" height="18" fill="#6e1c1c"/>
+      <rect x="24" y="70" width="152" height="18" fill="#7a2824"/>
+    </symbol>
+
+    <symbol id="plate-corrosion" viewBox="0 0 200 120">
+      <g fill="none" stroke="#111" stroke-width="1.35" stroke-linecap="round">
+        <path d="M36 24v72M52 24v72M84 24v72M100 24v72M132 24v72M148 24v72"/>
+      </g>
+      <g fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round">
+        <path d="M68 24v48M116 24v44"/>
+      </g>
+    </symbol>
+
+    <symbol id="knot-open-left" viewBox="0 0 240 200">
+      <path d="M124 14v118c0 28 56 28 56 0V14" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M16 96H124" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round"/>
+      <rect x="48" y="28" width="18" height="108" fill="#fff" stroke="#111" stroke-width="1.35"/>
+      <rect x="142" y="28" width="18" height="108" fill="#fff" stroke="#111" stroke-width="1.35"/>
+      <g fill="#111" font-family="Courier New, Courier, monospace" font-size="12">
+        <text x="34" y="176">open</text>
+        <text x="124" y="176">wrapped</text>
+      </g>
+    </symbol>
+
+    <symbol id="structure-baluch" viewBox="0 0 280 168">
+      <g fill="none" stroke="#111" stroke-width="1.35" stroke-linecap="round">
+        <path d="M46 78c8-26 22-26 30 0"/>
+        <path d="M118 78c8-26 22-26 30 0"/>
+        <path d="M190 78c8-26 22-26 30 0"/>
+        <path d="M52 36v28M70 28v36"/>
+        <path d="M124 36v28M142 28v36"/>
+        <path d="M196 36v28M214 28v36"/>
+        <path d="M36 92h208"/>
+        <path d="M36 108h208"/>
+        <path d="M46 122c8-26 22-26 30 0"/>
+        <path d="M118 122c8-26 22-26 30 0"/>
+        <path d="M190 122c8-26 22-26 30 0"/>
+        <path d="M52 122v22M70 122v30"/>
+        <path d="M124 122v22M142 122v30"/>
+        <path d="M196 122v22M214 122v30"/>
+      </g>
+      <g fill="none" stroke="#5c4034" stroke-width="1.6" stroke-linecap="round">
+        <path d="M40 86c12 3 18-3 30 0s18 3 30 0 18-3 30 0 18 3 30 0 18-3 30 0 18 3 28 0"/>
+        <path d="M40 100c12 3 18-3 30 0s18 3 30 0 18-3 30 0 18 3 30 0 18-3 30 0 18 3 28 0"/>
+      </g>
+      <g fill="#111" font-family="Courier New, Courier, monospace" font-size="12">
+        <text x="8" y="24">pile</text>
+        <text x="8" y="74">knot</text>
+        <text x="8" y="96">weft</text>
+        <text x="248" y="104">warp</text>
+      </g>
+    </symbol>
+
+    <symbol id="motif-honeycomb" viewBox="0 0 200 150">
+      <g fill="none" stroke="#111" stroke-width="1.35" stroke-linejoin="round">
+        <path d="M40 38l22-14 22 14v24l-22 14-22-14z"/>
+        <path d="M84 38l22-14 22 14v24l-22 14-22-14z"/>
+        <path d="M128 38l22-14 22 14v24l-22 14-22-14z"/>
+        <path d="M62 76l22-14 22 14v24l-22 14-22-14z"/>
+        <path d="M106 76l22-14 22 14v24l-22 14-22-14z"/>
+        <path d="M40 114l22-14 22 14v24l-22 14-22-14z"/>
+        <path d="M84 114l22-14 22 14v24l-22 14-22-14z"/>
+        <path d="M128 114l22-14 22 14v24l-22 14-22-14z"/>
+      </g>
+    </symbol>
+
+    <symbol id="motif-octagons" viewBox="0 0 220 88">
+      <g fill="none" stroke="#111" stroke-width="1.35" stroke-linejoin="round">
+        <path d="M22 28h16l10-12h20l10 12h16v28h-16l-10 12h-20l-10-12H22z"/>
+        <path d="M102 28h16l10-12h20l10 12h16v28h-16l-10 12h-20l-10-12h-16z"/>
+      </g>
+      <path d="M86 44h16" fill="none" stroke="#111" stroke-width="1.35"/>
+    </symbol>
+
+    <symbol id="motif-niche" viewBox="0 0 160 180">
+      <path d="M28 28h104v124H28z" fill="none" stroke="#111" stroke-width="1.35"/>
+      <path d="M40 132V78c0-28 18-46 40-46s40 18 40 46v54" fill="none" stroke="#111" stroke-width="1.35"/>
+    </symbol>
+
+    <symbol id="motif-plant" viewBox="0 0 140 150">
+      <g fill="none" stroke="#111" stroke-width="1.35" stroke-linejoin="miter">
+        <path d="M70 128V36"/>
+        <path d="M70 96L40 74V96L70 112"/>
+        <path d="M70 78L104 54V78L70 96"/>
+        <path d="M70 52L48 36h22"/>
+        <path d="M70 44L96 28H74"/>
+      </g>
+    </symbol>
+
+    <symbol id="knot-symmetric" viewBox="0 0 240 200">
+      <path d="M118 18v52" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M138 18v52" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M118 70H78c-22 0-22 58 0 58h40" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M138 70h40c22 0 22 58 0 58h-40" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round"/>
+      <rect x="78" y="36" width="18" height="108" fill="#fff" stroke="#111" stroke-width="1.35"/>
+      <rect x="150" y="36" width="18" height="108" fill="#fff" stroke="#111" stroke-width="1.35"/>
+      <g fill="#111" font-family="Courier New, Courier, monospace" font-size="12">
+        <text x="78" y="178">symmetric</text>
+      </g>
+    </symbol>
+
+    <symbol id="knot-open-right" viewBox="0 0 240 200">
+      <path d="M116 14v118c0 28-56 28-56 0V14" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M116 96H224" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round"/>
+      <rect x="80" y="28" width="18" height="108" fill="#fff" stroke="#111" stroke-width="1.35"/>
+      <rect x="174" y="28" width="18" height="108" fill="#fff" stroke="#111" stroke-width="1.35"/>
+      <g fill="#111" font-family="Courier New, Courier, monospace" font-size="12">
+        <text x="62" y="176">wrapped</text>
+        <text x="174" y="176">open</text>
+      </g>
+    </symbol>
+
+    <symbol id="knot-jufti" viewBox="0 0 280 200">
+      <path d="M196 16v100c0 26 48 26 48 0V16" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M16 108H196" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round"/>
+      <rect x="36" y="32" width="14" height="108" fill="#fff" stroke="#111" stroke-width="1.35"/>
+      <rect x="78" y="32" width="14" height="108" fill="#fff" stroke="#111" stroke-width="1.35"/>
+      <rect x="120" y="32" width="14" height="108" fill="#fff" stroke="#111" stroke-width="1.35"/>
+      <rect x="196" y="32" width="14" height="108" fill="#fff" stroke="#111" stroke-width="1.35"/>
+      <g fill="#111" font-family="Courier New, Courier, monospace" font-size="12">
+        <text x="16" y="178">four warps</text>
+      </g>
+    </symbol>
+
+    <symbol id="structure-depressed" viewBox="0 0 220 140">
+      <g fill="none" stroke="#111" stroke-width="1.35" stroke-linecap="round">
+        <path d="M28 28v78M76 28v78M124 28v78M172 28v78"/>
+        <path d="M52 58v48M100 58v48M148 58v48M196 58v48"/>
+      </g>
+      <path d="M20 112h188" fill="none" stroke="#111" stroke-width="1.35"/>
+      <path d="M20 46c16 6 20-6 36 0s20 6 36 0 20-6 36 0 20 6 36 0 20-6 32 0" fill="none" stroke="#5c4034" stroke-width="1.6" stroke-linecap="round"/>
+      <g fill="#111" font-family="Courier New, Courier, monospace" font-size="12">
+        <text x="8" y="16">offset</text>
+      </g>
+    </symbol>
+
+    <symbol id="structure-wefts" viewBox="0 0 220 120">
+      <g fill="none" stroke="#111" stroke-width="1.35" stroke-linecap="round">
+        <path d="M36 16v88M68 16v88M100 16v88M132 16v88M164 16v88M196 16v88"/>
+      </g>
+      <g fill="none" stroke="#5c4034" stroke-width="1.6" stroke-linecap="round">
+        <path d="M24 48h176"/>
+        <path d="M24 68h176"/>
+      </g>
+      <g fill="#111" font-family="Courier New, Courier, monospace" font-size="12">
+        <text x="8" y="44">weft</text>
+        <text x="8" y="104">warp</text>
+      </g>
+    </symbol>
+
+    <symbol id="step-warp" viewBox="0 0 180 120">
+      <g fill="none" stroke="#111" stroke-width="1.35">
+        <path d="M24 22h132M24 98h132"/>
+        <path d="M40 22v76M64 22v76M88 22v76M112 22v76M136 22v76"/>
+      </g>
+    </symbol>
+
+    <symbol id="step-knot" viewBox="0 0 180 120">
+      <g fill="none" stroke="#111" stroke-width="1.35">
+        <path d="M50 16v88M78 16v88M110 16v88M138 16v88"/>
+      </g>
+      <path d="M78 28c-16 10-16 36 0 46h32c16-10 16-36 0-46" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M86 28v-12M102 28v-12" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="step-weft" viewBox="0 0 180 120">
+      <g fill="none" stroke="#111" stroke-width="1.35">
+        <path d="M36 16v88M64 16v88M92 16v88M120 16v88M148 16v88"/>
+      </g>
+      <path d="M24 62h136" fill="none" stroke="#5c4034" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="step-cut" viewBox="0 0 180 120">
+      <g fill="none" stroke="#111" stroke-width="1.35" stroke-linecap="round">
+        <path d="M48 70v34M72 70v34M96 70v34M120 70v34"/>
+        <path d="M40 78c10-16 18-16 28 0M88 78c10-16 18-16 28 0"/>
+      </g>
+      <path d="M28 36h124" fill="none" stroke="#111" stroke-width="1.35" stroke-dasharray="4 3"/>
+      <g fill="#111" font-family="Courier New, Courier, monospace" font-size="12">
+        <text x="28" y="28">cut</text>
+      </g>
+    </symbol>
+
+    <symbol id="layout-border" viewBox="0 0 200 160">
+      <g fill="none" stroke="#111" stroke-width="1.35">
+        <path d="M18 16h164v128H18z"/>
+        <path d="M30 28h140v104H30z"/>
+        <path d="M40 38h120v84H40z"/>
+        <path d="M54 52h92v56H54z"/>
+      </g>
+    </symbol>
+
+    <symbol id="motif-medallion" viewBox="0 0 160 160">
+      <path d="M80 28c18 0 28 10 34 22 8 4 18 14 18 30s-10 26-18 30c-6 12-16 22-34 22s-28-10-34-22c-8-4-18-14-18-30s10-26 18-30c6-12 16-22 34-22z" fill="none" stroke="#111" stroke-width="1.35"/>
+    </symbol>
+
+    <symbol id="motif-bota" viewBox="0 0 140 160">
+      <path d="M78 132c-28-8-46-36-40-68 6-34 30-48 40-52 8 22 6 44-6 58 22-8 40 8 36 32-6 22-16 30-30 30z" fill="none" stroke="#111" stroke-width="1.35" stroke-linejoin="round"/>
+    </symbol>
+
+    <symbol id="motif-lattice" viewBox="0 0 160 140">
+      <g fill="none" stroke="#111" stroke-width="1.35">
+        <path d="M20 20h120v100H20z"/>
+        <path d="M20 20l120 100M140 20L20 120M80 20v100M20 70h120"/>
+      </g>
+    </symbol>
+
+    <symbol id="edge-overcast" viewBox="0 0 140 160">
+      <path d="M70 16v128" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M48 28l44 16-44 16 44 16-44 16 44 16-44 16 44 16" fill="none" stroke="#111" stroke-width="1.35" stroke-linejoin="round"/>
+    </symbol>
+
+    <symbol id="edge-flatweave" viewBox="0 0 160 150">
+      <g fill="none" stroke="#111" stroke-width="1.35">
+        <path d="M36 16v118M60 16v118M84 16v118M108 16v118M132 16v118"/>
+        <path d="M28 48h112M28 58h112M28 68h112M28 78h112"/>
+      </g>
+    </symbol>
+
+    <symbol id="edge-braid" viewBox="0 0 160 150">
+      <g fill="none" stroke="#111" stroke-width="1.35" stroke-linecap="round">
+        <path d="M48 16v36M80 16v36M112 16v36"/>
+        <path d="M48 52c0 16 32 16 32 32s-32 16-32 32"/>
+        <path d="M112 52c0 16-32 16-32 32s32 16 32 32"/>
+        <path d="M80 52c0 18-20 22-20 40"/>
+      </g>
+    </symbol>
+
+    <symbol id="dye-natural" viewBox="0 0 200 80">
+      <text x="16" y="46" fill="#111" font-family="Courier New, Courier, monospace" font-size="12">natural</text>
+    </symbol>
+
+    <symbol id="dye-synthetic" viewBox="0 0 200 80">
+      <text x="16" y="46" fill="#111" font-family="Courier New, Courier, monospace" font-size="12">synthetic</text>
+    </symbol>
+
+    <symbol id="edge-selvedge" viewBox="0 0 180 160">
+      <g fill="none" stroke="#111" stroke-width="1.35">
+        <path d="M58 16v128"/>
+        <path d="M74 16v128"/>
+        <path d="M90 16v128"/>
+        <path d="M106 16v128"/>
+      </g>
+      <g fill="none" stroke="#241812" stroke-width="2.6" stroke-linejoin="round">
+        <rect x="46" y="48" width="72" height="18" rx="9"/>
+        <rect x="46" y="84" width="72" height="18" rx="9"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>

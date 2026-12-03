@@ -1,0 +1,121 @@
+{
+  "place": "Khorasan and Sistan, in northeastern Iran. Not in Makran, where most Baluch live.",
+  "era": ["Late 19th", "Mid-20th century"],
+  "field": [
+    {
+      "symbol": "motif-niche",
+      "viewBox": "0 0 160 180",
+      "title": "Baluch prayer niche",
+      "desc": "A rectangular field with an arch. Azadi says camel hair is sometimes woven into the niche of a Baluch prayer carpet.",
+      "caption": "Prayer niche. Camel hair, undyed, is sometimes woven into it.",
+      "source": {"title": "Azadi, Baluchistan v", "href": "https://www.iranicaonline.org/articles/baluchistan-v/"}
+    },
+    {
+      "symbol": "motif-honeycomb",
+      "viewBox": "0 0 200 150",
+      "title": "Baluch honeycomb of lozenges",
+      "desc": "Offset rows of lozenges. Azadi says repeated lozenges and medallions in offset rows often make a honeycomb, so the ground colour disappears.",
+      "caption": "Offset rows of lozenges. Azadi says this honeycomb is characteristic, and the ground colour disappears.",
+      "source": {"title": "Azadi, Baluchistan v", "href": "https://www.iranicaonline.org/articles/baluchistan-v/"}
+    },
+    {
+      "symbol": "motif-octagons",
+      "viewBox": "0 0 220 88",
+      "title": "Baluch octagons in a row",
+      "desc": "Two octagons in a row. Azadi names rectangles, hexagons, and octagons as usual Baluch ornaments, in regular or offset rows.",
+      "caption": "Octagons, with rectangles and hexagons, in a row. Rows may be regular or offset.",
+      "source": {"title": "Azadi, Baluchistan v", "href": "https://www.iranicaonline.org/articles/baluchistan-v/"}
+    },
+    {
+      "symbol": "motif-plant",
+      "viewBox": "0 0 140 150",
+      "title": "Angular Baluch plant form",
+      "desc": "An angular stem with hooked arms. Azadi says Baluch plant motifs are rendered angular and geometric, and that the motif names are not well known.",
+      "caption": "Plant forms, drawn angular. Azadi gives no motif name for them.",
+      "source": {"title": "Azadi, Baluchistan v", "href": "https://www.iranicaonline.org/articles/baluchistan-v/"}
+    }
+  ],
+  "fieldGaps": [
+    {
+      "label": "Border",
+      "why": "Azadi does not describe a main stripe and guard stripes for this type."
+    },
+    {
+      "label": "Striped cane",
+      "why": "The guide names striped cane designs and does not describe the drawing. Azadi does not name them."
+    }
+  ],
+  "knot": {
+    "symbol": "knot-open-left",
+    "viewBox": "0 0 240 200",
+    "title": "Baluch asymmetrical knot open to the left",
+    "desc": "The yarn wraps the right warp and passes behind the left, so the open side faces left. Azadi says every Baluch carpet in his account uses the asymmetrical knot, the Persian or Senna knot, open to the left.",
+    "caption": "Asymmetrical knot, open to the left, on every Baluch carpet in this account. The open side faces left.",
+    "source": {"title": "Azadi, Baluchistan v", "href": "https://www.iranicaonline.org/articles/baluchistan-v/"}
+  },
+  "knotGaps": [],
+  "pile": {
+    "symbol": "structure-baluch",
+    "viewBox": "0 0 280 168",
+    "title": "Baluch pile and two wefts",
+    "desc": "Pile ends stand up from knots on the warps, with two sinuous brown weft shoots between the rows. Azadi says the pile is two-ply wool, loosely twisted, and the usual weft is two sinuous brown or dark-brown shoots.",
+    "caption": "Pile of two-ply wool, loosely twisted. The ends stand up from the knots.",
+    "source": {"title": "Azadi, Baluchistan v", "href": "https://www.iranicaonline.org/articles/baluchistan-v/"}
+  },
+  "pileGaps": [
+    {
+      "label": "Pile height",
+      "why": "Azadi describes the pile yarn and does not give a height."
+    }
+  ],
+  "structure": {
+    "symbol": "structure-baluch",
+    "viewBox": "0 0 280 168",
+    "title": "Baluch warps and two sinuous wefts",
+    "desc": "The same cross-section. Azadi says traditional warps are light two-ply wool, Z-spun and S-twisted, cotton in newer pieces, and the usual weft is two sinuous brown or dark-brown shoots.",
+    "caption": "Two sinuous brown or dark-brown weft shoots. Traditional warps are light two-ply wool, Z-spun and S-twisted. Cotton in newer pieces.",
+    "source": {"title": "Azadi, Baluchistan v", "href": "https://www.iranicaonline.org/articles/baluchistan-v/"}
+  },
+  "structureGaps": [
+    {
+      "label": "Taut weft",
+      "why": "Azadi says a taut first weft, which offsets the warp levels, is rare, as in some Kurd Baluch. The usual two sinuous shoots are the drawing above. The taut weft is not drawn."
+    }
+  ],
+  "coloursCaption": "The chips stand in for the guide’s names: navy, aubergine, rust, brown, ivory, and camel. They are not measured. Azadi names dark blue, dark brownish red, dark brown, ivory, and undyed camel hair in the niche.",
+  "colourGaps": [],
+  "edge": {
+    "symbol": "edge-selvedge",
+    "viewBox": "0 0 180 160",
+    "title": "Baluch double-corded goat-hair selvedge",
+    "desc": "Two cords across four warps. Azadi says the usual selvedge passes supplementary wefts over and under groups of four or more warps, two, three, or four times, in dark brown or black goat hair, up to 2 centimetres wide. This drawing is the double cord, two passes.",
+    "caption": "Goat hair, dark brown or black, up to 2 centimetres wide. Shown as two passes over four warps, the double cord. Three and four passes are usual too.",
+    "source": {"title": "Azadi, Baluchistan v", "href": "https://www.iranicaonline.org/articles/baluchistan-v/"}
+  },
+  "edgeGaps": [
+    {
+      "label": "Flatwoven end",
+      "why": "The guide names original flatwoven ends and does not describe the weave. Azadi does not describe the end."
+    },
+    {
+      "label": "Braided selvedge",
+      "why": "Azadi says a rare selvedge is worked as a braid with supplementary wefts, and does not describe the braid."
+    },
+    {
+      "label": "Triple cord",
+      "why": "Azadi says three and four passes are usual as well. The drawing above is the double cord only."
+    }
+  ],
+  "sizeGap": {
+    "label": "Size",
+    "why": "Azadi does not give a standard outline. The sheet’s several sizes are not one shape."
+  },
+  "flags": [
+    "Dull, dry wool",
+    "Corroded dark areas turned to holes",
+    "Chemical wash on modern Afghan Baluch"
+  ],
+  "marks": "Azadi’s marks for this type are the open-left knot, the two sinuous brown wefts, and the goat-hair selvedge.",
+  "mapCaption": "No source gives a centre, so the map has no dot and no printed coordinate. The frame is the eastern Iran and Afghanistan border.",
+  "timeline": "baluch"
+}
