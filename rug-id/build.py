@@ -13,10 +13,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
+from draw.write import emit  # noqa: E402
 from templates.page import render  # noqa: E402
 
 
 def main():
+    emit()
     page = json.loads((ROOT / "data" / "page.json").read_text(encoding="utf-8"))
     rugs = json.loads((ROOT / "data" / "rugs.json").read_text(encoding="utf-8"))
     html = render(page, rugs)

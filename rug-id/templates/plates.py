@@ -13,6 +13,19 @@ ROOT = Path(__file__).resolve().parents[1]
 SPRITE = ROOT / "data" / "plates" / "sprite.svg"
 
 _seq = 0
+_fig = 0
+
+
+def reset_figures():
+    global _seq, _fig
+    _seq = 0
+    _fig = 0
+
+
+def _next_fig():
+    global _fig
+    _fig += 1
+    return _fig
 
 
 def sprite_markup():
@@ -92,9 +105,8 @@ def figure(body, caption, marked=False, source=None):
     mark = '<span class="rk-this">This rug</span>' if marked else ""
     text = esc(caption) if caption else ""
     src = _sources(source)
-    if not text and not src and not mark:
-        return f'<figure class="{css}">{body}</figure>'
-    return f'<figure class="{css}">{body}<figcaption class="rk-cap">{mark}{text}{src}</figcaption></figure>'
+    num = f'<span class="rk-num">{_next_fig()}</span>'
+    return f'<figure class="{css}">{body}<figcaption class="rk-cap">{num}{mark}{text}{src}</figcaption></figure>'
 
 
 def drawn(item, marked=False):
