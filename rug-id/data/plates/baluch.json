@@ -3,46 +3,54 @@
   "era": ["Late 19th", "Mid-20th century"],
   "field": [
     {
-      "symbol": "motif-niche",
-      "viewBox": "0 0 160 180",
-      "title": "Baluch prayer niche",
-      "desc": "A rectangular field with an arch. Azadi says camel hair is sometimes woven into the niche of a Baluch prayer carpet.",
-      "caption": "Prayer niche. Camel hair, undyed, is sometimes woven into it.",
-      "source": {"title": "Azadi, Baluchistan v", "href": "https://www.iranicaonline.org/articles/baluchistan-v/"}
+      "symbol": "baluch-beast",
+      "viewBox": "0 0 200 180",
+      "title": "Baluch zoomorphic medallion",
+      "desc": "A diamond with four legs, a row of four lozenges inside, and a small tree growing from them.",
+      "caption": "Two large red medallions with legs. Each holds a row of four joined lozenges, and a small tree grows from that row toward the centre.",
+      "source": {"title": "V&A T.172-1937", "href": "https://collections.vam.ac.uk/item/O168416/"}
     },
     {
-      "symbol": "motif-honeycomb",
-      "viewBox": "0 0 200 150",
-      "title": "Baluch honeycomb of lozenges",
-      "desc": "Offset rows of lozenges. Azadi says repeated lozenges and medallions in offset rows often make a honeycomb, so the ground colour disappears.",
-      "caption": "Offset rows of lozenges. Azadi says this honeycomb is characteristic, and the ground colour disappears.",
-      "source": {"title": "Azadi, Baluchistan v", "href": "https://www.iranicaonline.org/articles/baluchistan-v/"}
+      "symbol": "baluch-star",
+      "viewBox": "0 0 200 180",
+      "title": "Baluch star medallion",
+      "desc": "An irregular medallion with an eight-point star and four small octagons.",
+      "caption": "The smaller central medallion: an eight-point star surrounded by quartered hexagons and angular leaves.",
+      "source": {"title": "V&A T.172-1937", "href": "https://collections.vam.ac.uk/item/O168416/"}
     },
     {
-      "symbol": "motif-octagons",
-      "viewBox": "0 0 220 88",
-      "title": "Baluch octagons in a row",
-      "desc": "Two octagons in a row. Azadi names rectangles, hexagons, and octagons as usual Baluch ornaments, in regular or offset rows.",
-      "caption": "Octagons, with rectangles and hexagons, in a row. Rows may be regular or offset.",
-      "source": {"title": "Azadi, Baluchistan v", "href": "https://www.iranicaonline.org/articles/baluchistan-v/"}
+      "symbol": "baluch-x",
+      "viewBox": "0 0 160 120",
+      "title": "Baluch hooked X",
+      "desc": "A hooked X, the field-edge motif reduced to its full shape.",
+      "caption": "Broad hooked X motifs inside the reciprocal trefoil at the edge of the field.",
+      "source": {"title": "V&A T.172-1937", "href": "https://collections.vam.ac.uk/item/O168416/"}
     },
     {
-      "symbol": "motif-plant",
-      "viewBox": "0 0 140 150",
-      "title": "Angular Baluch plant form",
-      "desc": "An angular stem with hooked arms. Azadi says Baluch plant motifs are rendered angular and geometric, and that the motif names are not well known.",
-      "caption": "Plant forms, drawn angular. Azadi gives no motif name for them.",
-      "source": {"title": "Azadi, Baluchistan v", "href": "https://www.iranicaonline.org/articles/baluchistan-v/"}
+      "symbol": "baluch-lattice",
+      "viewBox": "0 0 200 170",
+      "title": "Baluch octagons and rosettes",
+      "desc": "Octagons and rosettes in alternation, with a small diamond in the spaces.",
+      "caption": "Sixteen bands of octagons with red centres and stylised rosettes. A small diamond sits in every space.",
+      "source": {"title": "V&A T.335-1982", "href": "https://collections.vam.ac.uk/item/O76585/"}
+    },
+    {
+      "symbol": "baluch-hook",
+      "viewBox": "0 0 180 160",
+      "title": "Baluch hooked border lozenge",
+      "desc": "A hooked diamond with an eight-petal flower and a pair of leaves.",
+      "caption": "Main border: a hooked lozenge, an eight-petal flower inside it, and a pair of stems ending in leaves. A quartered square separates the units.",
+      "source": {"title": "V&A T.335-1982", "href": "https://collections.vam.ac.uk/item/O76585/"}
     }
   ],
   "fieldGaps": [
     {
-      "label": "Border",
-      "why": "Azadi does not describe a main stripe and guard stripes for this type."
+      "label": "Prayer niche",
+      "why": "Azadi says camel hair is sometimes woven into a Baluch niche. Neither traced carpet, T.172-1937 nor T.335-1982, has a niche, so it is not drawn."
     },
     {
       "label": "Striped cane",
-      "why": "The guide names striped cane designs and does not describe the drawing. Azadi does not name them."
+      "why": "The guide names striped cane designs and does not describe the drawing. Neither traced carpet shows that stripe."
     }
   ],
   "knot": {
