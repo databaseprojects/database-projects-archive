@@ -1,0 +1,116 @@
+{
+  "lead": "Six checks. A plate, then a caption. Drawings follow the guide’s words and use one line weight. They are not measured from a rug. An empty plate is a gap. Longer notes sit under More.",
+  "columns": [
+    {
+      "id": "open-knot",
+      "label": "Knot",
+      "plates": [
+        {
+          "symbol": "plate-back",
+          "viewBox": "0 0 200 140",
+          "title": "Hand-knotted back",
+          "desc": "Irregular dots for knots on a hand-knotted back. The guide says the knots show as small, slightly irregular dots.",
+          "caption": "Turn over a corner. On a hand-knotted rug the design shows almost as clearly on the back, and the knots are small, slightly irregular dots."
+        },
+        {
+          "symbol": "plate-grid",
+          "viewBox": "0 0 200 140",
+          "title": "Even grid",
+          "desc": "A perfectly even grid of dots. The guide says that points to machine-made or hand-tufted work.",
+          "caption": "A perfectly even grid, a blurry design, or a glued canvas or latex backing means machine-made or hand-tufted."
+        }
+      ],
+      "gaps": [
+        {
+          "label": "Knot drawing",
+          "why": "The guide names the symmetric and asymmetric knots and does not describe the wrap. The Baluch plate draws the open-left knot for Baluch only."
+        }
+      ]
+    },
+    {
+      "id": "open-pile",
+      "label": "Pile",
+      "plates": [
+        {
+          "symbol": "plate-corrosion",
+          "viewBox": "0 0 200 120",
+          "title": "Corrosion",
+          "desc": "Some vertical strokes stop short of the others. The guide says iron-mordanted dark browns and blacks wear lower than the colours around them.",
+          "caption": "Dark browns and blacks, iron-mordanted, worn lower than the colours around them. The guide calls this corrosion, and says it is hard to fake."
+        }
+      ],
+      "gaps": [
+        {
+          "label": "Pile height",
+          "why": "The guide names fine, short, long, coarse and shaggy pile and does not give a measured height scale."
+        }
+      ]
+    },
+    {
+      "id": "open-structure",
+      "label": "Structure",
+      "plates": [],
+      "gaps": [
+        {
+          "label": "Weft section",
+          "why": "The guide names single-wefted and double-wefted rugs and does not describe a cross-section. The Baluch plate draws the two weft shoots that sheet describes."
+        }
+      ]
+    },
+    {
+      "id": "open-motifs",
+      "label": "Motifs",
+      "plates": [],
+      "gaps": [
+        {
+          "label": "Motif library",
+          "why": "The guide does not describe a shared motif drawing on this opening. Each type keeps its own schematic, or an empty slot where the shape is not described."
+        },
+        {
+          "label": "Photograph",
+          "why": "None in the guide."
+        }
+      ]
+    },
+    {
+      "id": "open-colours",
+      "label": "Colours",
+      "plates": [
+        {
+          "symbol": "plate-abrash",
+          "viewBox": "0 0 200 120",
+          "title": "Abrash bands",
+          "desc": "Horizontal bands in close shades. The guide defines abrash as natural bands of colour variation from different dye batches.",
+          "caption": "Abrash: soft horizontal bands of shade from different dye batches. The bands here are a schematic of that definition. Abrash supports handwork and natural dyes, and it can be imitated."
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "open-edges",
+      "label": "Edges",
+      "plates": [
+        {
+          "symbol": "plate-fringe",
+          "viewBox": "0 0 180 150",
+          "title": "Fringe continuous with the warp",
+          "desc": "Vertical warp lines run out of the rug body as fringe. The guide says the fringe of a hand-knotted rug is the warp itself.",
+          "caption": "On a hand-knotted rug the fringe is the warp, running straight out of the body. Warp means the lengthwise foundation threads. They become the fringe."
+        },
+        {
+          "symbol": "plate-sewn",
+          "viewBox": "0 0 180 150",
+          "title": "Fringe added as a separate strip",
+          "desc": "A gap between the rug body and a separate fringe strip. The guide says a sewn or glued fringe points to machine-made or tufted work.",
+          "caption": "A fringe sewn or glued on as a separate strip points to machine-made or tufted work. Restorers sometimes add fringe to a worn hand-knotted rug, so check the back too. A missing fringe proves nothing."
+        }
+      ],
+      "gaps": [
+        {
+          "label": "Overcast side",
+          "why": "The guide names hand-overcast sides and does not describe the stitch."
+        }
+      ]
+    }
+  ]
+}
