@@ -783,6 +783,10 @@ html.rk-ready .rk-group.rk-open #baluch-sheet.rk-show {
   max-width: none;
 }
 
+.rk-cap a {
+  color: inherit;
+}
+
 .rk-fig svg.rk-plate,
 .rk-plate {
   display: block;

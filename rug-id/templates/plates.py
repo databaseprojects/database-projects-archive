@@ -72,17 +72,44 @@ def density_grid(title, desc):
     )
 
 
-def figure(body, caption, marked=False):
+def _sources(source):
+    if not source:
+        return ""
+    items = source if isinstance(source, list) else [source]
+    links = []
+    for item in items:
+        if isinstance(item, dict) and item.get("href"):
+            links.append(
+                f'<a href="{esc_attr(item["href"])}">{esc(item.get("title") or "Source")}</a>'
+            )
+    if not links:
+        return ""
+    return " " + "; ".join(links)
+
+
+def figure(body, caption, marked=False, source=None):
     css = "rk-fig rk-marked" if marked else "rk-fig"
     mark = '<span class="rk-this">This rug</span>' if marked else ""
-    cap = f'<figcaption class="rk-cap">{mark}{esc(caption)}</figcaption>' if caption else ""
-    return f'<figure class="{css}">{body}{cap}</figure>'
+    text = esc(caption) if caption else ""
+    src = _sources(source)
+    if not text and not src and not mark:
+        return f'<figure class="{css}">{body}</figure>'
+    return f'<figure class="{css}">{body}<figcaption class="rk-cap">{mark}{text}{src}</figcaption></figure>'
 
 
 def drawn(item, marked=False):
     body = symbol(item["symbol"], item["viewBox"], item["title"], item["desc"])
-    return figure(body, item.get("caption") or "", marked or item.get("marked"))
+    return figure(
+        body,
+        item.get("caption") or "",
+        marked or item.get("marked"),
+        item.get("source"),
+    )
 
 
-def gap(label, why):
-    return empty_slot(label, why)
+def gap(label, why, source=None):
+    html = empty_slot(label, why)
+    src = _sources(source)
+    if src:
+        html += f'<p class="rk-cap">{src.strip()}</p>'
+    return html
