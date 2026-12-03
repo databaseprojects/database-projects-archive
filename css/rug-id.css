@@ -731,3 +731,200 @@ html.rk-ready .rk-group.rk-open #baluch-sheet.rk-show {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* Shared plates. One stroke system, referenced from the sprite.
+   The opening spread and the Baluch plate use these. Other entries do not. */
+
+.rk-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.rk-checks-nav {
+  margin-top: 0.2rem;
+}
+
+.rk-spread-grid,
+.rk-plate-checks,
+.rk-glyphs {
+  display: grid;
+  gap: 1rem 1.1rem;
+  margin: 0 0 1.1rem;
+}
+
+.rk-spread-grid,
+.rk-plate-checks {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.rk-glyphs {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.rk-checkcol,
+.rk-plate-cell,
+.rk-field,
+.rk-plate-region,
+.rk-flagrow {
+  min-width: 0;
+}
+
+.rk-spread .rk-fig,
+.rk-plate-entry .rk-fig {
+  flex: none;
+  width: 100%;
+  max-width: none;
+}
+
+.rk-spread .rk-cap,
+.rk-plate-entry .rk-cap {
+  max-width: none;
+}
+
+.rk-cap a {
+  color: inherit;
+}
+
+.rk-fig svg.rk-plate,
+.rk-plate {
+  display: block;
+  width: 100%;
+  height: 11rem;
+  background: #fff;
+  border: 1px solid #000;
+  box-sizing: border-box;
+}
+
+.rk-gaps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 16rem));
+  gap: 0.75rem 1rem;
+  margin: 0 0 1rem;
+}
+
+.rk-marked .rk-plate {
+  border-width: 2px;
+}
+
+.rk-this {
+  display: inline-block;
+  margin: 0 0.45rem 0.15rem 0;
+  padding: 0 0.35rem;
+  background: #111;
+  color: #fff;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rk-era {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  max-width: 28rem;
+  margin: 0 0 0.45rem;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.rk-era-rule {
+  flex: 1 1 auto;
+  height: 1px;
+  background: #000;
+}
+
+.rk-flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  margin: 0 0 0.35rem;
+  padding: 0;
+  list-style: none;
+}
+
+.rk-flags li {
+  margin: 0;
+  padding: 0.15rem 0;
+  border-bottom: 1px solid #000;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rk-map-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: flex-start;
+}
+
+.rk-map-row .rk-cap {
+  flex: 1 1 16rem;
+  margin: 0;
+}
+
+.rk-more {
+  margin: 0.35rem 0 0.4rem;
+}
+
+.rk-more > summary {
+  display: inline-block;
+  box-sizing: border-box;
+  margin: 0.15rem 0 0.7rem;
+  padding: 0.25em 0.75em;
+  border: 1px solid rgba(0, 0, 0, 0.55);
+  background: transparent;
+  color: #111;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  cursor: pointer;
+  list-style: none;
+}
+
+.rk-more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.rk-more > summary::marker {
+  content: "";
+}
+
+.rk-more[open] > summary {
+  background: #111;
+  border-color: #111;
+  color: #fff;
+}
+
+.rk-more > summary:focus-visible {
+  outline: 1px solid #000;
+  outline-offset: 2px;
+}
+
+.rk-plate-entry,
+.rk-checkcol,
+.rk-field,
+.rk-plate-cell,
+.rk-plate-region {
+  scroll-margin-top: 0.75rem;
+}
+
+@media (max-width: 900px) {
+  .rk-glyphs {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .rk-spread-grid,
+  .rk-plate-checks,
+  .rk-glyphs,
+  .rk-gaps {
+    grid-template-columns: 1fr;
+  }
+}

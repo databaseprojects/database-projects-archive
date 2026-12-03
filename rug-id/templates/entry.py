@@ -26,6 +26,10 @@ def _shared(rug):
 
 
 def render(rug):
+    if rug.get("plate"):
+        from templates.plate import render as render_plate
+
+        return render_plate(rug)
     region = esc(rug.get("regionSlug") or "other")
     parts = [
         f'<article class="rk-type" id="{esc(rug["id"])}" data-region="{region}">',

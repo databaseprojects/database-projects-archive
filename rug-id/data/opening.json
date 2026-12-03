@@ -1,0 +1,264 @@
+{
+  "lead": "Six checks. The plates here are the shared definitions. A rug plate uses only the drawings that match that type. An empty plate is a gap. Longer notes sit under More.",
+  "columns": [
+    {
+      "id": "open-knot",
+      "label": "Knot",
+      "plates": [
+        {
+          "symbol": "knot-symmetric",
+          "viewBox": "0 0 240 200",
+          "title": "Symmetrical knot",
+          "desc": "The yarn wraps both warps and the two ends rise between them. Ittig calls this the symmetrical knot, earlier called the Turkish or Ghiordes knot.",
+          "caption": "Symmetrical knot, earlier called the Turkish or Ghiordes knot. Both warps are wrapped. When the warps lie level, both nodes show on the back.",
+          "source": {"title": "Ittig, Carpets iii", "href": "https://www.iranicaonline.org/articles/carpets-iii/"}
+        },
+        {
+          "symbol": "knot-open-left",
+          "viewBox": "0 0 240 200",
+          "title": "Asymmetrical knot open to the left",
+          "desc": "The yarn wraps the right warp and passes behind the left, so the open side faces left. Ittig names the asymmetrical knot open to the left as the more common direction.",
+          "caption": "Asymmetrical knot open to the left, the more common direction. Earlier called the Persian or Senna knot.",
+          "source": {"title": "Ittig, Carpets iii", "href": "https://www.iranicaonline.org/articles/carpets-iii/"}
+        },
+        {
+          "symbol": "knot-open-right",
+          "viewBox": "0 0 240 200",
+          "title": "Asymmetrical knot open to the right",
+          "desc": "The yarn wraps the left warp and passes behind the right, so the open side faces right. This is the reverse of the open-left knot. Ittig names this direction as well.",
+          "caption": "Asymmetrical knot open to the right. The same knot as the open-left plate, with the open side facing the other way.",
+          "source": {"title": "Ittig, Carpets iii", "href": "https://www.iranicaonline.org/articles/carpets-iii/"}
+        },
+        {
+          "symbol": "knot-jufti",
+          "viewBox": "0 0 280 200",
+          "title": "Jufti knot over four warps",
+          "desc": "One asymmetrical knot spans four warps. The Textile Museum describes Khorasan jufti as asymmetrical knots wrapped around four warps. Ittig says either knot type may be tied over more than two warps.",
+          "caption": "Jufti, a knot tied over more than two warps. The drawing shows the asymmetrical form wrapped around four warps. Either knot type may be tied this way.",
+          "source": [
+            {"title": "Textile Museum, Khorasan fragments", "href": "https://www2.gwu.edu/~textile/pieces/technique.html"},
+            {"title": "Ittig, Carpets iii", "href": "https://www.iranicaonline.org/articles/carpets-iii/"},
+            {"title": "Gustafson, Kerman xv", "href": "https://www.iranicaonline.org/articles/kerman-15-carpet-industry/"}
+          ]
+        },
+        {
+          "symbol": "plate-back",
+          "viewBox": "0 0 200 140",
+          "title": "Hand-knotted back",
+          "desc": "Irregular dots for knots on a hand-knotted back. The guide says the knots show as small, slightly irregular dots.",
+          "caption": "Turn over a corner. On a hand-knotted rug the design shows almost as clearly on the back, and the knots are small, slightly irregular dots."
+        },
+        {
+          "symbol": "plate-grid",
+          "viewBox": "0 0 200 140",
+          "title": "Even grid",
+          "desc": "A perfectly even grid of dots. The guide says that points to machine-made or hand-tufted work.",
+          "caption": "A perfectly even grid, a blurry design, or a glued canvas or latex backing means machine-made or hand-tufted."
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "open-pile",
+      "label": "Pile",
+      "plates": [
+        {
+          "symbol": "plate-corrosion",
+          "viewBox": "0 0 200 120",
+          "title": "Corrosion",
+          "desc": "Some vertical strokes stop short of the others. The guide says iron-mordanted dark browns and blacks wear lower than the colours around them.",
+          "caption": "Dark browns and blacks, iron-mordanted, worn lower than the colours around them. The guide calls this corrosion, and says it is hard to fake."
+        }
+      ],
+      "gaps": [
+        {
+          "label": "Pile height",
+          "why": "Ittig describes the pile as the cut ends of the knots, and the final clipping, and does not give low, medium, and high."
+        },
+        {
+          "label": "Wear states",
+          "why": "Even wear, pile worn to the knots, and holes are not described as a set in the sources checked."
+        }
+      ]
+    },
+    {
+      "id": "open-structure",
+      "label": "Structure",
+      "plates": [
+        {
+          "symbol": "structure-wefts",
+          "viewBox": "0 0 220 120",
+          "title": "Weft shoots",
+          "desc": "Warp lines with two weft shoots across them. Ittig says each pass of the weft is a shoot, and that one or more shoots follow each row of knots.",
+          "caption": "Wefts pass from side to side and bind the warps. One or more shoots follow each row of knots.",
+          "source": {"title": "Ittig, Carpets iii", "href": "https://www.iranicaonline.org/articles/carpets-iii/"}
+        },
+        {
+          "symbol": "structure-depressed",
+          "viewBox": "0 0 220 140",
+          "title": "Depressed warps",
+          "desc": "Alternate warps sit on a lower level. Ittig says a tighter weft displaces alternate warps, and that one node of each knot is then partly hidden on the back.",
+          "caption": "If one weft is pulled tighter than the next, alternate warps are depressed onto a second level.",
+          "source": {"title": "Ittig, Carpets iii", "href": "https://www.iranicaonline.org/articles/carpets-iii/"}
+        },
+        {
+          "symbol": "step-warp",
+          "viewBox": "0 0 180 120",
+          "title": "Warp set-up",
+          "desc": "Vertical warps stretched between two beams. Ittig says the warps are laid between the upper and lower beams before any knots are tied.",
+          "caption": "The warps are stretched between the two beams. That is the first step.",
+          "source": {"title": "Ittig, Carpets iii", "href": "https://www.iranicaonline.org/articles/carpets-iii/"}
+        },
+        {
+          "symbol": "step-knot",
+          "viewBox": "0 0 180 120",
+          "title": "Knot tied on the warps",
+          "desc": "A knot wrapped on a pair of warps, with the cut ends rising. Ittig says each row of knots is tied across the width.",
+          "caption": "A row of knots is tied across the warps. The ends are cut to make the pile.",
+          "source": {"title": "Ittig, Carpets iii", "href": "https://www.iranicaonline.org/articles/carpets-iii/"}
+        },
+        {
+          "symbol": "step-weft",
+          "viewBox": "0 0 180 120",
+          "title": "Weft pass",
+          "desc": "A weft shoot across the warps after a row of knots. Ittig says one or more shoots are passed after each row to hold the knots.",
+          "caption": "After each row of knots, one or more weft shoots are passed and beaten in.",
+          "source": {"title": "Ittig, Carpets iii", "href": "https://www.iranicaonline.org/articles/carpets-iii/"}
+        },
+        {
+          "symbol": "step-cut",
+          "viewBox": "0 0 180 120",
+          "title": "Pile cut",
+          "desc": "A dashed cut line above the pile ends. Ittig says the pile is trimmed during weaving and clipped again when the carpet is finished.",
+          "caption": "The pile is trimmed as weaving goes on, and clipped again after the carpet leaves the loom.",
+          "source": {"title": "Ittig, Carpets iii", "href": "https://www.iranicaonline.org/articles/carpets-iii/"}
+        }
+      ],
+      "gaps": [
+        {
+          "label": "Standard sizes",
+          "why": "Ittig gives the zarʿ as a unit of length, about 100 to 111 cm, and does not give a set of rug outlines."
+        }
+      ]
+    },
+    {
+      "id": "open-motifs",
+      "label": "Motifs",
+      "plates": [
+        {
+          "symbol": "layout-border",
+          "viewBox": "0 0 200 160",
+          "title": "Field, main stripe, minor stripes, and guards",
+          "desc": "A field inside a wide band, a narrower band, and a hairline. Ittig calls the wide patterned band the main stripe, the narrower ones minor stripes, and the solid hairlines guards.",
+          "caption": "A field enclosed by a border. The widest patterned band is the main stripe. Narrower patterned bands are minor stripes. Solid hairlines between them are guards.",
+          "source": {"title": "Ittig, Carpets iv", "href": "https://www.iranicaonline.org/articles/carpets-iv/"}
+        },
+        {
+          "symbol": "motif-medallion",
+          "viewBox": "0 0 160 160",
+          "title": "Medallion",
+          "desc": "A lobed closed form. Ittig says a medallion is usually curvilinear, and that common variants are ogival, circular, shield-shaped, and rhomboid, with lobed or stepped edges.",
+          "caption": "Medallion. Usually curvilinear. Common variants are ogival, circular, shield-shaped, and rhomboid, with lobed or stepped edges.",
+          "source": {"title": "Ittig, Carpets iv", "href": "https://www.iranicaonline.org/articles/carpets-iv/"}
+        },
+        {
+          "symbol": "motif-bota",
+          "viewBox": "0 0 140 160",
+          "title": "Bota",
+          "desc": "A leaf form with a curved tip. Ittig says the bota resembles a leaf with a curved tip, known in the West as the pear or teardrop.",
+          "caption": "Bota. A leaf with a curved tip, the pear or teardrop.",
+          "source": {"title": "Ittig, Carpets iv", "href": "https://www.iranicaonline.org/articles/carpets-iv/"}
+        },
+        {
+          "symbol": "motif-lattice",
+          "viewBox": "0 0 160 140",
+          "title": "Lattice",
+          "desc": "Lines crossing to make a grid. Ittig says a lattice is linear motifs intersecting to form an overall grid.",
+          "caption": "Lattice. Linear motifs cross and form a grid.",
+          "source": {"title": "Ittig, Carpets iv", "href": "https://www.iranicaonline.org/articles/carpets-iv/"}
+        }
+      ],
+      "gaps": [
+        {
+          "label": "Photograph",
+          "why": "None in the guide."
+        }
+      ]
+    },
+    {
+      "id": "open-colours",
+      "label": "Colours",
+      "plates": [
+        {
+          "symbol": "plate-abrash",
+          "viewBox": "0 0 200 120",
+          "title": "Abrash bands",
+          "desc": "Horizontal bands in close shades. The guide defines abrash as natural bands of colour variation from different dye batches.",
+          "caption": "Abrash: soft horizontal bands of shade from different dye batches. The bands here are a schematic of that definition. Abrash supports handwork and natural dyes, and it can be imitated."
+        },
+        {
+          "symbol": "dye-natural",
+          "viewBox": "0 0 200 80",
+          "title": "Natural dyes",
+          "desc": "The word natural. Dhamija says Persian dyers used vegetable, animal, and mineral products, and that vegetable dyes stayed in common use into the 1940s.",
+          "caption": "Natural dyes: vegetable, animal, and mineral. Vegetable dyes stayed in common use into the 1940s.",
+          "source": {"title": "Dhamija, Carpets ii", "href": "https://www.iranicaonline.org/articles/carpets-ii/"}
+        },
+        {
+          "symbol": "dye-synthetic",
+          "viewBox": "0 0 200 80",
+          "title": "Synthetic dyes",
+          "desc": "The word synthetic. Ittig says synthetic dyes were noted in Persian carpets by the 1870s, and that some early ones were unstable in light and not fast when washed.",
+          "caption": "Synthetic dyes were noted in Persian carpets by the 1870s. Some early ones were unstable in light and not fast when washed.",
+          "source": {"title": "Ittig, Carpets xi", "href": "https://www.iranicaonline.org/articles/carpets-xi/"}
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "open-edges",
+      "label": "Edges",
+      "plates": [
+        {
+          "symbol": "edge-overcast",
+          "viewBox": "0 0 140 160",
+          "title": "Overcast side",
+          "desc": "A cord with stitches crossing it. Ittig says a side may be finished by overcasting a single cord of warp yarn.",
+          "caption": "Overcasting a single cord of warp yarn along the side.",
+          "source": {"title": "Ittig, Carpets iii", "href": "https://www.iranicaonline.org/articles/carpets-iii/"}
+        },
+        {
+          "symbol": "edge-flatweave",
+          "viewBox": "0 0 160 150",
+          "title": "Plain-weave end",
+          "desc": "A band of wefts across the warps, with the warps continuing past it. Ittig says the ends are usually finished in plain weave, and may have a simple warp fringe.",
+          "caption": "The ends are usually a band of plain weave. The warps may continue as a simple fringe.",
+          "source": {"title": "Ittig, Carpets iii", "href": "https://www.iranicaonline.org/articles/carpets-iii/"}
+        },
+        {
+          "symbol": "edge-braid",
+          "viewBox": "0 0 160 150",
+          "title": "Braided warp ends",
+          "desc": "Three warp ends worked together below the rug. Ittig says the warp ends may be braided, knotted, or netted. This is an end finish, not a side selvedge.",
+          "caption": "Warp ends may be braided, knotted, or netted. This plate is the end, not a braided side.",
+          "source": {"title": "Ittig, Carpets iii", "href": "https://www.iranicaonline.org/articles/carpets-iii/"}
+        },
+        {
+          "symbol": "plate-fringe",
+          "viewBox": "0 0 180 150",
+          "title": "Fringe continuous with the warp",
+          "desc": "Vertical warp lines run out of the rug body as fringe. The guide says the fringe of a hand-knotted rug is the warp itself.",
+          "caption": "On a hand-knotted rug the fringe is the warp, running straight out of the body."
+        },
+        {
+          "symbol": "plate-sewn",
+          "viewBox": "0 0 180 150",
+          "title": "Fringe added as a separate strip",
+          "desc": "A gap between the rug body and a separate fringe strip. The guide says a sewn or glued fringe points to machine-made or tufted work.",
+          "caption": "A fringe sewn or glued on as a separate strip points to machine-made or tufted work. A missing fringe proves nothing."
+        }
+      ],
+      "gaps": []
+    }
+  ]
+}

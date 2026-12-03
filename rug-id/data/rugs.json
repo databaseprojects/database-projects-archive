@@ -1215,7 +1215,15 @@
     "group": "persian",
     "regionSlug": "khorasan-sistan",
     "region": null,
-    "map": null,
+    "map": {
+      "lat": 33.6,
+      "lng": 60.6,
+      "zoom": 5,
+      "label": "Eastern Iran / Afghanistan",
+      "aria": "Map of the eastern Iran and Afghanistan border. No location dot.",
+      "pin": false,
+      "note": "Frame only, the same frame as the existing Baluch map. Not a cited centre. No dot, and the numbers are not printed."
+    },
     "identifyingMarks": null,
     "weaveIllustration": null,
     "origin": "Baluch tribes of Khorasan, north-east Iran, Sistan and western Afghanistan. Late 19th to mid-20th century. The Baluch Rugs sheet on this site places the weaving in Khorasan and Sistan, in northeastern Iran, and not in Makran.",
@@ -1282,7 +1290,8 @@
           " is the sheet directly below this entry. Points taken from it are marked above. It does not replace this guide entry."
         ]
       }
-    ]
+    ],
+    "plate": "data/plates/baluch.json"
   },
   {
     "id": "persian-unnamed",
