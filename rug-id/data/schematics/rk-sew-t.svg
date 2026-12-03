@@ -1,0 +1,9 @@
+<svg viewBox="0 0 180 150" role="img" aria-labelledby="rk-sew-t rk-sew-d">
+          <title id="rk-sew-t">Fringe added as a separate strip</title>
+          <desc id="rk-sew-d">A gap between the rug body and a separate fringe strip. The guide says a sewn or glued fringe points to machine-made or tufted work.</desc>
+          <g fill="none" stroke="#111" stroke-width="1.4">
+            <path d="M28 28h124v40H28z"/>
+            <path d="M36 86v36M60 86v44M84 86v38M108 86v46M132 86v34"/>
+            <path d="M28 78h124" stroke-dasharray="3 3"/>
+          </g>
+        </svg>

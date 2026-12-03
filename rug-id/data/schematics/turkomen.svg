@@ -1,0 +1,6 @@
+<svg viewBox="0 0 120 210" role="img" aria-labelledby="d5t d5d"><title id="d5t">Schematic of repeating guls in rows. The guide also names a stepped diamond pattern on one piece, which is not drawn.</title><desc id="d5d">Schematic of repeating guls in rows. The guide also names a stepped diamond pattern on one piece, which is not drawn.</desc>
+<g fill="none" stroke="#111" stroke-width="1.35" stroke-linejoin="round">
+<path d="M30 22h16l10-12h24l10 12h16v32H90L80 66H56L46 54H30z"/>
+<path d="M30 86h16l10-12h24l10 12h16v32H90l-10 12H56L46 118H30z"/>
+<path d="M30 150h16l10-12h24l10 12h16v32H90l-10 12H56L46 182H30z"/>
+</g></svg>

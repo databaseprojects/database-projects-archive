@@ -705,3 +705,29 @@ html.rk-ready .rk-group.rk-open #baluch-sheet.rk-show {
     max-width: 18rem;
   }
 }
+
+/* Shared region, map, marks and weave. One strip on every entry.
+   A filled map uses the site frame, in flow, the way the Baluch sheet does. */
+.rk-checks.rk-shared {
+  margin-top: 0.9rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.rk-map.vsf-lb-map {
+  position: relative;
+  left: auto;
+  bottom: auto;
+  opacity: 1;
+  transform: none;
+  cursor: default;
+}
+
+.rk-map .vsf-lb-dot {
+  cursor: default;
+}
+
+@media (max-width: 767px) {
+  .rk-checks.rk-shared {
+    grid-template-columns: 1fr 1fr;
+  }
+}
