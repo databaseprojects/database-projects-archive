@@ -3092,18 +3092,8 @@ var FP_TIME = {
     dot.type = "button";
     dot.className = "vsf-lb-dot";
     dot.setAttribute("aria-label", loc.sv ? "click for Street View" : (place ? "open in maps: " + place : "open in maps"));
-    var label = document.createElement("div");
-    label.className = "vsf-lb-map-label";
-    label.textContent = loc.sv ? "click to see present day" : "open in maps";
     box.appendChild(tiles);
     box.appendChild(dot);
-    box.appendChild(label);
-    if (place) {
-      var locLine = document.createElement("div");
-      locLine.className = "fp-lb-place";
-      locLine.textContent = place;
-      lb.appendChild(locLine);
-    }
     lb.appendChild(box);
   }
 
