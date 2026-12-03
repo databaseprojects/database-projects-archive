@@ -3056,7 +3056,9 @@ var FP_TIME = {
     var lat = +loc.lat;
     var lon = +loc.lon;
     var z = Math.max(1, Math.min(16, Math.round(+loc.z || 15)));
-    var href = loc.sv || ("https://www.google.com/maps/search/?api=1&query=" + lat + "," + lon);
+    var place = String(loc.place || "").trim();
+    var href = loc.sv || ("https://www.google.com/maps/search/?api=1&query=" +
+      (place ? encodeURIComponent(place) : (lat + "," + lon)));
     var box = document.createElement("div");
     box.className = "vsf-lb-map";
     box.setAttribute("data-href", href);
@@ -3089,13 +3091,19 @@ var FP_TIME = {
     var dot = document.createElement("button");
     dot.type = "button";
     dot.className = "vsf-lb-dot";
-    dot.setAttribute("aria-label", loc.sv ? "click for Street View" : "open in maps");
+    dot.setAttribute("aria-label", loc.sv ? "click for Street View" : (place ? "open in maps: " + place : "open in maps"));
     var label = document.createElement("div");
     label.className = "vsf-lb-map-label";
     label.textContent = loc.sv ? "click to see present day" : "open in maps";
     box.appendChild(tiles);
     box.appendChild(dot);
     box.appendChild(label);
+    if (place) {
+      var locLine = document.createElement("div");
+      locLine.className = "fp-lb-place";
+      locLine.textContent = place;
+      lb.appendChild(locLine);
+    }
     lb.appendChild(box);
   }
 
