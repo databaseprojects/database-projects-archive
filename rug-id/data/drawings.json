@@ -1,0 +1,1815 @@
+{
+  "yomut": {
+    "motifs": [
+      {
+        "symbol": "yomut-niche",
+        "title": "Yomut mihrab",
+        "desc": "A rectangular field closed by a stepped arch, with a small rosette at the crown.",
+        "caption": "Mihrab on the Yomud prayer carpet. The museum says the weaving began at the bottom of the mihrab, on a camel ground.",
+        "source": {
+          "title": "V&A T.312-1920",
+          "href": "https://collections.vam.ac.uk/item/O65869/"
+        },
+        "viewBox": "0 0 180 170"
+      },
+      {
+        "symbol": "yomut-spandrel",
+        "title": "Yomut floral spandrels",
+        "desc": "Two stems curl into the corners above a niche line.",
+        "caption": "Floral spandrels above the camel mihrab.",
+        "source": {
+          "title": "V&A T.312-1920",
+          "href": "https://collections.vam.ac.uk/item/O65869/"
+        },
+        "viewBox": "0 0 180 150"
+      },
+      {
+        "symbol": "yomut-boteh",
+        "title": "Yomut border boteh",
+        "desc": "A boteh with a small diamond and two bars inside.",
+        "caption": "Main border, red ground, geometrically filled botehs.",
+        "source": {
+          "title": "V&A T.312-1920",
+          "href": "https://collections.vam.ac.uk/item/O65869/"
+        },
+        "viewBox": "0 0 160 160"
+      },
+      {
+        "symbol": "yomut-chequer",
+        "title": "Yomut chequer border",
+        "desc": "Alternating squares, the filled squares barred.",
+        "caption": "Inner and outer borders, a multi-coloured chequer.",
+        "source": {
+          "title": "V&A T.312-1920",
+          "href": "https://collections.vam.ac.uk/item/O65869/"
+        },
+        "viewBox": "0 0 180 150"
+      }
+    ],
+    "gaps": [
+      {
+        "label": "Dyrnak gul",
+        "why": "The traced carpet is a prayer rug. It does not carry the dyrnak gul the guide names for Yomut main carpets, and no second Yomut carpet with that gul was opened."
+      },
+      {
+        "label": "Kepse gul",
+        "why": "The same prayer carpet does not show a kepse gul."
+      }
+    ],
+    "structure": [
+      {
+        "symbol": "knot-symmetric",
+        "title": "Yomut symmetrical knot",
+        "desc": "The working yarn, stippled, wraps both warps. The cut ends rise between them. Steps 1, 2 and 3.",
+        "caption": "Symmetrical knot tied around two threads. Two weft shoots follow each row.",
+        "source": {
+          "title": "V&A T.312-1920",
+          "href": "https://collections.vam.ac.uk/item/O65869/"
+        },
+        "viewBox": "0 0 240 200"
+      }
+    ],
+    "structureGaps": [
+      {
+        "label": "Side finish",
+        "why": "The museum record says the side finish is missing, so it is not drawn."
+      }
+    ]
+  },
+  "ersari": {
+    "motifs": [
+      {
+        "symbol": "ersari-palmette",
+        "title": "Ersari palmette",
+        "desc": "A diamond flower with a rosette centre and a leaf at each side.",
+        "caption": "One of the two repeating field bands: three large red palmettes separated by a rosette.",
+        "source": {
+          "title": "V&A IS.962-1883",
+          "href": "https://collections.vam.ac.uk/item/O67192/"
+        },
+        "viewBox": "0 0 200 150"
+      },
+      {
+        "symbol": "ersari-rosette",
+        "title": "Ersari rosette band",
+        "desc": "A central rosette, two pairs of leaves, and a rosette at each side.",
+        "caption": "The other field band: a central rosette with two pairs of leaves, flanked by two further rosettes.",
+        "source": {
+          "title": "V&A IS.962-1883",
+          "href": "https://collections.vam.ac.uk/item/O67192/"
+        },
+        "viewBox": "0 0 200 150"
+      },
+      {
+        "symbol": "ersari-border",
+        "title": "Ersari border rosette and X",
+        "desc": "A rosette, an X, and another rosette.",
+        "caption": "Main border: large rosettes separated by a pair of red X motifs.",
+        "source": {
+          "title": "V&A IS.962-1883",
+          "href": "https://collections.vam.ac.uk/item/O67192/"
+        },
+        "viewBox": "0 0 200 120"
+      },
+      {
+        "symbol": "ersari-lozenge",
+        "title": "Ersari lozenge guard",
+        "desc": "A lozenge with a small rosette inside, twice.",
+        "caption": "Narrow yellow-ground border of red lozenges, each with a small white floret.",
+        "source": {
+          "title": "V&A IS.962-1883",
+          "href": "https://collections.vam.ac.uk/item/O67192/"
+        },
+        "viewBox": "0 0 180 120"
+      }
+    ],
+    "gaps": [
+      {
+        "label": "Octagonal gul",
+        "why": "This Ersari carpet is the palmette design, not a column of octagonal guls. No second Ersari with those guls was opened, so the gul is not drawn."
+      }
+    ],
+    "structure": [],
+    "structureGaps": [
+      {
+        "label": "Knot",
+        "why": "The museum description of IS.962-1883 that was read does not state the knot direction, so a knot plate is not pinned to this carpet."
+      }
+    ]
+  },
+  "tekke": {
+    "motifs": [
+      {
+        "symbol": "tekke-gul",
+        "title": "Tekke gul",
+        "desc": "A quartered octagon with a bar on each cardinal side and a horn in each quarter.",
+        "caption": "Primary gul. The field has ten bands of four inner and outer quartered guls, the quartering carried as a grid.",
+        "source": {
+          "title": "V&A T.69-1923",
+          "href": "https://collections.vam.ac.uk/item/O166554/"
+        },
+        "viewBox": "0 0 180 170"
+      },
+      {
+        "symbol": "tekke-minor",
+        "title": "Tekke minor gul",
+        "desc": "A diamond outline with an eight-point star in the centre.",
+        "caption": "Secondary gul with a star-shaped centre, set between the primary guls.",
+        "source": {
+          "title": "V&A T.69-1923",
+          "href": "https://collections.vam.ac.uk/item/O166554/"
+        },
+        "viewBox": "0 0 180 160"
+      },
+      {
+        "symbol": "tekke-octagon",
+        "title": "Tekke border octagon",
+        "desc": "Two octagons, each holding a hooked cross.",
+        "caption": "Main border: hooked crosses inside octagons that flare outward.",
+        "source": {
+          "title": "V&A T.69-1923",
+          "href": "https://collections.vam.ac.uk/item/O166554/"
+        },
+        "viewBox": "0 0 200 120"
+      },
+      {
+        "symbol": "tekke-horn",
+        "title": "Tekke reciprocal horns",
+        "desc": "Pairs of horns set head to tail, with a small floret between.",
+        "caption": "Inner and outer borders of reciprocal horns, with tiny florets.",
+        "source": {
+          "title": "V&A T.69-1923",
+          "href": "https://collections.vam.ac.uk/item/O166554/"
+        },
+        "viewBox": "0 0 200 120"
+      },
+      {
+        "symbol": "tekke-elem",
+        "title": "Tekke end-panel lozenge",
+        "desc": "Three serrated lozenges in a row, each with a small diamond.",
+        "caption": "End panels: double vertically linked lozenges with serrated sides.",
+        "source": {
+          "title": "V&A T.69-1923",
+          "href": "https://collections.vam.ac.uk/item/O166554/"
+        },
+        "viewBox": "0 0 200 120"
+      }
+    ],
+    "gaps": [],
+    "structure": [
+      {
+        "symbol": "knot-open-right",
+        "title": "Tekke knot open to the right",
+        "desc": "The stippled yarn wraps the left warp and the open side faces right.",
+        "caption": "Asymmetrical knot open to the right, around two threads. One weft shoot after each row. Two symmetrical knots sit at the extreme right edge.",
+        "source": {
+          "title": "V&A T.69-1923",
+          "href": "https://collections.vam.ac.uk/item/O166554/"
+        },
+        "viewBox": "0 0 240 200"
+      },
+      {
+        "symbol": "edge-overcast",
+        "title": "Tekke overcast side",
+        "desc": "A cord with the working yarn, stippled, crossing it. The steps run down the side.",
+        "caption": "One cord oversewn with dark blue wool.",
+        "source": {
+          "title": "V&A T.69-1923",
+          "href": "https://collections.vam.ac.uk/item/O166554/"
+        },
+        "viewBox": "0 0 140 160"
+      },
+      {
+        "symbol": "edge-flatweave",
+        "title": "Tekke plain-weave end",
+        "desc": "Wefts pass over and under the warps, and the warps continue as cut fringe.",
+        "caption": "Ends of plain weave. The lower fringe is looped warp; the upper warp is knotted over a thick weft cable.",
+        "source": {
+          "title": "V&A T.69-1923",
+          "href": "https://collections.vam.ac.uk/item/O166554/"
+        },
+        "viewBox": "0 0 160 150"
+      }
+    ],
+    "structureGaps": []
+  },
+  "chodor": {
+    "motifs": [],
+    "gaps": [
+      {
+        "label": "Ertmen gul",
+        "why": "No Chodor or Chaudor carpet record opened for this pass described an ertmen gul that could be traced. The gul is not invented."
+      },
+      {
+        "label": "Lattice",
+        "why": "The staggered lattice the guide names is not drawn without that object."
+      }
+    ],
+    "structure": [],
+    "structureGaps": [
+      {
+        "label": "Knot open to the right",
+        "why": "The guide says Chodor knots are open to the right. No Chodor carpet record was opened to draw that knot from an object."
+      }
+    ]
+  },
+  "ensi": {
+    "motifs": [
+      {
+        "symbol": "ensi-quarters",
+        "title": "Ensi quartered field",
+        "desc": "Four panels divided by a vertical band and a horizontal band.",
+        "caption": "Quartered ensi. A central vertical band lies over a horizontal division. The lower quarters are the smaller pair.",
+        "source": {
+          "title": "V&A 1050-1883",
+          "href": "https://collections.vam.ac.uk/item/O85117/"
+        },
+        "viewBox": "0 0 200 150"
+      },
+      {
+        "symbol": "ensi-polygon",
+        "title": "Ensi stepped polygon",
+        "desc": "A stepped polygon holding a smaller rectangle and a trident, beside a half hexagon.",
+        "caption": "Upper quarters: offset stepped polygons in diagonal rows, each with a trident. Half hexagons sit along the vertical division, divided into triangles.",
+        "source": {
+          "title": "V&A 1050-1883",
+          "href": "https://collections.vam.ac.uk/item/O85117/"
+        },
+        "viewBox": "0 0 200 130"
+      },
+      {
+        "symbol": "ensi-chevron",
+        "title": "Ensi chevron band",
+        "desc": "A row of chevrons.",
+        "caption": "The lower skirt of this hanging is a chevron band. The drawing follows that end panel.",
+        "source": {
+          "title": "V&A 1050-1883",
+          "href": "https://collections.vam.ac.uk/item/O85117/"
+        },
+        "viewBox": "0 0 200 110"
+      },
+      {
+        "symbol": "ensi-meander",
+        "title": "Ensi angular meander",
+        "desc": "A right-angled meander.",
+        "caption": "Central vertical band: a dark red angular meander, repeated in the main border along the top and the sides.",
+        "source": {
+          "title": "V&A 1050-1883",
+          "href": "https://collections.vam.ac.uk/item/O85117/"
+        },
+        "viewBox": "0 0 200 120"
+      }
+    ],
+    "gaps": [
+      {
+        "label": "Tribe",
+        "why": "The museum does not name a tribe for this ensi. It is drawn on the ensi plate because an ensi is a format, which is what this entry is."
+      }
+    ],
+    "structure": [
+      {
+        "symbol": "knot-symmetric",
+        "title": "Ensi symmetrical knot",
+        "desc": "The stippled yarn wraps both warps.",
+        "caption": "Symmetrical knot tied around two threads. Two weft shoots after each row.",
+        "source": {
+          "title": "V&A 1050-1883",
+          "href": "https://collections.vam.ac.uk/item/O85117/"
+        },
+        "viewBox": "0 0 240 200"
+      }
+    ],
+    "structureGaps": []
+  },
+  "turkomen": {
+    "motifs": [],
+    "gaps": [
+      {
+        "label": "Gul",
+        "why": "This entry is for Turkmen work whose tribe is not named. A gul from a named tribe would be the wrong plate. No carpet catalogued only as unnamed Turkmen work was traced."
+      },
+      {
+        "label": "Stepped diamond",
+        "why": "The guide mentions a stepped diamond on one unnamed piece. No object for that piece was opened."
+      }
+    ],
+    "structure": [],
+    "structureGaps": [
+      {
+        "label": "Knot",
+        "why": "The guide says asymmetric knots and does not give an object, so the open side is not drawn."
+      }
+    ]
+  },
+  "afghan-turkmen": {
+    "motifs": [],
+    "gaps": [
+      {
+        "label": "Octagonal gul",
+        "why": "No Khal Mohammadi carpet with a described gul was opened."
+      },
+      {
+        "label": "Beshir repeat",
+        "why": "No Afghan Beshir carpet with a described all-over repeat was opened. An Ersari palmette carpet is drawn on the Ersari plate and is not repeated here."
+      }
+    ],
+    "structure": [],
+    "structureGaps": [
+      {
+        "label": "Knot",
+        "why": "The guide names an asymmetric knot for Khal Mohammadi and does not cite an object whose knot was read."
+      }
+    ]
+  },
+  "heriz": {
+    "motifs": [
+      {
+        "symbol": "heriz-medallion",
+        "title": "Heriz medallion",
+        "desc": "An eight-point star inside a lobed lozenge, with a small pendant below.",
+        "caption": "Central medallion: an eight-point star in a purple band, inside a wide cusped lozenge, with a pendant at the bottom.",
+        "source": {
+          "title": "V&A 389-1880",
+          "href": "https://collections.vam.ac.uk/item/O67190/"
+        },
+        "viewBox": "0 0 200 180"
+      },
+      {
+        "symbol": "heriz-blossom",
+        "title": "Heriz field blossom",
+        "desc": "A stem with a rosette at the head and two smaller blossoms.",
+        "caption": "Field blossoms on thick stems over the dark blue ground.",
+        "source": {
+          "title": "V&A 389-1880",
+          "href": "https://collections.vam.ac.uk/item/O67190/"
+        },
+        "viewBox": "0 0 200 170"
+      },
+      {
+        "symbol": "heriz-meander",
+        "title": "Heriz border meander",
+        "desc": "A thick scrolling stem, a rosette, and a serrated leaf.",
+        "caption": "Main border: a double meander of thick stems, blossoms alternating with serrated leaves.",
+        "source": {
+          "title": "V&A 389-1880",
+          "href": "https://collections.vam.ac.uk/item/O67190/"
+        },
+        "viewBox": "0 0 200 120"
+      }
+    ],
+    "gaps": [
+      {
+        "label": "Corner spandrel",
+        "why": "The record says the field repeats a quarter of the medallion at a larger scale. That quarter is the same medallion, so it is not drawn a second time."
+      }
+    ],
+    "structure": [],
+    "structureGaps": [
+      {
+        "label": "Knot",
+        "why": "The description of 389-1880 that was read does not state the knot. The guide’s symmetric knot is not drawn as if this carpet had been counted."
+      }
+    ]
+  },
+  "bakshaish": {
+    "motifs": [],
+    "gaps": [
+      {
+        "label": "Medallion",
+        "why": "No Bakshaish carpet was returned by the museum search, so the boteh, tree, and free-form medallion are not drawn."
+      }
+    ],
+    "structure": [],
+    "structureGaps": []
+  },
+  "serapi": {
+    "motifs": [],
+    "gaps": [
+      {
+        "label": "Medallion",
+        "why": "Serapi is a trade name. No museum object catalogued as Serapi was found, so the open angular medallion is not drawn."
+      }
+    ],
+    "structure": [],
+    "structureGaps": []
+  },
+  "karaja": {
+    "motifs": [],
+    "gaps": [
+      {
+        "label": "Hooked octagon",
+        "why": "No Karaja carpet record was found, so the row of hooked octagons is not drawn."
+      }
+    ],
+    "structure": [],
+    "structureGaps": []
+  },
+  "serab": {
+    "motifs": [],
+    "gaps": [
+      {
+        "label": "Medallion chain",
+        "why": "V&A 363-1897 is catalogued Sarab or Hamadan, and 395-1880 as Hamadan or Sarab. The place is not one type, so the medallion is not drawn on this plate."
+      }
+    ],
+    "structure": [],
+    "structureGaps": []
+  },
+  "ardabil": {
+    "motifs": [],
+    "gaps": [
+      {
+        "label": "Hooked medallion",
+        "why": "This entry is 20th-century village work. The Safavid Ardabil carpet is a different object and is not used. No village Ardabil carpet was found to trace."
+      }
+    ],
+    "structure": [],
+    "structureGaps": []
+  },
+  "nw-persian": {
+    "motifs": [],
+    "gaps": [
+      {
+        "label": "Field motif",
+        "why": "The entry is a label for an uncertain village. No object catalogued that way was traced, so a Kurdish or Heriz drawing is not borrowed."
+      }
+    ],
+    "structure": [],
+    "structureGaps": []
+  },
+  "senneh": {
+    "motifs": [
+      {
+        "symbol": "senneh-boteh",
+        "title": "Senneh boteh rows",
+        "desc": "Botehs in offset rows. One points the other way.",
+        "caption": "Field of a Senneh kilim: eighteen bands of botehs which alternate direction in each row, outlined with small flowers.",
+        "source": {
+          "title": "V&A 294-1878",
+          "href": "https://collections.vam.ac.uk/item/O68170/"
+        },
+        "viewBox": "0 0 200 160"
+      },
+      {
+        "symbol": "senneh-diagonal",
+        "title": "Senneh diagonal border",
+        "desc": "Diagonal bands that reverse into a V.",
+        "caption": "Main border of red and white diagonal bands. In the upper and lower borders the diagonals reverse at the centre into a V.",
+        "source": {
+          "title": "V&A 294-1878",
+          "href": "https://collections.vam.ac.uk/item/O68170/"
+        },
+        "viewBox": "0 0 200 160"
+      }
+    ],
+    "gaps": [
+      {
+        "label": "Knotted Herati",
+        "why": "294-1878 is a slit-tapestry kilim, not a knotted Senneh pile rug. The Herati field and the diamond medallion of the pile rugs are not on it, and no knotted Senneh design description was opened."
+      }
+    ],
+    "structure": [
+      {
+        "symbol": "step-slit",
+        "title": "Senneh slit tapestry",
+        "desc": "Wefts turn back at a vertical gap. The gap is the slit.",
+        "caption": "Hand-woven woollen slit tapestry. The side finish is a returned weft.",
+        "source": {
+          "title": "V&A 294-1878",
+          "href": "https://collections.vam.ac.uk/item/O68170/"
+        },
+        "viewBox": "0 0 180 160"
+      }
+    ],
+    "structureGaps": [
+      {
+        "label": "Symmetric knot",
+        "why": "This object is flatweave, so the symmetric knot the guide gives for pile Senneh is not drawn from it."
+      }
+    ]
+  },
+  "bidjar": {
+    "motifs": [
+      {
+        "symbol": "bidjar-lattice",
+        "title": "Bijar diamond lattice",
+        "desc": "Diamonds in a lattice, each with a rosette, and a band of serrated leaves.",
+        "caption": "Fragment with a green diamond lattice. Each diamond encloses a rosette. Serrated leaves and flowers lie in horizontal bands.",
+        "source": {
+          "title": "V&A 991-1886",
+          "href": "https://collections.vam.ac.uk/item/O140628/"
+        },
+        "viewBox": "0 0 200 160"
+      },
+      {
+        "symbol": "bidjar-lozenge",
+        "title": "Bijar linked lozenges",
+        "desc": "Two lozenges linked by a bar, each with a small sprig.",
+        "caption": "Top and bottom of the field: linked lozenge compartments containing floral sprigs.",
+        "source": {
+          "title": "V&A 147-1884",
+          "href": "https://collections.vam.ac.uk/item/O67197/"
+        },
+        "viewBox": "0 0 200 140"
+      },
+      {
+        "symbol": "bidjar-leaf",
+        "title": "Bijar serrated leaf",
+        "desc": "A repeating serrated leaf.",
+        "caption": "Horizontal bands of long serrated leaves between the lattice diamonds.",
+        "source": {
+          "title": "V&A 991-1886",
+          "href": "https://collections.vam.ac.uk/item/O140628/"
+        },
+        "viewBox": "0 0 200 120"
+      }
+    ],
+    "gaps": [
+      {
+        "label": "Mina Khani",
+        "why": "None of the three Bijar records opened names a Mina Khani repeat, so it is not drawn."
+      }
+    ],
+    "structure": [],
+    "structureGaps": [
+      {
+        "label": "Knot",
+        "why": "The Bijar descriptions that were read do not state the knot."
+      }
+    ]
+  },
+  "hamadan": {
+    "motifs": [],
+    "gaps": [
+      {
+        "label": "Herati",
+        "why": "V&A 758(IS) is only “possibly Hamadan or Malayer.” 363-1897 is Sarab or Hamadan, and 395-1880 is Hamadan or Sarab. None is a single place, so the medallion is not drawn here."
+      }
+    ],
+    "structure": [],
+    "structureGaps": []
+  },
+  "kurdish": {
+    "motifs": [
+      {
+        "symbol": "kurdish-medallion",
+        "title": "Kurdish medallion",
+        "desc": "A wide medallion with an angular niche at each end and a hooked sprig above each niche. A bar crosses the middle.",
+        "caption": "The medallion stretches across the field. Each end is an angular niche flanked by two smaller ones, outlined so that the last colours sprout into double hooks.",
+        "source": {
+          "title": "V&A T.66-1996",
+          "href": "https://collections.vam.ac.uk/item/O117632/"
+        },
+        "viewBox": "0 0 200 140"
+      }
+    ],
+    "gaps": [
+      {
+        "label": "Boteh",
+        "why": "T.66-1996 does not describe a boteh. No second Kurdish carpet was opened."
+      },
+      {
+        "label": "All-over repeat",
+        "why": "The same carpet is a medallion field, not an all-over repeat."
+      }
+    ],
+    "structure": [],
+    "structureGaps": [
+      {
+        "label": "Knot",
+        "why": "The description of T.66-1996 that was read does not state the knot."
+      }
+    ]
+  },
+  "sultanabad": {
+    "motifs": [],
+    "gaps": [
+      {
+        "label": "Palmette lattice",
+        "why": "No Sultanabad workshop carpet with a design that could be traced was opened. The Iranica Ziegler cartoons are not a single traced sheet here."
+      }
+    ],
+    "structure": [],
+    "structureGaps": []
+  },
+  "ziegler": {
+    "motifs": [],
+    "gaps": [
+      {
+        "label": "Floral spray",
+        "why": "No Ziegler carpet or cartoon was opened far enough to trace a flower. The open floral drawing is not invented."
+      }
+    ],
+    "structure": [],
+    "structureGaps": []
+  },
+  "mahal": {
+    "motifs": [],
+    "gaps": [
+      {
+        "label": "Medallion",
+        "why": "No Mahallat carpet record was found."
+      }
+    ],
+    "structure": [],
+    "structureGaps": []
+  },
+  "farahan": {
+    "motifs": [
+      {
+        "symbol": "farahan-niche",
+        "title": "Farahan scalloped niche",
+        "desc": "A niche with a scalloped arch.",
+        "caption": "Millefleur prayer carpet. The niche is scalloped.",
+        "source": {
+          "title": "V&A T.99-1973",
+          "href": "https://collections.vam.ac.uk/item/O85147/"
+        },
+        "viewBox": "0 0 200 170"
+      },
+      {
+        "symbol": "farahan-vase",
+        "title": "Farahan vase",
+        "desc": "A vase with flowers rising from the mouth.",
+        "caption": "A vase decorated with floral arabesques, and bands of flowers and flower-sprays on a dark blue ground.",
+        "source": {
+          "title": "V&A T.99-1973",
+          "href": "https://collections.vam.ac.uk/item/O85147/"
+        },
+        "viewBox": "0 0 200 160"
+      },
+      {
+        "symbol": "farahan-palmette",
+        "title": "Farahan flaming palmette",
+        "desc": "A palmette with a pointed, flame-like head and two side stems.",
+        "caption": "One large flaming palmette beneath an inverted crescent, inside the niche.",
+        "source": {
+          "title": "V&A T.99-1973",
+          "href": "https://collections.vam.ac.uk/item/O85147/"
+        },
+        "viewBox": "0 0 200 170"
+      },
+      {
+        "symbol": "farahan-spandrel",
+        "title": "Farahan spandrel",
+        "desc": "A quarter of a scalloped diamond with an arabesque and a rosette.",
+        "caption": "White-ground scalloped half-diamond under the vase, with quarter-diamonds in the lower corners and matching upper spandrels.",
+        "source": {
+          "title": "V&A T.99-1973",
+          "href": "https://collections.vam.ac.uk/item/O85147/"
+        },
+        "viewBox": "0 0 160 160"
+      }
+    ],
+    "gaps": [
+      {
+        "label": "Herati",
+        "why": "T.99-1973 is the millefleur prayer design, not the Herati the guide also names for Farahan. A second Farahan Herati was not traced."
+      }
+    ],
+    "structure": [],
+    "structureGaps": [
+      {
+        "label": "Knot",
+        "why": "The description that was read does not state the knot."
+      }
+    ]
+  },
+  "lilihan": {
+    "motifs": [],
+    "gaps": [
+      {
+        "label": "Floral spray",
+        "why": "No Lilihan carpet record was found."
+      }
+    ],
+    "structure": [],
+    "structureGaps": []
+  },
+  "qashqai": {
+    "motifs": [
+      {
+        "symbol": "qashqai-niche",
+        "title": "Qashqai jagged niche",
+        "desc": "A diamond field with a stepped, jagged edge.",
+        "caption": "Double jagged niche. A blue jagged band separates the field from the corner medallions.",
+        "source": {
+          "title": "V&A T.4-2003",
+          "href": "https://collections.vam.ac.uk/item/O76734/"
+        },
+        "viewBox": "0 0 200 180"
+      },
+      {
+        "symbol": "qashqai-boteh",
+        "title": "Qashqai boteh",
+        "desc": "A boteh with a three-part crown and a diamond inside.",
+        "caption": "Offset debased botehs fill the yellow ground. Corner medallions repeat botehs on red.",
+        "source": {
+          "title": "V&A T.4-2003",
+          "href": "https://collections.vam.ac.uk/item/O76734/"
+        },
+        "viewBox": "0 0 180 170"
+      },
+      {
+        "symbol": "qashqai-bird",
+        "title": "Qashqai peacock",
+        "desc": "A bird with a three-feather crest and a tail of three feathers, each with an eye.",
+        "caption": "Several peacocks are scattered in the field among the botehs.",
+        "source": {
+          "title": "V&A T.4-2003",
+          "href": "https://collections.vam.ac.uk/item/O76734/"
+        },
+        "viewBox": "0 0 200 150"
+      },
+      {
+        "symbol": "qashqai-lattice",
+        "title": "Qashqai criss-cross border",
+        "desc": "A lattice of crossing bars.",
+        "caption": "Broad white-ground border with a criss-cross in black.",
+        "source": {
+          "title": "V&A T.4-2003",
+          "href": "https://collections.vam.ac.uk/item/O76734/"
+        },
+        "viewBox": "0 0 200 160"
+      }
+    ],
+    "gaps": [],
+    "structure": [
+      {
+        "symbol": "knot-open-left",
+        "title": "Qashqai knot open to the left",
+        "desc": "The stippled yarn wraps the right warp. The open side faces left.",
+        "caption": "Asymmetrical knot open to the left, around two threads. Two weft shoots. One cord oversewn with green and red wool.",
+        "source": {
+          "title": "V&A T.4-2003",
+          "href": "https://collections.vam.ac.uk/item/O76734/"
+        },
+        "viewBox": "0 0 240 200"
+      }
+    ],
+    "structureGaps": [
+      {
+        "label": "End finish",
+        "why": "The museum says the end finish is not original, so it is not drawn."
+      }
+    ]
+  },
+  "gabbeh": {
+    "motifs": [
+      {
+        "symbol": "gabbeh-pair",
+        "title": "Gabbeh horned animals",
+        "desc": "Two horned animals facing each other.",
+        "caption": "Upper left of the field: two horned animals facing each other.",
+        "source": {
+          "title": "V&A T.62-1995",
+          "href": "https://collections.vam.ac.uk/item/O117631/"
+        },
+        "viewBox": "0 0 200 140"
+      },
+      {
+        "symbol": "gabbeh-graze",
+        "title": "Gabbeh grazing animal",
+        "desc": "An animal with its head lowered and no horns.",
+        "caption": "Lower right of the field: one animal with a lowered head and no horns.",
+        "source": {
+          "title": "V&A T.62-1995",
+          "href": "https://collections.vam.ac.uk/item/O117631/"
+        },
+        "viewBox": "0 0 180 140"
+      },
+      {
+        "symbol": "gabbeh-camel",
+        "title": "Gabbeh camels",
+        "desc": "Two animals with a hump.",
+        "caption": "Lower border: two camels, both facing left.",
+        "source": {
+          "title": "V&A T.62-1995",
+          "href": "https://collections.vam.ac.uk/item/O117631/"
+        },
+        "viewBox": "0 0 200 140"
+      },
+      {
+        "symbol": "gabbeh-rosette",
+        "title": "Gabbeh rosette",
+        "desc": "A rosette with alternating petals.",
+        "caption": "Right-hand border: a rosette with red and white alternating petals.",
+        "source": {
+          "title": "V&A T.62-1995",
+          "href": "https://collections.vam.ac.uk/item/O117631/"
+        },
+        "viewBox": "0 0 180 150"
+      },
+      {
+        "symbol": "gabbeh-tally",
+        "title": "Gabbeh bar motif",
+        "desc": "A vertical line crossed by horizontal bars.",
+        "caption": "A dark blue motif of a vertical line with horizontal bars, in the upper border and again on the lower border.",
+        "source": {
+          "title": "V&A T.62-1995",
+          "href": "https://collections.vam.ac.uk/item/O117631/"
+        },
+        "viewBox": "0 0 180 160"
+      }
+    ],
+    "gaps": [],
+    "structure": [
+      {
+        "symbol": "knot-open-left",
+        "title": "Gabbeh knot open to the left",
+        "desc": "The stippled yarn wraps the right warp.",
+        "caption": "Asymmetrical knot open to the left. Pile about 2.5 cm. One cord oversewn alternately in red and light blue. Plain-weave ends of about 3 cm.",
+        "source": {
+          "title": "V&A T.62-1995",
+          "href": "https://collections.vam.ac.uk/item/O117631/"
+        },
+        "viewBox": "0 0 240 200"
+      }
+    ],
+    "structureGaps": []
+  },
+  "shiraz": {
+    "motifs": [],
+    "gaps": [
+      {
+        "label": "Diamond medallion",
+        "why": "No carpet catalogued as Shiraz tribal or village work was opened. The V&A hits for the word Shiraz were not rugs."
+      }
+    ],
+    "structure": [],
+    "structureGaps": []
+  },
+  "afshar": {
+    "motifs": [],
+    "gaps": [
+      {
+        "label": "Boteh",
+        "why": "No Afshar rug of Kerman was found to trace. The V&A hits for the word were not carpets."
+      }
+    ],
+    "structure": [],
+    "structureGaps": []
+  },
+  "persian-unnamed": {
+    "motifs": [],
+    "gaps": [
+      {
+        "label": "Motif",
+        "why": "No town or tribe is named, so a motif from a named Persian type is not drawn here."
+      }
+    ],
+    "structure": [],
+    "structureGaps": []
+  },
+  "kazak": {
+    "motifs": [
+      {
+        "symbol": "kazak-lozenge",
+        "title": "Kazak hooked lozenge",
+        "desc": "A hooked diamond with concentric diamonds and a cross at the centre.",
+        "caption": "Three lozenges, each with a hooked cruciform centre of concentric diamonds, outlined and hooked on all four sides.",
+        "source": {
+          "title": "V&A 400-1880",
+          "href": "https://collections.vam.ac.uk/item/O117768/"
+        },
+        "viewBox": "0 0 200 170"
+      },
+      {
+        "symbol": "kazak-niche",
+        "title": "Kazak niche",
+        "desc": "A stepped niche over a diamond.",
+        "caption": "Above and below the top lozenge, two niches in an angular cloudband, each with a line of small squares.",
+        "source": {
+          "title": "V&A 400-1880",
+          "href": "https://collections.vam.ac.uk/item/O117768/"
+        },
+        "viewBox": "0 0 200 160"
+      },
+      {
+        "symbol": "kazak-memling",
+        "title": "Kazak Memling gul",
+        "desc": "An octagon holding a horned diamond.",
+        "caption": "Three rows of Memling-like guls, each containing horned diamonds.",
+        "source": {
+          "title": "V&A 402-1880",
+          "href": "https://collections.vam.ac.uk/item/O152845/"
+        },
+        "viewBox": "0 0 200 170"
+      },
+      {
+        "symbol": "kazak-crab",
+        "title": "Kazak paired triangles",
+        "desc": "Two pairs of triangles joined at the base.",
+        "caption": "Main border of 400-1880: overlapping triangles joined at the base.",
+        "source": {
+          "title": "V&A 400-1880",
+          "href": "https://collections.vam.ac.uk/item/O117768/"
+        },
+        "viewBox": "0 0 200 150"
+      },
+      {
+        "symbol": "kazak-sun",
+        "title": "Kazak or Genje sunburst",
+        "desc": "A sunburst with a cross in the disc and a palmette above and below.",
+        "caption": "The museum catalogues this as Kazak or Genje: a sunburst on a red ground with one palmette above and one below. It is drawn once, on this plate.",
+        "source": {
+          "title": "V&A T.264-1927",
+          "href": "https://collections.vam.ac.uk/item/O67286/"
+        },
+        "viewBox": "0 0 200 170"
+      }
+    ],
+    "gaps": [],
+    "structure": [
+      {
+        "symbol": "knot-symmetric",
+        "title": "Kazak symmetrical knot",
+        "desc": "The stippled yarn wraps both warps.",
+        "caption": "Symmetrical knot around two warp threads. 400-1880 has two cords overcast in blue. 402-1880 has three cords overcast in red.",
+        "source": [
+          {
+            "title": "V&A 400-1880",
+            "href": "https://collections.vam.ac.uk/item/O117768/"
+          },
+          {
+            "title": "V&A 402-1880",
+            "href": "https://collections.vam.ac.uk/item/O152845/"
+          }
+        ],
+        "viewBox": "0 0 240 200"
+      }
+    ],
+    "structureGaps": [
+      {
+        "label": "Three-cord selvedge",
+        "why": "402-1880 has three cords. The shared overcast plate is a single cord, so the three-cord wrap is not drawn as one cord."
+      }
+    ]
+  },
+  "moghan": {
+    "motifs": [],
+    "gaps": [
+      {
+        "label": "Memling gul",
+        "why": "No carpet catalogued as Moghan was opened. The Memling gul from a Kazak carpet is drawn on the Kazak plate and is not repeated here."
+      }
+    ],
+    "structure": [],
+    "structureGaps": []
+  },
+  "seychour": {
+    "motifs": [],
+    "gaps": [
+      {
+        "label": "Seychour cross",
+        "why": "No carpet catalogued as Seychour was opened, so the cross and the running-dog border are not drawn."
+      }
+    ],
+    "structure": [],
+    "structureGaps": []
+  },
+  "kuba": {
+    "motifs": [],
+    "gaps": [
+      {
+        "label": "Field motif",
+        "why": "Perepedil and Lezghi, both of this district, are drawn on their own plates. No carpet catalogued only as Kuba, with a described field, was traced for this general entry."
+      }
+    ],
+    "structure": [],
+    "structureGaps": []
+  },
+  "perepedil": {
+    "motifs": [
+      {
+        "symbol": "perepedil-horn",
+        "title": "Perepedil curled horns",
+        "desc": "Pairs of curled horns, two rows.",
+        "caption": "The field is decorated with horizontal and vertical pairs of curled horns, the pattern the museum calls typical of Perepedil.",
+        "source": {
+          "title": "V&A T.444-1980",
+          "href": "https://collections.vam.ac.uk/item/O120778/"
+        },
+        "viewBox": "0 0 200 150"
+      },
+      {
+        "symbol": "perepedil-octagon",
+        "title": "Perepedil hooked octagon",
+        "desc": "An octagon with hooks and a diamond centre.",
+        "caption": "Along the central row, octagons with hooked angular decoration.",
+        "source": {
+          "title": "V&A T.444-1980",
+          "href": "https://collections.vam.ac.uk/item/O120778/"
+        },
+        "viewBox": "0 0 180 160"
+      },
+      {
+        "symbol": "perepedil-sprig",
+        "title": "Perepedil sprig",
+        "desc": "A stem with three flower heads.",
+        "caption": "Small sprigs, each with three flower heads, between the octagons.",
+        "source": {
+          "title": "V&A T.444-1980",
+          "href": "https://collections.vam.ac.uk/item/O120778/"
+        },
+        "viewBox": "0 0 180 160"
+      }
+    ],
+    "gaps": [
+      {
+        "label": "Kufic border",
+        "why": "The record that was read describes the field and does not describe a kufic border, so that border is not drawn."
+      }
+    ],
+    "structure": [
+      {
+        "symbol": "knot-symmetric",
+        "title": "Perepedil symmetrical knot",
+        "desc": "The stippled yarn wraps both warps.",
+        "caption": "Symmetrical knot around two warps. Two cotton weft shoots after each row.",
+        "source": {
+          "title": "V&A T.444-1980",
+          "href": "https://collections.vam.ac.uk/item/O120778/"
+        },
+        "viewBox": "0 0 240 200"
+      }
+    ],
+    "structureGaps": []
+  },
+  "shirvan": {
+    "motifs": [
+      {
+        "symbol": "shirvan-lozenge",
+        "title": "Shirvan stepped lozenge",
+        "desc": "A stepped lozenge with a hexagon and stems that end in blossoms.",
+        "caption": "Four linked stepped lozenges. Each holds stylised blossoms on stems from a central hexagon.",
+        "source": {
+          "title": "V&A T.119-1977",
+          "href": "https://collections.vam.ac.uk/item/O120775/"
+        },
+        "viewBox": "0 0 200 170"
+      },
+      {
+        "symbol": "shirvan-s",
+        "title": "Shirvan S motif",
+        "desc": "An S with a hook at each end.",
+        "caption": "Main border: elaborate S motifs on a red ground, with florets scattered on it.",
+        "source": {
+          "title": "V&A T.119-1977",
+          "href": "https://collections.vam.ac.uk/item/O120775/"
+        },
+        "viewBox": "0 0 200 120"
+      },
+      {
+        "symbol": "shirvan-cross",
+        "title": "Shirvan stepped cross",
+        "desc": "A square with a bar on each side.",
+        "caption": "Innermost border: stepped crosses.",
+        "source": {
+          "title": "V&A T.119-1977",
+          "href": "https://collections.vam.ac.uk/item/O120775/"
+        },
+        "viewBox": "0 0 180 120"
+      }
+    ],
+    "gaps": [],
+    "structure": [
+      {
+        "symbol": "knot-symmetric",
+        "title": "Shirvan symmetrical knot",
+        "desc": "The stippled yarn wraps both warps.",
+        "caption": "Symmetrical knot around two threads. Two weft shoots. One cord oversewn with white wool and cotton.",
+        "source": {
+          "title": "V&A T.119-1977",
+          "href": "https://collections.vam.ac.uk/item/O120775/"
+        },
+        "viewBox": "0 0 240 200"
+      }
+    ],
+    "structureGaps": []
+  },
+  "karabagh": {
+    "motifs": [
+      {
+        "symbol": "karabagh-diamond",
+        "title": "Karabagh serrated diamond",
+        "desc": "A diamond with a serrated edge and a pendant.",
+        "caption": "Three diamond medallions with pendants, serrated edges, on a dark pink ground. The museum says probably Karabagh.",
+        "source": {
+          "title": "V&A T.309-1920",
+          "href": "https://collections.vam.ac.uk/item/O153341/"
+        },
+        "viewBox": "0 0 200 190"
+      },
+      {
+        "symbol": "karabagh-boteh",
+        "title": "Karabagh boteh border",
+        "desc": "Two botehs linked by a short stem.",
+        "caption": "Main border: large botehs. In the lower border they are linked by geometric cloudbands.",
+        "source": {
+          "title": "V&A T.309-1920",
+          "href": "https://collections.vam.ac.uk/item/O153341/"
+        },
+        "viewBox": "0 0 200 160"
+      }
+    ],
+    "gaps": [
+      {
+        "label": "Dragon lattice",
+        "why": "The V&A dragon carpet 420-1906 is catalogued as the Caucasus, with no district. It is drawn on the unnamed Caucasian plate, not here."
+      }
+    ],
+    "structure": [],
+    "structureGaps": [
+      {
+        "label": "Knot",
+        "why": "The description of T.309-1920 that was read does not state the knot."
+      }
+    ]
+  },
+  "gendje": {
+    "motifs": [],
+    "gaps": [
+      {
+        "label": "Sunburst",
+        "why": "V&A T.264-1927 is catalogued Kazak or Genje and is drawn on the Kazak plate. It is not repeated here. No carpet catalogued only as Genje was traced."
+      }
+    ],
+    "structure": [],
+    "structureGaps": []
+  },
+  "zakatala": {
+    "motifs": [],
+    "gaps": [
+      {
+        "label": "Medallion",
+        "why": "No Zakatala carpet record was found."
+      }
+    ],
+    "structure": [],
+    "structureGaps": []
+  },
+  "lezghi": {
+    "motifs": [
+      {
+        "symbol": "lezghi-star",
+        "title": "Lezghi stepped star",
+        "desc": "A stepped star with a quartered diamond and hooks at the centre.",
+        "caption": "Two vertical rows of large stepped stars. Each has a quartered diamond in a double hooked frame at the centre, and two further stepped outlines.",
+        "source": {
+          "title": "V&A T.3-1924",
+          "href": "https://collections.vam.ac.uk/item/O117935/"
+        },
+        "viewBox": "0 0 200 200"
+      },
+      {
+        "symbol": "lezghi-cross",
+        "title": "Lezghi cross of squares",
+        "desc": "A cross of squares, each with a rosette, on a chequered bar.",
+        "caption": "Central row: large crosses of eight squares, each with a small rosette, on yellow chequered bands.",
+        "source": {
+          "title": "V&A T.3-1924",
+          "href": "https://collections.vam.ac.uk/item/O117935/"
+        },
+        "viewBox": "0 0 200 180"
+      }
+    ],
+    "gaps": [],
+    "structure": [
+      {
+        "symbol": "knot-symmetric",
+        "title": "Lezghi symmetrical knot",
+        "desc": "The stippled yarn wraps both warps.",
+        "caption": "Symmetrical knot around two threads. Two cords overcast with red wool.",
+        "source": {
+          "title": "V&A T.3-1924",
+          "href": "https://collections.vam.ac.uk/item/O117935/"
+        },
+        "viewBox": "0 0 240 200"
+      },
+      {
+        "symbol": "step-soumak",
+        "title": "Lezghi soumak end",
+        "desc": "The working weft goes forward over four warps and back under two.",
+        "caption": "The end is three rows of plain soumak, over four threads and back under two, then weft twining and a knotted fringe.",
+        "source": {
+          "title": "V&A T.3-1924",
+          "href": "https://collections.vam.ac.uk/item/O117935/"
+        },
+        "viewBox": "0 0 220 170"
+      }
+    ],
+    "structureGaps": []
+  },
+  "caucasian-unnamed": {
+    "motifs": [
+      {
+        "symbol": "cauc-leaf",
+        "title": "Caucasian dragon-carpet lattice",
+        "desc": "Zigzag leaf bands with a rosette on the stem.",
+        "caption": "The lattice is horizontal zigzags of elongated leaves. Each leaf has a stem bearing rosettes. The museum names the place as the Caucasus and does not name a district.",
+        "source": {
+          "title": "V&A 420-1906",
+          "href": "https://collections.vam.ac.uk/item/O100820/"
+        },
+        "viewBox": "0 0 200 150"
+      },
+      {
+        "symbol": "cauc-dragon",
+        "title": "Caucasian dragon",
+        "desc": "A long spotted body, four legs, a head, and a floral tail.",
+        "caption": "In the long panels, spotted dragons with floral tails, and pairs of animals in the panels below.",
+        "source": {
+          "title": "V&A 420-1906",
+          "href": "https://collections.vam.ac.uk/item/O100820/"
+        },
+        "viewBox": "0 0 200 140"
+      }
+    ],
+    "gaps": [
+      {
+        "label": "Village boteh",
+        "why": "This carpet is the 17th-century dragon type. A later village boteh is not on it."
+      }
+    ],
+    "structure": [
+      {
+        "symbol": "knot-symmetric",
+        "title": "Dragon-carpet symmetrical knot",
+        "desc": "The stippled yarn wraps both warps.",
+        "caption": "Symmetrical knot around two warp threads. Two weft shoots. The side and end finishes are not original, so they are not drawn.",
+        "source": {
+          "title": "V&A 420-1906",
+          "href": "https://collections.vam.ac.uk/item/O100820/"
+        },
+        "viewBox": "0 0 240 200"
+      }
+    ],
+    "structureGaps": []
+  },
+  "oushak": {
+    "motifs": [
+      {
+        "symbol": "oushak-medallion",
+        "title": "Medallion Ushak",
+        "desc": "A lobed medallion with an arabesque cross inside.",
+        "caption": "Central medallion of floral and vegetal motifs. The museum calls the whole field an ogival pattern of medallions and rosettes in offset rows.",
+        "source": {
+          "title": "V&A T.71-1914",
+          "href": "https://collections.vam.ac.uk/item/O85243/"
+        },
+        "viewBox": "0 0 200 180"
+      },
+      {
+        "symbol": "oushak-rosette",
+        "title": "Medallion Ushak half rosette",
+        "desc": "A rosette cut by the repeat, so half of it shows.",
+        "caption": "Four large rosettes in half-view surround the central medallion.",
+        "source": {
+          "title": "V&A T.71-1914",
+          "href": "https://collections.vam.ac.uk/item/O85243/"
+        },
+        "viewBox": "0 0 160 170"
+      },
+      {
+        "symbol": "oushak-star",
+        "title": "Star Ushak pendant medallion",
+        "desc": "A large diamond with bracket pendants on four sides and a cross at the centre.",
+        "caption": "The carpet the museum calls a Star Ushak. The field medallion is a pendant diamond with tracery between the main motifs.",
+        "source": {
+          "title": "V&A T.274-1910",
+          "href": "https://collections.vam.ac.uk/item/O98835/"
+        },
+        "viewBox": "0 0 200 180"
+      }
+    ],
+    "gaps": [],
+    "structure": [],
+    "structureGaps": [
+      {
+        "label": "Knot",
+        "why": "The Ushak descriptions that were read give knot counts and do not say which knot was used."
+      }
+    ]
+  },
+  "konya": {
+    "motifs": [
+      {
+        "symbol": "konya-star",
+        "title": "Konya stars",
+        "desc": "Eight-point stars in offset rows, with a dot in the spaces.",
+        "caption": "Field of stars on a yellow ground.",
+        "source": {
+          "title": "V&A T.442-1980",
+          "href": "https://collections.vam.ac.uk/item/O368538/"
+        },
+        "viewBox": "0 0 200 170"
+      },
+      {
+        "symbol": "konya-border",
+        "title": "Konya star border",
+        "desc": "A row of the same eight-point stars above a dotted line.",
+        "caption": "The border repeats the field star. A dotted guard sits inside it.",
+        "source": {
+          "title": "V&A T.442-1980",
+          "href": "https://collections.vam.ac.uk/item/O368538/"
+        },
+        "viewBox": "0 0 200 120"
+      }
+    ],
+    "gaps": [
+      {
+        "label": "Stepped diamond",
+        "why": "T.442-1980 is the star field. It does not show the stepped diamond the guide also names, and no second Konya carpet was opened."
+      }
+    ],
+    "structure": [],
+    "structureGaps": [
+      {
+        "label": "Knot",
+        "why": "The museum note does not state the knot."
+      }
+    ]
+  },
+  "turkish-prayer": {
+    "motifs": [],
+    "gaps": [
+      {
+        "label": "Mihrab",
+        "why": "No prayer rug catalogued as Ladik, Kayseri, Bergama, Mudjur or Kula was opened. The Yomut mihrab is a different type and is not repeated here."
+      }
+    ],
+    "structure": [],
+    "structureGaps": []
+  },
+  "tulu": {
+    "motifs": [],
+    "gaps": [
+      {
+        "label": "Field",
+        "why": "No tulu rug record was found."
+      }
+    ],
+    "structure": [],
+    "structureGaps": []
+  },
+  "hereke": {
+    "motifs": [
+      {
+        "symbol": "hereke-arabesque",
+        "title": "Hereke arabesque",
+        "desc": "Repeating S-curves with a small flower in the spaces.",
+        "caption": "Field covered with a grid of thin arabesques and tiny flower heads. The museum says Hereke or Kum Kapı.",
+        "source": {
+          "title": "V&A T.22-1970",
+          "href": "https://collections.vam.ac.uk/item/O122293/"
+        },
+        "viewBox": "0 0 200 160"
+      },
+      {
+        "symbol": "hereke-palmette",
+        "title": "Hereke palmette meander",
+        "desc": "A scrolling stem with two palmettes and a rosette.",
+        "caption": "Main border: a floral meander with arabesques and large palmettes.",
+        "source": {
+          "title": "V&A T.22-1970",
+          "href": "https://collections.vam.ac.uk/item/O122293/"
+        },
+        "viewBox": "0 0 200 130"
+      }
+    ],
+    "gaps": [],
+    "structure": [
+      {
+        "symbol": "knot-symmetric",
+        "title": "Hereke symmetrical knot",
+        "desc": "The stippled yarn wraps both warps. The cut ends rise between them.",
+        "caption": "Symmetrical knot, the Turkish or Gördes knot, as this entry’s source describes it for Hereke.",
+        "source": {
+          "title": "Wikipedia, “Hereke carpet”",
+          "href": "https://en.wikipedia.org/wiki/Hereke_carpet"
+        },
+        "viewBox": "0 0 240 200"
+      },
+      {
+        "symbol": "structure-depressed",
+        "title": "Hereke depressed warps",
+        "desc": "Alternate warp ends sit lower. The stippled weft is the one pulled tight. Step 1 is that pull.",
+        "caption": "Silk warps, depressed. Two weft shoots after each row.",
+        "source": {
+          "title": "V&A T.22-1970",
+          "href": "https://collections.vam.ac.uk/item/O122293/"
+        },
+        "viewBox": "0 0 220 140"
+      }
+    ],
+    "structureGaps": []
+  },
+  "herki": {
+    "motifs": [],
+    "gaps": [
+      {
+        "label": "Geometric band",
+        "why": "No Herki rug record was found."
+      }
+    ],
+    "structure": [],
+    "structureGaps": []
+  },
+  "turkish-village": {
+    "motifs": [],
+    "gaps": [
+      {
+        "label": "Motif",
+        "why": "No village is named, so a motif from a named Turkish type is not drawn here."
+      }
+    ],
+    "structure": [],
+    "structureGaps": []
+  },
+  "mamluk": {
+    "motifs": [
+      {
+        "symbol": "mamluk-medallion",
+        "title": "Mamluk medallion",
+        "desc": "A many-sided blue medallion, an oval inside it, and an eight-point star.",
+        "caption": "A multi-sided blue medallion with a ring of papyrus. Inside, a red oval and a green octagon hold an angular eight-point interlaced star.",
+        "source": {
+          "title": "V&A T.26-1943",
+          "href": "https://collections.vam.ac.uk/item/O100822/"
+        },
+        "viewBox": "0 0 200 170"
+      },
+      {
+        "symbol": "mamluk-papyrus",
+        "title": "Mamluk papyrus",
+        "desc": "A fan of three leaves on a stem, with two smaller leaves below.",
+        "caption": "The papyrus design in the medallion ring and again in the border.",
+        "source": {
+          "title": "V&A T.26-1943",
+          "href": "https://collections.vam.ac.uk/item/O100822/"
+        },
+        "viewBox": "0 0 200 160"
+      },
+      {
+        "symbol": "mamluk-cartouche",
+        "title": "Mamluk border cartouche",
+        "desc": "A cartouche between two circles, with a hexagon in the cartouche.",
+        "caption": "Border of red circles alternating with green cartouches. At the sides the central cartouche becomes a circle. A blue hexagon sits in the cartouche.",
+        "source": {
+          "title": "V&A T.26-1943",
+          "href": "https://collections.vam.ac.uk/item/O100822/"
+        },
+        "viewBox": "0 0 200 140"
+      }
+    ],
+    "gaps": [],
+    "structure": [
+      {
+        "symbol": "knot-open-left",
+        "title": "Mamluk knot open to the left",
+        "desc": "The stippled yarn wraps the right warp.",
+        "caption": "On the Cairo fragment 150-1908 the knot is asymmetrical, open to the left, around two threads, with three weft shoots after each row.",
+        "source": {
+          "title": "V&A 150-1908",
+          "href": "https://collections.vam.ac.uk/item/O108875/"
+        },
+        "viewBox": "0 0 240 200"
+      }
+    ],
+    "structureGaps": []
+  },
+  "chinese-deco": {
+    "motifs": [],
+    "gaps": [
+      {
+        "label": "Floral spray",
+        "why": "No Nichols or Chinese Art Deco carpet was found. The museum search for Nichols did not return a rug."
+      }
+    ],
+    "structure": [],
+    "structureGaps": []
+  },
+  "peking": {
+    "motifs": [],
+    "gaps": [
+      {
+        "label": "Central medallion",
+        "why": "No Peking carpet record was found."
+      }
+    ],
+    "structure": [],
+    "structureGaps": []
+  },
+  "khotan": {
+    "motifs": [
+      {
+        "symbol": "khotan-cluster",
+        "title": "Khotan five-blossom cluster",
+        "desc": "Five blossoms, one in the centre and four around it.",
+        "caption": "Groups of five blossoms, with other floral forms, on a red ground.",
+        "source": {
+          "title": "V&A T.201-1925",
+          "href": "https://collections.vam.ac.uk/item/O485626/"
+        },
+        "viewBox": "0 0 200 160"
+      },
+      {
+        "symbol": "khotan-sprig",
+        "title": "Khotan three-blossom sprig",
+        "desc": "A stem with three blossoms.",
+        "caption": "Inner border: three-blossomed sprigs on blue.",
+        "source": {
+          "title": "V&A T.201-1925",
+          "href": "https://collections.vam.ac.uk/item/O485626/"
+        },
+        "viewBox": "0 0 180 150"
+      },
+      {
+        "symbol": "khotan-wave",
+        "title": "Khotan wave border",
+        "desc": "A running wave of two parallel lines.",
+        "caption": "Outer border: a conventional wave pattern.",
+        "source": {
+          "title": "V&A T.201-1925",
+          "href": "https://collections.vam.ac.uk/item/O485626/"
+        },
+        "viewBox": "0 0 210 150"
+      }
+    ],
+    "gaps": [
+      {
+        "label": "Pomegranate tree",
+        "why": "T.201-1925 describes blossom groups, not a pomegranate tree. That tree is not drawn."
+      }
+    ],
+    "structure": [],
+    "structureGaps": [
+      {
+        "label": "Knot",
+        "why": "The note that was read says wool pile on a cotton warp and does not state the knot."
+      }
+    ]
+  },
+  "rya": {
+    "motifs": [],
+    "gaps": [
+      {
+        "label": "Wedding figures",
+        "why": "No historic wedding ryijy with a described motif was opened. V&A CIRC.597-1969, Saaren Vaahtera, is a 1969 designer piece and its motif is not described, so it is not drawn."
+      }
+    ],
+    "structure": [],
+    "structureGaps": []
+  },
+  "european-designer": {
+    "motifs": [],
+    "gaps": [
+      {
+        "label": "Motif",
+        "why": "No designer rug with a described motif was opened. Saaren Vaahtera, 1969, is named in the V&A and its drawing is not described."
+      }
+    ],
+    "structure": [],
+    "structureGaps": []
+  },
+  "navajo": {
+    "motifs": [
+      {
+        "symbol": "navajo-diamonds",
+        "title": "Two Grey Hills diamonds",
+        "desc": "Two diamonds, joined, inside a broad frame.",
+        "caption": "Two central diamonds, interlocking and joined, with broad edges. Natural wool. Early Rug period, about 1920.",
+        "source": {
+          "title": "Peabody Museum 981-20-10/58637",
+          "href": "https://collections.peabody.harvard.edu/objects/details/66454"
+        },
+        "viewBox": "0 0 200 170"
+      }
+    ],
+    "gaps": [
+      {
+        "label": "Storm pattern",
+        "why": "The guide names storm patterns and does not describe the shape. This Two Grey Hills rug does not show one."
+      },
+      {
+        "label": "Cross",
+        "why": "The same rug is described as diamonds, not crosses, so a cross is not drawn."
+      }
+    ],
+    "structure": [
+      {
+        "symbol": "step-navajo",
+        "title": "Navajo continuous warp",
+        "desc": "Step 1 is one warp that loops and is not cut. Step 2 is a weft join with no slit.",
+        "caption": "The warp is one continuous length, so there is no cut fringe. The slit weave of kilims is not used.",
+        "source": {
+          "title": "Wikipedia, “Navajo weaving”",
+          "href": "https://en.wikipedia.org/wiki/Navajo_weaving"
+        },
+        "viewBox": "0 0 230 160"
+      }
+    ],
+    "structureGaps": []
+  },
+  "hooked": {
+    "motifs": [],
+    "gaps": [
+      {
+        "label": "Floral motif",
+        "why": "No hooked rug in a museum record was opened, so the floral, geometric, and pictorial motifs are not drawn."
+      }
+    ],
+    "structure": [
+      {
+        "symbol": "step-hook",
+        "title": "Hooked loop",
+        "desc": "A hook pulls one stippled loop through a woven base. Step 1 is that pull.",
+        "caption": "Loops of yarn or fabric strips are pulled through a stiff woven base with a hook.",
+        "source": {
+          "title": "Wikipedia, “Rug hooking”",
+          "href": "https://en.wikipedia.org/wiki/Rug_hooking"
+        },
+        "viewBox": "0 0 220 160"
+      }
+    ],
+    "structureGaps": []
+  },
+  "kilim": {
+    "motifs": [
+      {
+        "symbol": "kilim-stem",
+        "title": "Kilim flowering stem",
+        "desc": "Two vertical stems, each with blossoms at the joints.",
+        "caption": "Dark blue field with blossom-bearing stems in yellow, repeated down the length. Eight complete bands.",
+        "source": {
+          "title": "V&A 649-1893",
+          "href": "https://collections.vam.ac.uk/item/O122058/"
+        },
+        "viewBox": "0 0 160 170"
+      },
+      {
+        "symbol": "kilim-figure",
+        "title": "Kilim figures",
+        "desc": "Two small standing figures.",
+        "caption": "Main border: small anthropomorphic figures in offset rows.",
+        "source": {
+          "title": "V&A 649-1893",
+          "href": "https://collections.vam.ac.uk/item/O122058/"
+        },
+        "viewBox": "0 0 180 140"
+      },
+      {
+        "symbol": "kilim-zigzag",
+        "title": "Kilim zigzag",
+        "desc": "Two parallel zigzag lines.",
+        "caption": "Inner and outer borders: a zigzag separating two bands.",
+        "source": {
+          "title": "V&A 649-1893",
+          "href": "https://collections.vam.ac.uk/item/O122058/"
+        },
+        "viewBox": "0 0 200 150"
+      }
+    ],
+    "gaps": [],
+    "structure": [
+      {
+        "symbol": "step-slit",
+        "title": "Kilim slit",
+        "desc": "Each weft turns back at the colour join. The dashed line is the slit.",
+        "caption": "Slit tapestry. The slits are interrupted, not the full length, and they have been stitched. Returned wefts at the sides.",
+        "source": {
+          "title": "V&A 649-1893",
+          "href": "https://collections.vam.ac.uk/item/O122058/"
+        },
+        "viewBox": "0 0 180 160"
+      }
+    ],
+    "structureGaps": []
+  },
+  "bessarabian": {
+    "motifs": [],
+    "gaps": [
+      {
+        "label": "Rose wreath",
+        "why": "V&A T.412-1998 is a tapestry the search returned for Bessarabia, described only as blue and cream, possibly Russia, Ukraine or Romania. No rose or wreath is described, so none is drawn."
+      }
+    ],
+    "structure": [],
+    "structureGaps": []
+  },
+  "soumak": {
+    "motifs": [
+      {
+        "symbol": "soumak-palmette",
+        "title": "Soumak palmettes",
+        "desc": "Palmettes stepped along a diagonal.",
+        "caption": "Seven bands of three palmettes. White forms one diagonal. Yellow alternates with green on the next.",
+        "source": {
+          "title": "V&A 366-1878",
+          "href": "https://collections.vam.ac.uk/item/O67133/"
+        },
+        "viewBox": "0 0 180 160"
+      },
+      {
+        "symbol": "soumak-octagon",
+        "title": "Soumak octagon border",
+        "desc": "An octagon with a cross and a hooked frame.",
+        "caption": "Main border: octagons with a central cross inside two hooked frames.",
+        "source": {
+          "title": "V&A 366-1878",
+          "href": "https://collections.vam.ac.uk/item/O67133/"
+        },
+        "viewBox": "0 0 180 160"
+      },
+      {
+        "symbol": "soumak-dog",
+        "title": "Soumak running dog",
+        "desc": "A reciprocal running-dog line.",
+        "caption": "Outermost border: reciprocal running dog in dark brown and red.",
+        "source": {
+          "title": "V&A 366-1878",
+          "href": "https://collections.vam.ac.uk/item/O67133/"
+        },
+        "viewBox": "0 0 200 120"
+      },
+      {
+        "symbol": "soumak-flame",
+        "title": "Soumak flame medallion",
+        "desc": "A flame-edged medallion with a star.",
+        "caption": "A second Caucasian soumak: flame-edged medallions in the offset central row, between paired blossoms.",
+        "source": {
+          "title": "V&A T.14-1911",
+          "href": "https://collections.vam.ac.uk/item/O67295/"
+        },
+        "viewBox": "0 0 200 180"
+      }
+    ],
+    "gaps": [],
+    "structure": [
+      {
+        "symbol": "step-soumak",
+        "title": "Soumak wrap",
+        "desc": "Step 1 goes forward over four warps. Step 2 comes back under two. The working weft is stippled.",
+        "caption": "Countered soumak. The pattern weft passes over four warp threads and back under two, with one foundation shoot after each row.",
+        "source": {
+          "title": "V&A 366-1878",
+          "href": "https://collections.vam.ac.uk/item/O67133/"
+        },
+        "viewBox": "0 0 220 170"
+      }
+    ],
+    "structureGaps": []
+  },
+  "pictorial": {
+    "motifs": [],
+    "gaps": [
+      {
+        "label": "Village scene",
+        "why": "No pictorial flatweave with a described scene was opened, so the townscape is not drawn."
+      }
+    ],
+    "structure": [],
+    "structureGaps": []
+  }
+}
