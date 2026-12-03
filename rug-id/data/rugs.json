@@ -1,0 +1,2585 @@
+[
+  {
+    "id": "yomut",
+    "name": "Yomut",
+    "group": "turkmen",
+    "regionSlug": "other",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "emptyEntry": true,
+    "why": "The guide has no Yomut section yet."
+  },
+  {
+    "id": "ersari",
+    "name": "Ersari",
+    "group": "turkmen",
+    "regionSlug": "amu-darya",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Ersari tribes of the Amu Darya (Oxus) valley. Most pieces in the trade are 19th to early 20th century.",
+    "schematic": {
+      "src": "data/schematics/ersari.svg",
+      "caption": "Schematic of large octagonal guls in columns. Not a measured drawing."
+    },
+    "checks": {
+      "knot": {
+        "text": "Asymmetric knot."
+      },
+      "pile": {
+        "text": "Used antique Turkmen are typically low pile, with holes, patches and frayed ends."
+      },
+      "structure": {
+        "text": "Coarser, larger-scale drawing than Tekke. Wool foundation, sometimes goat hair. Often wide flatwoven ends when complete."
+      },
+      "motifs": {
+        "text": "Large octagonal guls in columns."
+      },
+      "colours": {
+        "chips": [
+          {
+            "swatch": "madder",
+            "label": "Madder red"
+          },
+          {
+            "swatch": "brick",
+            "label": "Brick"
+          },
+          {
+            "swatch": "deepblue",
+            "label": "Deep blue"
+          },
+          {
+            "swatch": "ivory",
+            "label": "Ivory"
+          },
+          {
+            "swatch": "apricot",
+            "label": "Apricot"
+          }
+        ],
+        "text": "Madder-red to brick field, with deep blue, ivory and apricot accents. Saturated reds and clear blues with gentle abrash point to natural dyes."
+      },
+      "edges": {
+        "text": "Often wide flatwoven ends when complete. Original sides and ends add to interest."
+      }
+    },
+    "notable": "Lustrous wool and original sides and ends add to interest.",
+    "redFlags": "Painted-in, tinted, worn areas, especially in dark blues. Harsh orange-red synthetic dyes. Modern Pakistani Bokhara rugs sold as antique Turkmen: cotton foundation, machine-even edges."
+  },
+  {
+    "id": "tekke",
+    "name": "Tekke",
+    "group": "turkmen",
+    "regionSlug": "akhal-merv",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Tekke, the largest Turkmen tribe, from the Akhal and Merv oases of Turkmenistan. Most antique pieces are 19th century.",
+    "schematic": {
+      "src": "data/schematics/tekke.svg",
+      "caption": "Schematic of a quartered gul with a smaller gul beside it. The guide says rows of quartered Tekke guls with small minor guls between them."
+    },
+    "checks": {
+      "knot": {
+        "text": "Asymmetric knot."
+      },
+      "pile": {
+        "text": "Silky wool is named under what makes a piece notable. Pile length is not given."
+      },
+      "structure": {
+        "text": "Very fine, tight weave. Made in many formats: main carpets, ensi door rugs, bags (torba, chuval) and trappings. Intact flatwoven ends, called elems, add value. Insect damage in the wool foundation is a red flag."
+      },
+      "motifs": {
+        "text": "Rows of quartered Tekke guls with small minor guls between them."
+      },
+      "colours": {
+        "chips": [
+          {
+            "swatch": "red",
+            "label": "Red"
+          },
+          {
+            "swatch": "redbrown",
+            "label": "Red-brown"
+          },
+          {
+            "swatch": "deepblue",
+            "label": "Dark blue"
+          },
+          {
+            "swatch": "ivory",
+            "label": "Ivory"
+          },
+          {
+            "swatch": "madder",
+            "label": "Madder"
+          }
+        ],
+        "text": "Red to red-brown field. Dark blue, ivory and red palette. A deep madder red with depth, not a flat brown. Chemically washed, bleached-pink reds are a red flag."
+      },
+      "edges": {
+        "text": "Intact flatwoven ends, elems, add value."
+      }
+    },
+    "notable": "Crisp, fine gul drawing and silky wool.",
+    "redFlags": "Other tribes, Yomut and Saryk, and modern Tekke Bokhara copies are often mislabelled Tekke. Chemically washed, bleached-pink reds. Heavy wear hidden with dye. Insect damage in the wool foundation."
+  },
+  {
+    "id": "chodor",
+    "name": "Chodor",
+    "group": "turkmen",
+    "regionSlug": "khiva",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Chodor Turkmen of north-west Turkmenistan and the Khiva (Khorezm) region. Mostly 19th century.",
+    "schematic": {
+      "src": "data/schematics/chodor.svg",
+      "caption": "Schematic of guls in staggered diagonal rows."
+    },
+    "checks": {
+      "knot": null,
+      "pile": null,
+      "structure": {
+        "text": "Big tears with simple repair are structural problems, not character. The guide does not describe the knot or the foundation."
+      },
+      "motifs": {
+        "text": "Ertmen guls set in staggered, interlocking diagonal rows that read as a lattice."
+      },
+      "colours": {
+        "chips": [
+          {
+            "swatch": "aubergine",
+            "label": "Aubergine"
+          },
+          {
+            "swatch": "plum",
+            "label": "Plum-brown"
+          },
+          {
+            "swatch": "ivory",
+            "label": "Ivory"
+          },
+          {
+            "swatch": "terracotta",
+            "label": "Terracotta"
+          },
+          {
+            "swatch": "navy",
+            "label": "Navy"
+          },
+          {
+            "swatch": "teal",
+            "label": "Teal"
+          }
+        ],
+        "text": "Signature aubergine or plum-brown field. Ivory, terracotta, navy and teal. A clear, even aubergine field, not muddy."
+      },
+      "edges": {
+        "text": "Full length with original ends is what the guide treats as notable. Selvedge structure is not described."
+      }
+    },
+    "notable": "A clear, even aubergine field, not muddy. Full length with original ends.",
+    "redFlags": "Yomut or Ersari pieces mislabelled as Chodor. Corroded, brittle dark-brown areas."
+  },
+  {
+    "id": "ensi",
+    "name": "Ensi (Turkmen door rug)",
+    "group": "turkmen",
+    "regionSlug": "other",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "A format rather than a tribe. The ensi hung over the door of a Turkmen yurt. Made by several tribes, Tekke, Yomut, Ersari and others. Mostly 19th century.",
+    "schematic": {
+      "src": "data/schematics/ensi.svg",
+      "caption": "Schematic of a field divided into quarters by a cross, with an arch at the top."
+    },
+    "checks": {
+      "knot": null,
+      "pile": null,
+      "structure": {
+        "text": "Usually around 4 x 5 ft. The gul and motif drawing should match the claimed tribe."
+      },
+      "motifs": {
+        "text": "Field divided into quarters by a cross, often with an arch at the top. Filled with candelabra-like or tree forms and small repeating motifs.",
+        "placeholders": [
+          {
+            "label": "Tree drawing",
+            "why": "The guide says candelabra-like or tree forms and does not describe the drawing."
+          }
+        ]
+      },
+      "colours": {
+        "chips": [
+          {
+            "swatch": "madder",
+            "label": "Madder"
+          }
+        ],
+        "text": "Good madder reds are part of what the guide treats as notable. Chemically washed pinks are a red flag."
+      },
+      "edges": {
+        "text": "Intact ends are part of what the guide treats as notable. An incomplete cross layout is a red flag."
+      }
+    },
+    "notable": "Clear quartered layout, good madder reds and intact ends. The gul and motif drawing should match the claimed tribe.",
+    "redFlags": "Modern Pakistani Bokhara door rugs sold as antique ensi. Incomplete cross layout. Chemically washed pinks."
+  },
+  {
+    "id": "turkomen",
+    "name": "Turkmen / Turkomen (tribe not named)",
+    "group": "turkmen",
+    "regionSlug": "other",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Generic dealer label for Turkmen work where the tribe is not specified. Turkomen is an older spelling.",
+    "schematic": {
+      "src": "data/schematics/turkomen.svg",
+      "caption": "Schematic of repeating guls in rows. The guide also names a stepped diamond pattern on one piece, which is not drawn."
+    },
+    "checks": {
+      "knot": {
+        "text": "Asymmetric knots."
+      },
+      "pile": null,
+      "structure": {
+        "text": "Cotton warps, and very even, machine-like rows, are red flags rather than a described structure. Tribal attribution drives value far more than the generic label."
+      },
+      "motifs": {
+        "text": "Repeating guls in rows on red or rust fields, and geometric borders. Another piece has a stepped diamond pattern."
+      },
+      "colours": {
+        "chips": [
+          {
+            "swatch": "red",
+            "label": "Red"
+          },
+          {
+            "swatch": "rust",
+            "label": "Rust"
+          }
+        ],
+        "text": "Red or rust fields. Synthetic magenta or orange is a red flag."
+      },
+      "edges": {
+        "text": "Very even, machine-like rows are a red flag. A positive edge finish is not described."
+      }
+    },
+    "notable": "Ask which tribe and why: knot, gul type, colours.",
+    "redFlags": "Vague attribution used to sell modern Bokhara production as vintage. Synthetic magenta or orange. Cotton warps. Very even, machine-like rows."
+  },
+  {
+    "id": "afghan-turkmen",
+    "name": "Afghan Turkmen (Khal Mohammadi / Beshir style)",
+    "group": "turkmen",
+    "regionSlug": "northern-afghanistan",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Turkmen weaving from northern Afghanistan. Khal Mohammadi is a trade name for Afghan-Turkmen quality rugs made by the producer Khal Mohammad, based in Mazar-i-Sharif, so these are vintage to modern rather than antique. Beshir is an older subgroup of the Ersari Turkmen of the Amu Darya valley, Turkmenistan, Uzbekistan and Afghanistan, and Beshir rugs are also made by Afghan nomads and villagers today.",
+    "schematic": {
+      "src": "data/schematics/afghan-turkmen.svg",
+      "caption": "Schematic of octagonal guls linked by lines, for the Khal Mohammadi description. Beshir does not use guls as the main motif."
+    },
+    "checks": {
+      "knot": {
+        "text": "Khal Mohammadi: asymmetric knot. Dense knots clearly visible on the back, and the pattern mirrors the front. The guide does not give a separate Beshir knot."
+      },
+      "pile": null,
+      "structure": {
+        "text": "Khal Mohammadi: wool on wool. Beshir: roughly 60 to 160 knots per square inch. The label is likely Khal Mohammadi or Beshir style."
+      },
+      "motifs": {
+        "text": "Khal Mohammadi: dense rows of octagonal guls linked by a fine line grid. Beshir, unlike most Turkmen, does not use guls as the main motif. Instead, allover repeating leaf, vine, flower and sometimes animal forms.",
+        "placeholders": [
+          {
+            "label": "Leaf and animal drawing",
+            "why": "The guide names leaf, vine, flower and sometimes animal forms and does not describe the drawing."
+          }
+        ]
+      },
+      "colours": {
+        "chips": [
+          {
+            "swatch": "wine",
+            "label": "Wine red"
+          },
+          {
+            "swatch": "burgundy",
+            "label": "Burgundy"
+          },
+          {
+            "swatch": "deepblue",
+            "label": "Deep blue"
+          }
+        ],
+        "text": "Khal Mohammadi: deep wine-red to burgundy ground, often with slight abrash. Beshir: paler colours alongside the usual deep reds and blues. For Khal Mohammadi quality, a deep warm red, not flat, harsh or orange-leaning."
+      },
+      "edges": {
+        "empty": true,
+        "why": "A general selvedge is not described."
+      }
+    },
+    "notable": "For Khal Mohammadi quality: dense knots clearly visible on the back, wool with a natural sheen, crisp gul outlines, and a deep warm red. Old Beshirs with allover non-gul designs are collectable and expensive. Afghan style pieces are a newer, lower-priced market.",
+    "redFlags": "The style is widely reproduced, so judge colour, gul shape, material and the back together. Style in a description is a hedged attribution, not a confirmed tribe."
+  },
+  {
+    "id": "heriz",
+    "name": "Heriz",
+    "group": "persian",
+    "regionSlug": "heriz-district",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Heriz district villages near Tabriz, north-west Iran. Most pieces in the trade date from about 1880 to 1940.",
+    "schematic": {
+      "src": "data/schematics/heriz.svg",
+      "caption": "Schematic of a large angular centre medallion with corner spandrels."
+    },
+    "checks": {
+      "knot": {
+        "text": "Symmetric knot."
+      },
+      "pile": {
+        "text": "Even pile with no thin lines is part of what the guide treats as notable. Pile length is not given. Very thick, durable wool."
+      },
+      "structure": {
+        "text": "Very thick, durable wool on a cotton foundation. Symmetric knot. Mostly room sizes. Some Heriz have all-over designs instead."
+      },
+      "motifs": {
+        "text": "Large angular centre medallion with bold corner spandrels. Geometric, architectural drawing. Some pieces have all-over designs instead."
+      },
+      "colours": {
+        "chips": [
+          {
+            "swatch": "brick",
+            "label": "Brick"
+          },
+          {
+            "swatch": "ivory",
+            "label": "Ivory"
+          },
+          {
+            "swatch": "blue",
+            "label": "Blue"
+          },
+          {
+            "swatch": "copper",
+            "label": "Copper"
+          }
+        ],
+        "text": "Brick-red, ivory or blue fields. Strong copper and brick reds with abrash. 19th-century pieces have softer colours and more irregular drawing. Mid-century pieces with synthetic oranges are a red flag."
+      },
+      "edges": {
+        "text": "Wavy edges or cupping are a red flag. A described selvedge is not given."
+      }
+    },
+    "notable": "Even pile with no thin lines. Strong copper and brick reds with abrash. 19th-century pieces have softer colours and more irregular drawing.",
+    "redFlags": "Painted-in wear along dark outlines. Mid-century pieces with synthetic oranges. Indian or Pakistani Heriz-design rugs labelled Persian. Wavy edges or cupping."
+  },
+  {
+    "id": "bakshaish",
+    "name": "Bakshaish",
+    "group": "persian",
+    "regionSlug": "heriz-district",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Bakshaish (Bakhshayesh) village in the Heriz region. Mostly about 1850 to 1900.",
+    "schematic": {
+      "src": "data/schematics/bakshaish.svg",
+      "caption": "Schematic of a boteh. The guide glosses boteh as paisley. Not a measured drawing of a particular rug."
+    },
+    "checks": {
+      "knot": null,
+      "pile": null,
+      "structure": {
+        "text": "Often squarish, gallery or long-runner formats. Earlier and more artistic than Heriz, in the guide’s words. Brittle foundation in very old pieces is a red flag. Knot and weft are not described."
+      },
+      "motifs": {
+        "text": "Boteh, tree or free-form medallions.",
+        "placeholders": [
+          {
+            "label": "Tree drawing",
+            "why": "The guide names tree forms and does not describe the drawing."
+          }
+        ]
+      },
+      "colours": {
+        "chips": [
+          {
+            "swatch": "camel",
+            "label": "Camel"
+          },
+          {
+            "swatch": "salmon",
+            "label": "Salmon"
+          },
+          {
+            "swatch": "sky",
+            "label": "Sky blue"
+          },
+          {
+            "swatch": "salmon",
+            "label": "Soft red"
+          }
+        ],
+        "text": "Abrashed camel, salmon, sky blue and soft red. The soft-red chip is only a stand-in for the name. Natural, irregular abrash is a plus. Camel and soft-blue grounds."
+      },
+      "edges": {
+        "text": "Original ends are part of what the guide treats as notable. Selvedge is not described."
+      }
+    },
+    "notable": "Natural, irregular abrash is a plus. Camel and soft-blue grounds. Original ends.",
+    "redFlags": "Later Heriz relabelled Bakshaish to raise the price. Re-dyed or tinted areas. Heavy repiling. Brittle foundation in very old pieces."
+  },
+  {
+    "id": "serapi",
+    "name": "Serapi",
+    "group": "persian",
+    "regionSlug": "heriz-district",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Trade name for the finest older rugs of the Heriz district. About 1870 to 1900.",
+    "schematic": {
+      "src": "data/schematics/serapi.svg",
+      "caption": "Schematic of a large angular medallion on an open field. Runners can carry a row of medallions."
+    },
+    "checks": {
+      "knot": null,
+      "pile": null,
+      "structure": {
+        "text": "Cotton foundation. More open drawing than Heriz. Dry rot in the cotton is a red flag. Knot type is not stated."
+      },
+      "motifs": {
+        "text": "Spacious field with a large angular medallion, or a row of medallions on runners. More open drawing than Heriz."
+      },
+      "colours": {
+        "chips": [
+          {
+            "swatch": "ivory",
+            "label": "Ivory"
+          },
+          {
+            "swatch": "camel",
+            "label": "Camel"
+          },
+          {
+            "swatch": "terracotta",
+            "label": "Terracotta"
+          },
+          {
+            "swatch": "softblue",
+            "label": "Soft blue"
+          },
+          {
+            "swatch": "salmon",
+            "label": "Salmon"
+          }
+        ],
+        "text": "Ivory, camel or terracotta field. Soft blues and salmon. Light, open field with true camel and salmon tones."
+      },
+      "edges": {
+        "text": "Full original size, borders not cut down. Cut-down and re-bound borders are a red flag."
+      }
+    },
+    "notable": "Light, open field with true camel and salmon tones. Full original size, borders not cut down.",
+    "redFlags": "Serapi applied to any Heriz. Cut-down and re-bound borders. Reweaves hidden with paint. Dry rot in the cotton."
+  },
+  {
+    "id": "karaja",
+    "name": "Karaja (Karadja)",
+    "group": "persian",
+    "regionSlug": "heriz-district",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Karaja village in the Heriz district. Late 19th and 20th century.",
+    "schematic": {
+      "src": "data/schematics/karaja.svg",
+      "caption": "Schematic of hooked octagon medallions in a row."
+    },
+    "checks": {
+      "knot": null,
+      "pile": {
+        "text": "Hard-wearing coarse wool. Pile length is not given."
+      },
+      "structure": {
+        "text": "Small rugs and runners. Single-wefted, hard-wearing coarse wool. Single wefts visible on the back."
+      },
+      "motifs": {
+        "text": "A row of two or three geometric medallions, often hooked octagons, on red or blue."
+      },
+      "colours": {
+        "chips": [
+          {
+            "swatch": "red",
+            "label": "Red"
+          },
+          {
+            "swatch": "blue",
+            "label": "Blue"
+          }
+        ],
+        "text": "Red or blue. Saturated reds and blues. Synthetic orange is a red flag."
+      },
+      "edges": {
+        "text": "Missing guard borders at the ends are a red flag."
+      }
+    },
+    "notable": "Clean medallion drawing, saturated reds and blues. Single wefts visible on the back.",
+    "redFlags": "1960s to 1980s production sold as antique. Synthetic orange. Missing guard borders at the ends."
+  },
+  {
+    "id": "serab",
+    "name": "Serab (Sarab)",
+    "group": "persian",
+    "regionSlug": "sarab",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Sarab town and villages, East Azerbaijan, north-west Iran. Late 19th to early 20th century.",
+    "schematic": {
+      "src": "data/schematics/serab.svg",
+      "caption": "Schematic of a chain of medallions. The guide says a chain of hooked medallions on a narrow field. The hooks are not drawn on this chain."
+    },
+    "checks": {
+      "knot": null,
+      "pile": {
+        "text": "Thick, coarse wool."
+      },
+      "structure": {
+        "text": "Long runners. Narrow field. Wide multiple borders. Thick, coarse wool. Knot type is not stated."
+      },
+      "motifs": {
+        "text": "A chain of hooked medallions on a narrow camel-hair or terracotta field. Wide multiple borders. Weavers’ signatures or dates are occasionally knotted into the corners."
+      },
+      "colours": {
+        "chips": [
+          {
+            "swatch": "camel",
+            "label": "Camel"
+          },
+          {
+            "swatch": "terracotta",
+            "label": "Terracotta"
+          }
+        ],
+        "text": "Camel-hair or terracotta field. Natural, undyed camel-hair fields are part of what the guide treats as notable."
+      },
+      "edges": {
+        "text": "Corner damage is a red flag. Shortened runners are a red flag. Wide multiple borders are part of the type."
+      }
+    },
+    "notable": "Natural, undyed camel-hair fields. Full length. Signatures add interest.",
+    "redFlags": "Camel field re-coloured with dye. Shortened runners. Corner damage."
+  },
+  {
+    "id": "ardabil",
+    "name": "Ardabil (village rugs)",
+    "group": "persian",
+    "regionSlug": "ardabil",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Ardabil region, north-west Iran near the Caucasus border. Mostly 20th-century village work.",
+    "checks": {
+      "knot": null,
+      "pile": null,
+      "structure": {
+        "text": "Not the same as the famous 16th-century Ardabil Carpet design, which is copied by Tabriz and Kashan city workshops. Knot and foundation are not described for the village rugs. The guide says to check foundation and dyes."
+      },
+      "motifs": {
+        "text": "Caucasian-looking geometric designs: hooked medallions, Kazak- or Shirvan-like motifs."
+      },
+      "colours": {
+        "text": "The guide does not give a general palette. Synthetic dyes in mid-century pieces are a red flag."
+      },
+      "edges": null
+    },
+    "notable": "Check foundation and dyes, and compare with genuine Caucasian rugs of the same look.",
+    "redFlags": "Sellers conflating village Ardabil rugs with Ardabil-design palace copies. Synthetic dyes in mid-century pieces."
+  },
+  {
+    "id": "nw-persian",
+    "name": "Early North-West Persian",
+    "group": "persian",
+    "regionSlug": "north-west-iran",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Generic label for 19th-century or earlier rugs from north-west Iran where the exact village is uncertain.",
+    "checks": {
+      "knot": null,
+      "pile": null,
+      "structure": {
+        "text": "Long rugs and runners. Wool foundation. A wool foundation and natural dyes support an early claim. Look for honest age wear, not repiling. Knot type is not stated."
+      },
+      "motifs": {
+        "text": "Archaic geometric or Kurdish-style designs."
+      },
+      "colours": {
+        "text": "Natural dyes and rich abrash."
+      },
+      "edges": null
+    },
+    "notable": "A wool foundation and natural dyes support an early claim. Look for honest age wear, not repiling.",
+    "redFlags": "Early antique used loosely for 1920s pieces. Crude or extensive restoration. Corroded browns."
+  },
+  {
+    "id": "senneh",
+    "name": "Senneh",
+    "group": "persian",
+    "regionSlug": "kurdistan",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Sanandaj (Senneh), Kurdistan province, western Iran. 19th to early 20th century.",
+    "schematic": {
+      "src": "data/schematics/senneh.svg",
+      "caption": "Schematic of one boteh, for the tiny repeating boteh the guide names. A Herati pattern is also named and is not drawn."
+    },
+    "checks": {
+      "knot": {
+        "text": "Despite the name, true Senneh rugs use the symmetric knot. The guide says the term Senneh knot means the asymmetric knot."
+      },
+      "pile": {
+        "text": "Very fine, thin, closely clipped pile that feels like cloth. Even clipped pile. Worn runners down to the knots are a red flag."
+      },
+      "structure": {
+        "text": "Single-wefted, so the back feels rough like sandpaper. Splits and holes from the thin foundation are a red flag. Silk side cords or warps in the finest pieces."
+      },
+      "motifs": {
+        "text": "Tiny repeating boteh or Herati patterns, often with a diamond medallion.",
+        "placeholders": [
+          {
+            "label": "Herati drawing",
+            "why": "The guide names a Herati pattern and does not describe the shape."
+          }
+        ]
+      },
+      "colours": null,
+      "edges": {
+        "text": "Silk side cords or warps in the finest pieces. Worn ends down to the knots are a red flag."
+      }
+    },
+    "notable": "Rough back, crisp micro-patterns, even clipped pile. Silk side cords or warps in the finest pieces.",
+    "redFlags": "Splits and holes from the thin foundation. Worn runners down to the knots. Bidjar or Hamadan rugs mislabelled."
+  },
+  {
+    "id": "bidjar",
+    "name": "Bidjar",
+    "group": "persian",
+    "regionSlug": "kurdistan",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Bijar and surrounding Kurdish villages, Kurdistan province, north-west Iran. Mostly late 19th to early 20th century for antiques.",
+    "checks": {
+      "knot": {
+        "text": "Symmetric knot."
+      },
+      "pile": null,
+      "structure": {
+        "text": "The iron rug: extremely dense, heavy and stiff. Usually double-wefted and tightly packed. Real density and resistance to folding. Do not fold an old Bidjar hard, as the foundation can crack. A floppy rug sold as Bidjar is a red flag. Dry, brittle foundation is a red flag."
+      },
+      "motifs": {
+        "text": "Herati, Mina Khani or medallion designs.",
+        "placeholders": [
+          {
+            "label": "Herati drawing",
+            "why": "The guide names Herati and does not describe the shape."
+          },
+          {
+            "label": "Mina Khani drawing",
+            "why": "The guide names Mina Khani and does not describe the shape."
+          }
+        ]
+      },
+      "colours": {
+        "text": "Deep colours."
+      },
+      "edges": null
+    },
+    "notable": "Real density and resistance to folding. Do not fold an old Bidjar hard, as the foundation can crack.",
+    "redFlags": "A floppy rug sold as Bidjar. Soft modern Bidjar design copies. Painted-in wear. Dry, brittle foundation."
+  },
+  {
+    "id": "hamadan",
+    "name": "Hamadan",
+    "group": "persian",
+    "regionSlug": "hamadan",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Hamadan city and hundreds of surrounding villages, western Iran. Late 19th to mid-20th century.",
+    "schematic": {
+      "src": "data/schematics/hamadan.svg",
+      "caption": "Schematic of a pole medallion."
+    },
+    "checks": {
+      "knot": null,
+      "pile": {
+        "text": "Thick pile. Good thick pile is part of what the guide treats as notable."
+      },
+      "structure": {
+        "text": "Village-made, single-wefted, thick-pile rugs. Cotton foundation. Scatter sizes and runners are typical. A single weft visible on the back."
+      },
+      "motifs": {
+        "text": "Geometric medallions, or all-over Herati.",
+        "placeholders": [
+          {
+            "label": "Herati drawing",
+            "why": "The guide names all-over Herati and does not describe the shape."
+          }
+        ]
+      },
+      "colours": {
+        "chips": [
+          {
+            "swatch": "camel",
+            "label": "Camel"
+          },
+          {
+            "swatch": "indigo",
+            "label": "Indigo"
+          }
+        ],
+        "text": "Camel-hair areas are common. Natural camel and indigo. Synthetic dyes on very common 1950s to 1970s production are a red flag."
+      },
+      "edges": null
+    },
+    "notable": "A single weft visible on the back. Good thick pile. Natural camel and indigo.",
+    "redFlags": "Very common 1950s to 1970s production with synthetic dyes sold as antique. Moth damage in camel areas."
+  },
+  {
+    "id": "kurdish",
+    "name": "Kurdish (Persian and Anatolian)",
+    "group": "persian",
+    "regionSlug": "kurdish-iran-anatolia",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Kurdish tribes and villages of western and north-west Iran and eastern Anatolia. 19th to 20th century.",
+    "schematic": {
+      "src": "data/schematics/kurdish.svg",
+      "caption": "Schematic of a boteh. Not every Kurdish rug uses it."
+    },
+    "checks": {
+      "knot": null,
+      "pile": {
+        "text": "Thick, glossy wool. Heavy, floppy handle."
+      },
+      "structure": {
+        "text": "Thick, glossy wool, often on a wool foundation. Heavy, floppy handle. A bag face, added in the guide on 20 Oct 2026, is the knotted front panel of a woven storage bag, sold on its own as a small mat once the back is cut away."
+      },
+      "motifs": {
+        "text": "Geometric medallions, boteh or all-over designs.",
+        "placeholders": [
+          {
+            "label": "Floral drawing",
+            "why": "The bag-face borders are named as floral and are not drawn."
+          }
+        ]
+      },
+      "colours": {
+        "text": "Bold, saturated colours. Deep, glossy wool and strong natural colours. Synthetic dyes in post-1930 pieces are a red flag."
+      },
+      "edges": {
+        "text": "Original ends and sides. The bag face has frayed edges. Shortened, cut-and-joined rugs are a red flag."
+      }
+    },
+    "notable": "Deep, glossy wool and strong natural colours. Original ends and sides. The bag face asks far less than the full Kurdish rugs because it is Beat, with holes, frayed edges and missing pile.",
+    "redFlags": "Corroded browns. Moth damage in a wool foundation. Shortened, cut-and-joined rugs. Synthetic dyes in post-1930 pieces."
+  },
+  {
+    "id": "sultanabad",
+    "name": "Sultanabad",
+    "group": "persian",
+    "regionSlug": "sultanabad-arak",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Sultanabad, now Arak, region, western Iran. Workshop production about 1870 to 1920 for Western markets. Also modern Sultanabad-design rugs from India, Pakistan and Afghanistan.",
+    "checks": {
+      "knot": null,
+      "pile": {
+        "text": "Loose, thick weave. Pile length beyond that is not given."
+      },
+      "structure": {
+        "text": "Loose, thick weave. Mostly very large carpets. Knot type is not stated. Antique versus contemporary is the key question: check foundation, wear pattern and dyes."
+      },
+      "motifs": {
+        "text": "Large-scale, open floral or palmette lattices and vines.",
+        "placeholders": [
+          {
+            "label": "Floral drawing",
+            "why": "The guide names floral and palmette lattices and does not describe the drawing."
+          }
+        ]
+      },
+      "colours": {
+        "chips": [
+          {
+            "swatch": "terracotta",
+            "label": "Terracotta"
+          },
+          {
+            "swatch": "navy",
+            "label": "Navy"
+          },
+          {
+            "swatch": "softblue",
+            "label": "Soft blue"
+          },
+          {
+            "swatch": "rose",
+            "label": "Rose"
+          }
+        ],
+        "text": "Terracotta, navy, soft blues and rose."
+      },
+      "edges": null
+    },
+    "notable": "Antique versus contemporary is the key question: check foundation, wear pattern and dyes.",
+    "redFlags": "Contemporary pieces priced as antique. Artificially distressed new rugs. Tinted worn areas."
+  },
+  {
+    "id": "ziegler",
+    "name": "Ziegler Mahal",
+    "group": "persian",
+    "regionSlug": "sultanabad-arak",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Made for Ziegler & Co. in the Sultanabad/Arak region of central Persia, about 1880 to 1910.",
+    "checks": {
+      "knot": null,
+      "pile": null,
+      "structure": {
+        "text": "Mostly room-size and oversize. Dry rot is a red flag. Knot type is not stated."
+      },
+      "motifs": {
+        "text": "Large-scale, airy floral designs adapted to Western taste.",
+        "placeholders": [
+          {
+            "label": "Floral drawing",
+            "why": "The guide names airy floral designs and does not describe the drawing."
+          }
+        ]
+      },
+      "colours": {
+        "chips": [
+          {
+            "swatch": "camel",
+            "label": "Camel"
+          },
+          {
+            "swatch": "ivory",
+            "label": "Ivory"
+          },
+          {
+            "swatch": "sage",
+            "label": "Sage"
+          },
+          {
+            "swatch": "softblue",
+            "label": "Soft blue"
+          },
+          {
+            "swatch": "rose",
+            "label": "Rose"
+          }
+        ],
+        "text": "Soft palettes of camel, ivory, sage, soft blue and rose. Genuine age and soft natural dyes."
+      },
+      "edges": {
+        "empty": true,
+        "why": "A general selvedge is not described."
+      }
+    },
+    "notable": "Genuine age and soft natural dyes. Value falls steeply with tears and big repairs.",
+    "redFlags": "Ziegler used for any modern Afghan or Pakistani Ziegler-design rug, which the guide calls very common. Dry rot."
+  },
+  {
+    "id": "mahal",
+    "name": "Mahal",
+    "group": "persian",
+    "regionSlug": "sultanabad-arak",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Mahal (Mahallat) area villages around Arak, western Iran. Late 19th to mid-20th century.",
+    "checks": {
+      "knot": null,
+      "pile": {
+        "text": "The guide says to check pile depth. A depth is not given. Thick wool on cotton."
+      },
+      "structure": {
+        "text": "The coarser village cousin of Ziegler and Sultanabad rugs. Thick wool on cotton. Knot type is not stated."
+      },
+      "motifs": {
+        "text": "Floral medallion or all-over designs."
+      },
+      "colours": {
+        "text": "The guide says to check colour quality and does not name hues. Synthetic dyes in post-1940 pieces are a red flag."
+      },
+      "edges": null
+    },
+    "notable": "Check pile depth and colour quality.",
+    "redFlags": "An ordinary Mahal with Ziegler added to the name. Painted wear. Synthetic dyes in post-1940 pieces."
+  },
+  {
+    "id": "farahan",
+    "name": "Farahan Sarouk",
+    "group": "persian",
+    "regionSlug": "sultanabad-arak",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Farahan district near Arak, western Iran. About 1880 to 1920. Farahan Sarouk means the earlier, finer Sarouk.",
+    "checks": {
+      "knot": null,
+      "pile": {
+        "text": "Fine, short pile. Heavy wear down to the knots is a red flag."
+      },
+      "structure": {
+        "text": "Double-wefted. Tight, fine weave. Knot type is not stated."
+      },
+      "motifs": {
+        "text": "Compact medallion with angular floral drawing.",
+        "placeholders": [
+          {
+            "label": "Floral drawing",
+            "why": "The guide says angular floral drawing and does not describe the flowers."
+          }
+        ]
+      },
+      "colours": {
+        "text": "Soft colours. The guide does not name the hues. Re-painted red fields typical of 1930s American Sarouks are a red flag."
+      },
+      "edges": {
+        "text": "Trimmed ends are a red flag."
+      }
+    },
+    "notable": "Tight, fine weave and soft, natural colours.",
+    "redFlags": "Re-painted red fields typical of 1930s American Sarouks. Heavy wear down to the knots. Trimmed ends."
+  },
+  {
+    "id": "lilihan",
+    "name": "Lilihan",
+    "group": "persian",
+    "regionSlug": "sultanabad-arak",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Lilihan village near Arak in central Iran, associated with Armenian village weavers. Mostly early 20th century.",
+    "checks": {
+      "knot": null,
+      "pile": null,
+      "structure": {
+        "text": "Village rugs related to the Sarouk family. Sound foundation is part of what the guide treats as notable. Knot type is not stated."
+      },
+      "motifs": {
+        "text": "Floral sprays and a botanical medallion.",
+        "placeholders": [
+          {
+            "label": "Floral drawing",
+            "why": "The guide names floral sprays and a botanical medallion and does not describe the drawing."
+          }
+        ]
+      },
+      "colours": {
+        "chips": [
+          {
+            "swatch": "raspberry",
+            "label": "Raspberry"
+          }
+        ],
+        "text": "Often on a raspberry-red field. Natural colour with gentle abrash. Flat synthetic pinks and over-washed pastels are red flags."
+      },
+      "edges": null
+    },
+    "notable": "Lively village drawing rather than a stiff commercial look. Natural colour with gentle abrash. Sound foundation.",
+    "redFlags": "Modern commercial lookalikes with flat synthetic pinks. Over-washed pastels. Heavy reweaves."
+  },
+  {
+    "id": "qashqai",
+    "name": "Qashqai",
+    "group": "persian",
+    "regionSlug": "fars",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Qashqai nomadic confederation, Fars province, south-west Iran. 19th to 20th century.",
+    "schematic": {
+      "src": "data/schematics/qashqai.svg",
+      "caption": "Schematic of interlocking diamonds."
+    },
+    "checks": {
+      "knot": null,
+      "pile": {
+        "text": "Lustrous wool. Glossy wool."
+      },
+      "structure": {
+        "text": "Lustrous wool on a wool foundation. Also cane, striped, designs. Knot type is not stated."
+      },
+      "motifs": {
+        "text": "Diamond, lozenge, medallions, animals and birds, boteh and small filler motifs. Also cane, striped, designs.",
+        "placeholders": [
+          {
+            "label": "Bird and animal drawing",
+            "why": "The guide names animals and birds and does not describe the drawing."
+          }
+        ]
+      },
+      "colours": {
+        "text": "Multicolour side overcasting is named. Field hues are not named. Synthetic orange or pink is a red flag."
+      },
+      "edges": {
+        "text": "Side cords are often overcast in alternating colours, called barber pole. The colours of that overcasting are not named."
+      }
+    },
+    "notable": "Glossy wool, multicolour side overcasting, lively small motifs.",
+    "redFlags": "Synthetic orange or pink. Worn areas touched up with marker. Afshar or Khamseh rugs mislabelled."
+  },
+  {
+    "id": "gabbeh",
+    "name": "Gabbeh",
+    "group": "persian",
+    "regionSlug": "fars",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Luri and Qashqai tribes of Fars, south-west Iran. Antique tribal pieces versus a huge modern commercial category.",
+    "schematic": {
+      "src": "data/schematics/gabbeh.svg",
+      "caption": "Schematic of stripes, one of the minimal designs the guide names. Open fields, small animals and blocks are also named."
+    },
+    "checks": {
+      "knot": null,
+      "pile": {
+        "text": "Thick, coarse, long pile. Heavy and floppy."
+      },
+      "structure": {
+        "text": "Many wefts between knot rows. Heavy and floppy. Knot type is not stated. Age matters enormously: antique tribal Gabbehs versus post-1980 commercial ones."
+      },
+      "motifs": {
+        "text": "Minimal designs: open fields, stripes, small animals or blocks.",
+        "placeholders": [
+          {
+            "label": "Animal drawing",
+            "why": "The guide names small animals and does not describe them."
+          }
+        ]
+      },
+      "colours": {
+        "text": "Look for natural undyed wool. The guide does not name hues. Chemical colours are a red flag."
+      },
+      "edges": null
+    },
+    "notable": "Age matters enormously: antique tribal Gabbehs versus post-1980 commercial ones. Look for natural undyed wool and bold abstract layouts.",
+    "redFlags": "Modern commercial Gabbeh, 1990s onwards, sold as antique. Chemical colours."
+  },
+  {
+    "id": "shiraz",
+    "name": "Shiraz",
+    "group": "persian",
+    "regionSlug": "fars",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Market name for tribal and village rugs sold through Shiraz, Fars province. Qashqai, Khamseh and Luri weavers.",
+    "schematic": {
+      "src": "data/schematics/shiraz.svg",
+      "caption": "Schematic of a large central medallion."
+    },
+    "checks": {
+      "knot": null,
+      "pile": null,
+      "structure": {
+        "text": "Wool foundation. Usually coarser than Qashqai. Good wool and complete sides are what count. Knot type is not stated."
+      },
+      "motifs": {
+        "text": "Geometric diamond medallions."
+      },
+      "colours": {
+        "chips": [
+          {
+            "swatch": "red",
+            "label": "Red"
+          },
+          {
+            "swatch": "blue",
+            "label": "Blue"
+          }
+        ],
+        "text": "Red and blue palettes."
+      },
+      "edges": {
+        "text": "Complete sides are what count. A floppy, distorted shape is a red flag."
+      }
+    },
+    "notable": "Good wool and complete sides are what count.",
+    "redFlags": "Mid-century tourist-grade Shiraz with synthetic dyes. Floppy, distorted shape."
+  },
+  {
+    "id": "afshar",
+    "name": "Afshar",
+    "group": "persian",
+    "regionSlug": "kerman",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Afshar tribes of Kerman province, south-east Iran. 19th to early 20th century.",
+    "schematic": {
+      "src": "data/schematics/afshar.svg",
+      "caption": "Schematic of a diamond lattice, one of the designs the guide names. Boteh and chicken designs are also named. The chicken is not drawn."
+    },
+    "checks": {
+      "knot": null,
+      "pile": {
+        "text": "Low pile with re-bound sides is a red flag, not a described pile type."
+      },
+      "structure": {
+        "text": "Often squarish. Long striped flatwoven ends when complete. Knot type is not stated."
+      },
+      "motifs": {
+        "text": "Boteh, chicken or diamond-lattice designs.",
+        "placeholders": [
+          {
+            "label": "Chicken drawing",
+            "why": "The guide names a chicken design and does not describe it."
+          }
+        ]
+      },
+      "colours": {
+        "chips": [
+          {
+            "swatch": "deepblue",
+            "label": "Deep blue"
+          },
+          {
+            "swatch": "red",
+            "label": "Red"
+          },
+          {
+            "swatch": "ivory",
+            "label": "Ivory"
+          }
+        ],
+        "text": "Deep blue and red with ivory."
+      },
+      "edges": {
+        "text": "Long striped flatwoven ends when complete. Original ends. Low pile with re-bound sides is a red flag."
+      }
+    },
+    "notable": "Squarish proportions, lively drawing, original ends.",
+    "redFlags": "Low pile with re-bound sides. Corroded black areas."
+  },
+  {
+    "id": "baluch",
+    "name": "Baluch",
+    "group": "persian",
+    "regionSlug": "khorasan-sistan",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Baluch tribes of Khorasan, north-east Iran, Sistan and western Afghanistan. Late 19th to mid-20th century. The Baluch Rugs sheet on this site places the weaving in Khorasan and Sistan, in northeastern Iran, and not in Makran.",
+    "schematic": {
+      "src": "data/schematics/baluch.svg",
+      "caption": "Schematic of a mihrab arch. The Baluch Rugs sheet also draws a prayer niche."
+    },
+    "checks": {
+      "knot": {
+        "text": "Guide: asymmetric knot. Baluch Rugs sheet: asymmetrical knot, the Persian or Senna knot, open to the left. The left warp is not encircled."
+      },
+      "pile": {
+        "text": "Guide: glossy wool, and silky, lustrous wool is the hallmark. Baluch Rugs sheet: pile is two-ply wool, loosely twisted. Traditional carpets use sheep and goat wool."
+      },
+      "structure": {
+        "text": "Guide: small rugs and prayer rugs, and striped cane designs. Baluch Rugs sheet: knots on the warps, with two brown or dark-brown weft shoots between the rows. Warp is light two-ply wool, Z-spun and S-twisted, and cotton in newer pieces. Older warps are light wool."
+      },
+      "motifs": {
+        "text": "Guide: a mihrab arch, sometimes a camel-hair field, and striped cane designs. Baluch Rugs sheet: honeycomb of lozenges, octagons in a row, a prayer niche sometimes filled with undyed camel hair, and angular plant forms. That sheet says motif names are not well recorded, so it adds none."
+      },
+      "colours": {
+        "chips": [
+          {
+            "swatch": "navy",
+            "label": "Navy"
+          },
+          {
+            "swatch": "aubergine",
+            "label": "Aubergine"
+          },
+          {
+            "swatch": "rust",
+            "label": "Rust"
+          },
+          {
+            "swatch": "brown",
+            "label": "Brown"
+          },
+          {
+            "swatch": "ivory",
+            "label": "Ivory"
+          },
+          {
+            "swatch": "camel",
+            "label": "Camel"
+          }
+        ],
+        "text": "Guide: dark palette of navy, aubergine, rust and brown, with small ivory highlights, and sometimes a camel-hair field. Baluch Rugs sheet: dark red, blue, brown, camel and ivory. Camel hair there is undyed. Those sheet colours are named on that page, not measured here. The chips above are the guide’s names."
+      },
+      "edges": {
+        "text": "Guide: original flatwoven ends and sides. Dull, dry wool is a red flag, and corroded dark areas turned to holes. Baluch Rugs sheet: side finish is a dark brown or black goat-hair selvedge, up to 2 centimetres wide, shown there as a double cord. Triple and quadruple cords are usual too. A braided selvedge is rare."
+      }
+    },
+    "notable": "Guide: silky, lustrous wool is the hallmark, with original flatwoven ends and sides.",
+    "redFlags": "Guide: dull, dry wool. Corroded dark areas turned to holes. Modern Afghan Baluch with chemical wash.",
+    "extraNotes": [
+      {
+        "label": "Baluch Rugs sheet",
+        "text": [
+          {
+            "href": "#baluch-sheet",
+            "text": "Baluch Rugs"
+          },
+          " is the sheet directly below this entry. Points taken from it are marked above. It does not replace this guide entry."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "persian-unnamed",
+    "name": "Persian (origin not named)",
+    "group": "persian",
+    "regionSlug": "other",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Iran, where the dealer gives no town or tribe.",
+    "checks": {
+      "knot": null,
+      "pile": null,
+      "structure": {
+        "text": "Ask for the origin, knot type, foundation and age, then compare with the matching section."
+      },
+      "motifs": {
+        "text": "Varies."
+      },
+      "colours": {
+        "empty": true,
+        "why": "The guide does not give a general palette."
+      },
+      "edges": {
+        "text": "One antique village example has an unusual wide border. A general edge is not described."
+      }
+    },
+    "notable": "Ask for the origin, knot type, foundation and age, then compare with the matching section.",
+    "redFlags": "Persian used loosely for Indian, Pakistani or Chinese rugs in Persian designs."
+  },
+  {
+    "id": "kazak",
+    "name": "Kazak (including Bordjalou)",
+    "group": "caucasian",
+    "regionSlug": "kazak",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Kazak (Gazakh) district of the south-west Caucasus: Armenia, Georgia, western Azerbaijan. Mostly about 1860 to 1920. Bordjalou is a Kazak sub-group.",
+    "checks": {
+      "knot": {
+        "text": "The group note for Caucasian rugs says symmetric knots are typical. This entry does not repeat a separate Kazak knot."
+      },
+      "pile": {
+        "text": "Long, coarse, glossy pile. Thick, glossy wool with full pile."
+      },
+      "structure": {
+        "text": "Wool foundation. Squarish shapes are common. Moth damage is a red flag."
+      },
+      "motifs": {
+        "text": "Large bold medallions."
+      },
+      "colours": {
+        "chips": [
+          {
+            "swatch": "red",
+            "label": "Red"
+          },
+          {
+            "swatch": "green",
+            "label": "Green"
+          },
+          {
+            "swatch": "blue",
+            "label": "Blue"
+          },
+          {
+            "swatch": "gold",
+            "label": "Gold"
+          },
+          {
+            "swatch": "ivory",
+            "label": "Ivory"
+          },
+          {
+            "swatch": "yellow",
+            "label": "Yellow"
+          }
+        ],
+        "text": "Saturated red, green, blue, gold and ivory. Natural greens and yellows, which fade. Post-1930 pieces with synthetic dyes are a red flag."
+      },
+      "edges": {
+        "text": "Original ends and sides."
+      }
+    },
+    "notable": "Thick, glossy wool with full pile. Natural greens and yellows, which fade. Original ends and sides.",
+    "redFlags": "Painted-in worn areas. Post-1930 pieces with synthetic dyes. Modern Turkish or Afghan Kazak reproductions passed off as antique. Moth damage."
+  },
+  {
+    "id": "moghan",
+    "name": "Moghan",
+    "group": "caucasian",
+    "regionSlug": "moghan",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Moghan steppe, on the Azerbaijan/Iran border. Late 19th century.",
+    "schematic": {
+      "src": "data/schematics/moghan.svg",
+      "caption": "Schematic of hooked octagons in a row. The guide calls them Memling guls."
+    },
+    "checks": {
+      "knot": {
+        "text": "The Caucasian introduction says symmetric knots are typical. This entry does not describe the wrap."
+      },
+      "pile": null,
+      "structure": {
+        "text": "Often long runners. Repiling and shortened length are red flags. Knot and foundation are not stated in this entry. The Caucasian group note says wool foundation and symmetric knots are typical."
+      },
+      "motifs": {
+        "text": "Rows of hooked octagons, Memling guls, or grids of medallions."
+      },
+      "colours": {
+        "chips": [
+          {
+            "swatch": "red",
+            "label": "Red"
+          },
+          {
+            "swatch": "blue",
+            "label": "Blue"
+          },
+          {
+            "swatch": "ivory",
+            "label": "Ivory"
+          },
+          {
+            "swatch": "yellow",
+            "label": "Yellow"
+          }
+        ],
+        "text": "Reds, blues, ivory and yellow. Saturated natural dyes."
+      },
+      "edges": {
+        "text": "Full length. Shortened length is a red flag."
+      }
+    },
+    "notable": "Clean medallion drawing, saturated natural dyes, full length.",
+    "redFlags": "Talish or Kazak runners mislabelled. Repiling. Shortened length."
+  },
+  {
+    "id": "seychour",
+    "name": "Seychour",
+    "group": "caucasian",
+    "regionSlug": "kuba",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Seychour (Seichour) area of the Kuba district, north-east Caucasus. Late 19th to early 20th century.",
+    "schematic": {
+      "src": "data/schematics/seychour.svg",
+      "caption": "Schematic of St Andrew’s crosses repeated down the length. The guide calls this the Seychour cross. Roses are named and are not drawn."
+    },
+    "checks": {
+      "knot": {
+        "text": "The Caucasian introduction says symmetric knots are typical. This entry does not describe the wrap."
+      },
+      "pile": null,
+      "structure": {
+        "text": "A reinforced underside can hide damage. Knot and foundation are not stated in this entry."
+      },
+      "motifs": {
+        "text": "Dark blue or ivory field with the large Seychour cross, a St Andrew’s cross, repeated down the length, plus roses and a running-dog border.",
+        "placeholders": [
+          {
+            "label": "Rose drawing",
+            "why": "The guide names roses and does not describe the drawing."
+          }
+        ]
+      },
+      "colours": {
+        "chips": [
+          {
+            "swatch": "deepblue",
+            "label": "Dark blue"
+          },
+          {
+            "swatch": "ivory",
+            "label": "Ivory"
+          }
+        ],
+        "text": "Dark blue or ivory field. Clear natural colours."
+      },
+      "edges": {
+        "text": "Complete borders. Chewed ends are a red flag."
+      }
+    },
+    "notable": "Crisp cross medallions, clear natural colours, complete borders.",
+    "redFlags": "Backed or reinforced undersides can hide damage. Chewed ends. Modern Azerbaijani reproductions."
+  },
+  {
+    "id": "kuba",
+    "name": "Kuba",
+    "group": "caucasian",
+    "regionSlug": "kuba",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Kuba (Quba) district, north-east Caucasus. Late 19th to early 20th century.",
+    "checks": {
+      "knot": {
+        "text": "The Caucasian introduction says symmetric knots are typical. This entry does not describe the wrap."
+      },
+      "pile": {
+        "text": "Fine, short pile. Worn fine pile showing knots is a red flag."
+      },
+      "structure": {
+        "text": "Fine, short pile with tight, detailed geometry. Small rugs and long runners. Original sides. The Caucasian introduction says a wool foundation and symmetric knots are typical. This entry does not describe the wrap."
+      },
+      "motifs": {
+        "text": "Tight, detailed geometry. The guide does not name one field motif.",
+        "placeholders": [
+          {
+            "label": "Field drawing",
+            "why": "The guide says tight, detailed geometry and does not describe a motif."
+          }
+        ]
+      },
+      "colours": {
+        "text": "Dark blue fields."
+      },
+      "edges": {
+        "text": "Original sides. Re-bound sides are a red flag."
+      }
+    },
+    "notable": "Crisp drawing, fine weave, original sides.",
+    "redFlags": "Worn fine pile showing knots. Re-bound sides. Modern reproductions."
+  },
+  {
+    "id": "perepedil",
+    "name": "Perepedil",
+    "group": "caucasian",
+    "regionSlug": "kuba",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Perepedil village, Kuba district, north-east Caucasus. Late 19th century.",
+    "schematic": {
+      "src": "data/schematics/perepedil.svg",
+      "caption": "Schematic of a horn curl, for the guide’s ram’s horn."
+    },
+    "checks": {
+      "knot": {
+        "text": "The Caucasian introduction says symmetric knots are typical. This entry does not describe the wrap."
+      },
+      "pile": null,
+      "structure": {
+        "text": "Fine weave. Knot and foundation are not stated in this entry."
+      },
+      "motifs": {
+        "text": "Distinctive ram’s horn motifs in rows, with a kufic border.",
+        "placeholders": [
+          {
+            "label": "Kufic border drawing",
+            "why": "The guide names a kufic border and does not describe the drawing."
+          }
+        ]
+      },
+      "colours": {
+        "chips": [
+          {
+            "swatch": "lavender",
+            "label": "Lavender"
+          },
+          {
+            "swatch": "ivory",
+            "label": "Ivory"
+          }
+        ],
+        "text": "Lavender or ivory fields are less common. Clear ram’s-horn drawing and good colour."
+      },
+      "edges": {
+        "text": "Missing ends or binding are a red flag."
+      }
+    },
+    "notable": "Clear ram’s-horn drawing and good colour. Lavender or ivory fields are less common.",
+    "redFlags": "Missing ends or binding. Heavy restoration. Modern copies."
+  },
+  {
+    "id": "shirvan",
+    "name": "Shirvan",
+    "group": "caucasian",
+    "regionSlug": "shirvan",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Shirvan region, eastern Caucasus, Azerbaijan. About 1870 to 1920.",
+    "schematic": {
+      "src": "data/schematics/shirvan.svg",
+      "caption": "Schematic of a keyhole."
+    },
+    "checks": {
+      "knot": {
+        "text": "The Caucasian introduction says symmetric knots are typical. This entry does not describe the wrap."
+      },
+      "pile": {
+        "text": "Fine, short pile. Worn runners with pile down to the knots are a red flag."
+      },
+      "structure": {
+        "text": "Wool warps and often white cotton wefts. Fine, crisp weave."
+      },
+      "motifs": {
+        "text": "Small-scale geometric medallions and prayer designs."
+      },
+      "colours": {
+        "text": "Balanced colour. The guide does not name a palette. Synthetic dyes are a red flag."
+      },
+      "edges": {
+        "text": "Original sides."
+      }
+    },
+    "notable": "Fine, crisp weave. Original sides. Balanced colour.",
+    "redFlags": "Worn runners with pile down to the knots. Synthetic dyes. Turkish copies."
+  },
+  {
+    "id": "karabagh",
+    "name": "Karabagh",
+    "group": "caucasian",
+    "regionSlug": "karabagh",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Karabagh region, southern Caucasus. About 1870 to 1930.",
+    "checks": {
+      "knot": {
+        "text": "The Caucasian introduction says symmetric knots are typical. This entry does not describe the wrap."
+      },
+      "pile": {
+        "text": "Coarser, Kazak-like pile. Thick pile."
+      },
+      "structure": {
+        "text": "Coarser, Kazak-like pile. Reweaving is a red flag."
+      },
+      "motifs": {
+        "text": "Bold designs, including medallion types and European-influenced floral rugs.",
+        "placeholders": [
+          {
+            "label": "Floral drawing",
+            "why": "The guide names European-influenced floral rugs and does not describe the drawing."
+          }
+        ]
+      },
+      "colours": {
+        "chips": [
+          {
+            "swatch": "madder",
+            "label": "Madder"
+          },
+          {
+            "swatch": "pink",
+            "label": "Pink"
+          }
+        ],
+        "text": "Strong madder reds and cochineal pinks. Glowing reds. Synthetic magenta is a red flag."
+      },
+      "edges": null
+    },
+    "notable": "Glowing reds, thick pile. Named designs are worth more.",
+    "redFlags": "Synthetic magenta. Reweaving. Modern reproductions."
+  },
+  {
+    "id": "gendje",
+    "name": "Gendje",
+    "group": "caucasian",
+    "regionSlug": "gendje",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Ganja (Gendje) area, western Azerbaijan. Late 19th to early 20th century.",
+    "schematic": {
+      "src": "data/schematics/gendje.svg",
+      "caption": "Schematic of diagonal stripes."
+    },
+    "checks": {
+      "knot": {
+        "text": "The Caucasian introduction says symmetric knots are typical. This entry does not describe the wrap."
+      },
+      "pile": {
+        "text": "Heavy wear, skinning, meaning pile worn down to the foundation, is a red flag."
+      },
+      "structure": {
+        "text": "Long rugs. Wool foundation."
+      },
+      "motifs": {
+        "text": "Diagonal stripes or rows of small boteh or medallions."
+      },
+      "colours": {
+        "text": "Earthy colours. The guide does not name hues. Clean colours in the stripes. Corroded browns are a red flag."
+      },
+      "edges": {
+        "text": "Original ends. Long format."
+      }
+    },
+    "notable": "Clean colours in the stripes. Long format. Original ends.",
+    "redFlags": "Corroded browns. Heavy wear, skinning, meaning pile worn down to the foundation."
+  },
+  {
+    "id": "zakatala",
+    "name": "Zakatala",
+    "group": "caucasian",
+    "regionSlug": "zakatala",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Zakatala (Zaqatala) district, northern Azerbaijan. 19th century.",
+    "schematic": {
+      "src": "data/schematics/zakatala.svg",
+      "caption": "Schematic of four medallions in a row. The archaic shape is not further described."
+    },
+    "checks": {
+      "knot": {
+        "text": "The Caucasian introduction says symmetric knots are typical. This entry does not describe the wrap."
+      },
+      "pile": null,
+      "structure": {
+        "text": "Coarse, Kazak-like weave. Complete sides."
+      },
+      "motifs": {
+        "text": "Bold, archaic medallions."
+      },
+      "colours": {
+        "chips": [
+          {
+            "swatch": "deepblue",
+            "label": "Dark blue"
+          },
+          {
+            "swatch": "red",
+            "label": "Red"
+          },
+          {
+            "swatch": "gold",
+            "label": "Gold"
+          }
+        ],
+        "text": "Dark blue, red or gold."
+      },
+      "edges": {
+        "text": "Complete sides. Restoration is a red flag."
+      }
+    },
+    "notable": "Bold drawing and good wool. Complete sides.",
+    "redFlags": "Kazak pieces mislabelled. Restoration."
+  },
+  {
+    "id": "lezghi",
+    "name": "Lezghi",
+    "group": "caucasian",
+    "regionSlug": "lezghi",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Lezgi (Lezgin) weavers of the north-east Caucasus, in southern Dagestan and the Kuba–Shirvan area of north-east Azerbaijan. Antiques are mostly late 19th to early 20th century. Added in the guide on 20 Oct 2026.",
+    "schematic": {
+      "src": "data/schematics/lezghi.svg",
+      "caption": "Schematic of an eight-pointed star with a cross-shaped core. The guide also describes stepped, hooked arms. Those steps are only partly shown."
+    },
+    "checks": {
+      "knot": {
+        "text": "Symmetric knot."
+      },
+      "pile": null,
+      "structure": {
+        "text": "Symmetric knot on a wool foundation. Usually small, near-square formats. The Lezghi-star design was also woven in Kazak, Shirvan and Kuba rugs, so a Lezghi label is often a design name rather than a firm attribution."
+      },
+      "motifs": {
+        "text": "The Lezghi star: a large eight-pointed star medallion with a cross-shaped core and stepped, hooked arms, usually two to four stacked in a column down the field."
+      },
+      "colours": {
+        "text": "Clear, saturated colours with gentle abrash. Harsh synthetic oranges and pinks are a red flag."
+      },
+      "edges": {
+        "text": "Original sides and ends. Broken or missing edge binding is a red flag. Modern reproductions with very even, machine-like edges are a red flag."
+      }
+    },
+    "notable": "Clear, saturated colours with gentle abrash. Crisp, well-spaced star drawing. Original sides and ends.",
+    "redFlags": "Modern Caucasian-design reproductions with a cotton foundation and very even, machine-like edges. Harsh synthetic oranges and pinks. Broken or missing edge binding."
+  },
+  {
+    "id": "caucasian-unnamed",
+    "name": "Caucasian (district not named)",
+    "group": "caucasian",
+    "regionSlug": "other",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Caucasus, where the dealer has not named the district.",
+    "checks": {
+      "knot": {
+        "text": "Symmetric knot."
+      },
+      "pile": null,
+      "structure": {
+        "text": "Wool foundation. Ask for the district and compare with the sections above."
+      },
+      "motifs": {
+        "text": "Geometric medallions or boteh."
+      },
+      "colours": {
+        "text": "The guide does not give one palette. Favour natural dyes."
+      },
+      "edges": {
+        "text": "Favour original ends."
+      }
+    },
+    "notable": "Ask for the district and compare with the sections above. Favour natural dyes and original ends.",
+    "redFlags": "Vague labels on modern Turkish, Azeri or Afghan reproductions."
+  },
+  {
+    "id": "oushak",
+    "name": "Oushak (including Angora Oushak)",
+    "group": "anatolian",
+    "regionSlug": "usak",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Uşak region, western Anatolia. Antiques mostly about 1880 to 1930. Angora Oushak uses Angora goat, mohair, wool. Many modern Oushak-design rugs come from Turkey, India and Afghanistan.",
+    "checks": {
+      "knot": null,
+      "pile": {
+        "text": "Thick, loose weave. Mohair has a silky sheen. Moth damage is a red flag."
+      },
+      "structure": {
+        "text": "Thick, loose weave. Sort antique from vintage from contemporary first. Knot type is not stated."
+      },
+      "motifs": {
+        "text": "Large-scale floral or medallion designs.",
+        "placeholders": [
+          {
+            "label": "Floral drawing",
+            "why": "The guide names large-scale floral designs and does not describe the drawing."
+          }
+        ]
+      },
+      "colours": {
+        "chips": [
+          {
+            "swatch": "apricot",
+            "label": "Apricot"
+          },
+          {
+            "swatch": "salmon",
+            "label": "Salmon"
+          },
+          {
+            "swatch": "sage",
+            "label": "Sage"
+          },
+          {
+            "swatch": "ivory",
+            "label": "Ivory"
+          }
+        ],
+        "text": "Soft, muted palettes: apricot, salmon, sage, ivory."
+      },
+      "edges": null
+    },
+    "notable": "Sort antique from vintage from contemporary first.",
+    "redFlags": "Antique-washed modern Oushaks: bleached, sheared, distressed. Moth damage. Heavy painting."
+  },
+  {
+    "id": "konya",
+    "name": "Konya",
+    "group": "anatolian",
+    "regionSlug": "central-anatolia",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Konya region, Central Anatolia. 18th to early 20th century.",
+    "schematic": {
+      "src": "data/schematics/konya.svg",
+      "caption": "Schematic of stepped diamonds. The guide also names octagonal medallions."
+    },
+    "checks": {
+      "knot": null,
+      "pile": {
+        "text": "Glossy wool. Repiling is a red flag."
+      },
+      "structure": {
+        "text": "Long rugs and prayer rugs. Knot type is not stated."
+      },
+      "motifs": {
+        "text": "Bold, archaic geometry: stepped diamonds, octagonal medallions."
+      },
+      "colours": {
+        "chips": [
+          {
+            "swatch": "red",
+            "label": "Red"
+          },
+          {
+            "swatch": "yellow",
+            "label": "Yellow"
+          },
+          {
+            "swatch": "aubergine",
+            "label": "Aubergine"
+          },
+          {
+            "swatch": "blue",
+            "label": "Blue"
+          }
+        ],
+        "text": "Saturated reds, yellows, aubergine and blue. Glossy wool, strong natural yellows and reds."
+      },
+      "edges": {
+        "text": "Original ends. Shortened length is a red flag."
+      }
+    },
+    "notable": "Glossy wool, strong natural yellows and reds, early drawing, original ends. Ask what makes a piece collectible.",
+    "redFlags": "Ordinary pieces given collectible wording. Repiling. Corroded browns. Shortened length."
+  },
+  {
+    "id": "turkish-prayer",
+    "name": "Turkish prayer rug (including Kayseri)",
+    "group": "anatolian",
+    "regionSlug": "prayer-towns",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Anatolia: Ladik, Kayseri, Bergama, Mudjur, Kula and others. Late 19th to mid-20th century.",
+    "schematic": {
+      "src": "data/schematics/turkish-prayer.svg",
+      "caption": "Schematic of a mihrab."
+    },
+    "checks": {
+      "knot": null,
+      "pile": null,
+      "structure": {
+        "text": "Small formats around 3 x 5 ft. A directional design. Kayseri pieces are finer. Some Kayseri silk is actually mercerised cotton, art silk. Knot type is not stated."
+      },
+      "motifs": {
+        "text": "A mihrab, prayer niche, arch, sometimes with a lamp or columns."
+      },
+      "colours": {
+        "text": "The guide does not give a general palette. Natural dyes are part of what it treats as notable."
+      },
+      "edges": {
+        "text": "Full ends."
+      }
+    },
+    "notable": "Clear mihrab drawing, natural dyes, full ends.",
+    "redFlags": "Silk Kayseri that is mercerised cotton. Modern reproductions aged with tea or chemicals."
+  },
+  {
+    "id": "tulu",
+    "name": "Tulu",
+    "group": "anatolian",
+    "regionSlug": "central-anatolia",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Central Anatolia: Konya, Karapınar, Cappadocia. Tulu means a long-pile village rug, used as bedding as well as on floors.",
+    "schematic": {
+      "src": "data/schematics/tulu.svg",
+      "caption": "Schematic of a long pile."
+    },
+    "checks": {
+      "knot": null,
+      "pile": {
+        "text": "Very long, shaggy, glossy wool pile. Thick and heavy. Moths deep in the pile, and matted or shedding wool, are red flags."
+      },
+      "structure": {
+        "text": "Thick and heavy. Knot type is not stated."
+      },
+      "motifs": {
+        "text": "Simple colour-field, floral or stepped designs.",
+        "placeholders": [
+          {
+            "label": "Floral drawing",
+            "why": "The guide names floral designs and does not describe the drawing."
+          }
+        ]
+      },
+      "colours": {
+        "text": "Saturated colours. The guide does not name hues."
+      },
+      "edges": null
+    },
+    "notable": "Long, glossy wool and saturated colours.",
+    "redFlags": "Moths deep in the pile. Matted or shedding wool. Recent pieces sold as antique."
+  },
+  {
+    "id": "hereke",
+    "name": "Hereke",
+    "group": "anatolian",
+    "regionSlug": "hereke",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Hereke, near Istanbul. An imperial workshop founded in 1843, followed by a lot of later commercial production.",
+    "checks": {
+      "knot": null,
+      "pile": null,
+      "structure": {
+        "text": "Very fine weave. Silk or fine wool. Silk pieces are often signed. Real fineness, and whether it is genuinely old or later commercial Hereke. Knot type is not stated."
+      },
+      "motifs": {
+        "text": "Classical Ottoman or Persian floral medallion designs.",
+        "placeholders": [
+          {
+            "label": "Floral drawing",
+            "why": "The guide names floral medallion designs and does not describe the drawing."
+          }
+        ]
+      },
+      "colours": null,
+      "edges": null
+    },
+    "notable": "Real fineness, and whether it is genuinely old or later commercial Hereke.",
+    "redFlags": "Commercial Kayseri or Chinese pieces sold as Hereke. Mercerised cotton passed off as silk. Forged signatures."
+  },
+  {
+    "id": "herki",
+    "name": "Kurdish Herki",
+    "group": "anatolian",
+    "regionSlug": "hakkari-van",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Herki Kurdish tribe, Hakkari/Van region of south-east Turkey and northern Iraq. Mostly mid-20th century.",
+    "checks": {
+      "knot": null,
+      "pile": {
+        "text": "Lustrous long wool. Long, glossy wool, even pile. Moth larvae deep in the pile are a red flag."
+      },
+      "structure": {
+        "text": "Long, narrow runners. Tight sides. Knot type is not stated."
+      },
+      "motifs": {
+        "text": "Bands of geometric motifs, sometimes people, horseback riders and animals.",
+        "placeholders": [
+          {
+            "label": "Figure drawing",
+            "why": "The guide names people, horseback riders and animals and does not describe the drawing."
+          }
+        ]
+      },
+      "colours": null,
+      "edges": {
+        "text": "Tight sides."
+      }
+    },
+    "notable": "Long, glossy wool, even pile and tight sides.",
+    "redFlags": "Moth larvae deep in the pile. Antique claims on 1970s pieces."
+  },
+  {
+    "id": "turkish-village",
+    "name": "Turkish village / contemporary Turkish",
+    "group": "anatolian",
+    "regionSlug": "other",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Turkey, where the dealer names no village. Includes contemporary production.",
+    "checks": {
+      "knot": null,
+      "pile": null,
+      "structure": {
+        "text": "Ask for the region, age and dye type. Compare with the Oushak, Konya and kilim sections."
+      },
+      "motifs": {
+        "text": "Varies."
+      },
+      "colours": null,
+      "edges": null
+    },
+    "notable": "Ask for the region, age and dye type. Compare with the Oushak, Konya and kilim sections.",
+    "redFlags": "Antique on contemporary pieces. Chemical washing. Artificial distressing."
+  },
+  {
+    "id": "mamluk",
+    "name": "Mamluk (and Mamluk-design)",
+    "group": "egyptian",
+    "regionSlug": "mamluk",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "True Mamluk carpets were woven in Cairo about 1450 to 1550 and are museum-level objects. Rugs called Mamluk today are almost always modern revival rugs, mostly from Afghanistan and Pakistan from the 1980s onwards.",
+    "schematic": {
+      "src": "data/schematics/mamluk.svg",
+      "caption": "Schematic of an eight-pointed star inside concentric frames."
+    },
+    "checks": {
+      "knot": null,
+      "pile": null,
+      "structure": {
+        "text": "A vintage Mamluk is a revival design. Judge it like any newer rug: wool quality, dye quality and knot density. Knot type is not stated."
+      },
+      "motifs": {
+        "text": "A kaleidoscopic central medallion with an eight-pointed star inside concentric geometric frames."
+      },
+      "colours": {
+        "chips": [
+          {
+            "swatch": "red",
+            "label": "Red"
+          },
+          {
+            "swatch": "green",
+            "label": "Green"
+          },
+          {
+            "swatch": "blue",
+            "label": "Blue"
+          }
+        ],
+        "text": "Limited palette of red, green and blue."
+      },
+      "edges": null
+    },
+    "notable": "A vintage Mamluk is a revival design. Judge wool quality, dye quality and knot density.",
+    "redFlags": "Any suggestion that a vintage or modern piece is a true Mamluk carpet. Chemical antique washes."
+  },
+  {
+    "id": "chinese-deco",
+    "name": "Chinese Art Deco (Nichols style)",
+    "group": "chinese",
+    "regionSlug": "northern-china",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Northern China, Tianjin and Beijing workshops, about 1920 to 1940, made for export. Nichols refers to Walter Nichols’s Tianjin workshop.",
+    "checks": {
+      "knot": null,
+      "pile": {
+        "text": "Thick, sculpted, carved pile. Full, springy pile with crisp carved outlines."
+      },
+      "structure": {
+        "text": "Cotton foundation. A tight cotton foundation on the back. Brittle cotton foundation, which cracks when folded, is a red flag. Knot type is not stated. Small square and oval mats and pictorial pieces are common."
+      },
+      "motifs": {
+        "text": "Open fields with asymmetric floral sprays and a contrasting border.",
+        "placeholders": [
+          {
+            "label": "Floral drawing",
+            "why": "The guide names floral sprays and does not describe the drawing."
+          }
+        ]
+      },
+      "colours": {
+        "chips": [
+          {
+            "swatch": "fuchsia",
+            "label": "Fuchsia"
+          },
+          {
+            "swatch": "sage",
+            "label": "Sage"
+          },
+          {
+            "swatch": "mustard",
+            "label": "Mustard"
+          },
+          {
+            "swatch": "lavender",
+            "label": "Lavender"
+          },
+          {
+            "swatch": "apricot",
+            "label": "Apricot"
+          }
+        ],
+        "text": "Open, strongly coloured fields: fuchsia, sage, mustard, lavender, apricot. Colours not faded to grey."
+      },
+      "edges": null
+    },
+    "notable": "Full, springy pile with crisp carved outlines. Colours not faded to grey. Workshop labels sometimes survive. A tight cotton foundation on the back.",
+    "redFlags": "Heavy chemical wash or bleaching. Brittle cotton foundation. Mass-produced 1970s to 1990s Chinese rugs sold as 1920s Deco. Pet stains. Moth damage."
+  },
+  {
+    "id": "peking",
+    "name": "Peking",
+    "group": "chinese",
+    "regionSlug": "northern-china",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Beijing and northern China. Late 19th to early 20th century.",
+    "checks": {
+      "knot": null,
+      "pile": null,
+      "structure": {
+        "text": "A cotton foundation in good condition. Knot type is not stated."
+      },
+      "motifs": {
+        "text": "A central floral medallion, floral or fretwork borders and Buddhist emblems.",
+        "placeholders": [
+          {
+            "label": "Floral drawing",
+            "why": "The guide names floral medallions and does not describe the drawing."
+          },
+          {
+            "label": "Fretwork drawing",
+            "why": "The guide names fretwork and does not describe the pattern."
+          },
+          {
+            "label": "Emblem drawing",
+            "why": "The guide names Buddhist emblems and does not describe them."
+          }
+        ]
+      },
+      "colours": {
+        "chips": [
+          {
+            "swatch": "blue",
+            "label": "Blue"
+          },
+          {
+            "swatch": "ivory",
+            "label": "Ivory"
+          },
+          {
+            "swatch": "indigo",
+            "label": "Indigo"
+          }
+        ],
+        "text": "Blue-and-ivory palette. Clear natural indigo shades."
+      },
+      "edges": null
+    },
+    "notable": "Clear natural indigo shades. A cotton foundation in good condition.",
+    "redFlags": "Later Chinese production in Peking style sold as antique. Chemical wash."
+  },
+  {
+    "id": "khotan",
+    "name": "Khotan (East Turkestan)",
+    "group": "chinese",
+    "regionSlug": "east-turkestan",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Oasis towns of Khotan, Yarkand and Kashgar in Xinjiang, East Turkestan, western China. 18th to early 20th century.",
+    "checks": {
+      "knot": null,
+      "pile": null,
+      "structure": {
+        "text": "Wool on a cotton foundation. Long gallery formats. A supple feel. Dry, crumbly cotton foundation and extensive repiling are red flags. Knot type is not stated."
+      },
+      "motifs": {
+        "text": "Pomegranate trees, Samarkand medallions or fretwork.",
+        "placeholders": [
+          {
+            "label": "Tree drawing",
+            "why": "The guide names pomegranate trees and does not describe the drawing."
+          },
+          {
+            "label": "Fretwork drawing",
+            "why": "The guide names fretwork and does not describe the pattern."
+          }
+        ]
+      },
+      "colours": {
+        "chips": [
+          {
+            "swatch": "apricot",
+            "label": "Apricot"
+          },
+          {
+            "swatch": "gold",
+            "label": "Gold"
+          },
+          {
+            "swatch": "red",
+            "label": "Red"
+          },
+          {
+            "swatch": "blue",
+            "label": "Blue"
+          }
+        ],
+        "text": "Apricot, gold, red and blue. Clear natural yellows and apricot. Yellows fade easily."
+      },
+      "edges": null
+    },
+    "notable": "Clear natural yellows and apricot, which fade easily. A supple feel.",
+    "redFlags": "Dry, crumbly cotton foundation. Extensive repiling. Modern Chinese Samarkand rugs presented as antique."
+  },
+  {
+    "id": "rya",
+    "name": "Rya (Scandinavian)",
+    "group": "european",
+    "regionSlug": "scandinavia",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Sweden, Finland and Norway. Traditional long-pile rya, Finnish ryijy, with a mid-century designer revival about 1950 to 1975.",
+    "schematic": {
+      "src": "data/schematics/rya.svg",
+      "caption": "Schematic of a long pile. The guide says several rows of plain weave lie between the knot rows. Those plain-weave rows are not drawn."
+    },
+    "checks": {
+      "knot": null,
+      "pile": {
+        "text": "Long, loose pile. Moths in the long pile are a red flag."
+      },
+      "structure": {
+        "text": "Knotted with several rows of plain weave between knot rows. Original labels or signatures on the back add value. A designer or workshop attribution matters."
+      },
+      "motifs": {
+        "text": "Abstract or stylised motifs in bold colours."
+      },
+      "colours": {
+        "chips": [
+          {
+            "swatch": "fuchsia",
+            "label": "Magenta"
+          }
+        ],
+        "text": "Bold colours. The magenta chip is a stand-in. Faded magentas are a red flag."
+      },
+      "edges": null
+    },
+    "notable": "Original labels or signatures on the back add value. A designer or workshop attribution matters.",
+    "redFlags": "Moths in the long pile. Faded magentas. Machine-made rya-look rugs."
+  },
+  {
+    "id": "european-designer",
+    "name": "European designer and manufactured wool rugs",
+    "group": "european",
+    "regionSlug": "europe-and-us",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "20th-century Europe and the US.",
+    "checks": {
+      "knot": null,
+      "pile": null,
+      "structure": {
+        "text": "Value comes from the maker, designer or edition, not from tribal or regional origin. Labels, edition numbers and maker marks are the main evidence."
+      },
+      "motifs": {
+        "placeholders": [
+          {
+            "label": "Design drawing",
+            "why": "The guide does not describe the patterns. It says value comes from the maker, designer or edition."
+          }
+        ]
+      },
+      "colours": {
+        "text": "Check the condition of pale wool. Stains show easily. Hues are not named."
+      },
+      "edges": null
+    },
+    "notable": "Check labels and edition numbers, and the condition of pale wool. Stains show easily.",
+    "redFlags": "Unlabelled designer claims. Paying art prices for a large-edition reproduction."
+  },
+  {
+    "id": "navajo",
+    "name": "Navajo",
+    "group": "american",
+    "regionSlug": "navajo",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Diné (Navajo) Nation in Arizona, New Mexico and Utah. 19th century to present. Regional styles include Ganado, Two Grey Hills, Teec Nos Pos and Crystal.",
+    "schematic": {
+      "src": "data/schematics/navajo.svg",
+      "caption": "Schematic of warps that loop at both ends, so there is no cut fringe."
+    },
+    "checks": {
+      "knot": null,
+      "pile": {
+        "text": "Tapestry-woven flatweave, so there is no pile. Wear is not described as low pile."
+      },
+      "structure": {
+        "text": "Tapestry-woven flatweave on an upright loom. The warp is one continuous thread, so both ends finish in warp loops with no cut fringe. Sometimes diagonal lazy lines. A tight even weave. Trading-post tags or provenance."
+      },
+      "motifs": {
+        "text": "Crosses, storm patterns and serrated diamonds.",
+        "placeholders": [
+          {
+            "label": "Storm pattern",
+            "why": "The guide names storm patterns and does not describe the shape."
+          }
+        ]
+      },
+      "colours": null,
+      "edges": {
+        "text": "Twisted side cords along the edges. Uncut warp loops at both ends. Copies may have no true side cords, or a bundle of warps at the sides. A few genuine types, Gallup throws and some Germantowns, do have fringe."
+      }
+    },
+    "notable": "Uncut warp loops at both ends, side cords, a tight even weave, and trading-post tags or provenance.",
+    "redFlags": "Mexican, Zapotec, and other copies: warp ends darned back in, so every other warp space looks doubled, no true side cords, or a bundle of warps at the sides."
+  },
+  {
+    "id": "hooked",
+    "name": "American hooked rug",
+    "group": "american",
+    "regionSlug": "hooked",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "USA and Canada: New England, Pennsylvania, the Maritimes. 19th to early 20th century.",
+    "checks": {
+      "knot": null,
+      "pile": {
+        "text": "Loops of fabric strips, not a knotted wool pile."
+      },
+      "structure": {
+        "text": "Loops of fabric strips, often recycled wool or cotton, hooked through a burlap or linen backing. Small mats. A sound burlap backing, which rots with age."
+      },
+      "motifs": {
+        "text": "Floral, geometric or pictorial folk designs.",
+        "placeholders": [
+          {
+            "label": "Floral drawing",
+            "why": "The guide names floral motifs and does not describe the drawing."
+          }
+        ]
+      },
+      "colours": null,
+      "edges": null
+    },
+    "notable": "A sound burlap backing, which rots with age, and a strong graphic design.",
+    "redFlags": "Brittle or split backing. Later kit-made rugs sold as 19th century."
+  },
+  {
+    "id": "kilim",
+    "name": "Kilim (Anatolian/Turkish)",
+    "group": "flatweaves",
+    "regionSlug": "kilim",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Anatolia, and also Iran, the Caucasus and the Balkans.",
+    "schematic": {
+      "src": "data/schematics/kilim.svg",
+      "caption": "Schematic of a slit where two colour areas meet. The guide says kilim is a slit-tapestry weave."
+    },
+    "checks": {
+      "knot": {
+        "text": "No knots. It is woven, not knotted."
+      },
+      "pile": {
+        "text": "No pile."
+      },
+      "structure": {
+        "text": "Slit-tapestry weave. Usually reversible. Light weight. Slits should not be splitting open."
+      },
+      "motifs": {
+        "text": "Bold geometric motifs."
+      },
+      "colours": {
+        "text": "Natural dyes. The guide does not name hues. Synthetic dyes in post-1950 pieces are a red flag."
+      },
+      "edges": {
+        "text": "Full length. Old kilims cut up and re-sewn are a red flag. Patched holes are a red flag."
+      }
+    },
+    "notable": "Natural dyes and full length. Slits should not be splitting open.",
+    "redFlags": "Old kilims cut up and re-sewn. Synthetic dyes in post-1950 pieces. Moth damage. Patched holes."
+  },
+  {
+    "id": "bessarabian",
+    "name": "Bessarabian kilim",
+    "group": "flatweaves",
+    "regionSlug": "bessarabia",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Bessarabia, today’s Moldova and parts of Ukraine and Romania. Late 19th to early 20th century.",
+    "checks": {
+      "knot": {
+        "text": "Not stated separately. The flatweave introduction says these are woven rather than knotted, so they have no pile."
+      },
+      "pile": {
+        "text": "No pile. The flatweave introduction says wear shows as thinning, broken wefts and holes rather than low pile."
+      },
+      "structure": {
+        "text": "Sound structure is part of what the guide treats as notable. The weave type, beyond kilim, is not further described in this entry."
+      },
+      "motifs": {
+        "text": "European-style floral bouquets, roses and wreath medallions.",
+        "placeholders": [
+          {
+            "label": "Floral drawing",
+            "why": "The guide names bouquets, roses and wreaths and does not describe the drawing."
+          }
+        ]
+      },
+      "colours": {
+        "chips": [
+          {
+            "swatch": "sand",
+            "label": "Sand"
+          }
+        ],
+        "text": "Dark or sand fields. A dark chip is not shown, because the guide does not name the dark hue. Natural dyes. Fading is a red flag."
+      },
+      "edges": {
+        "text": "Holes in dark-dyed areas are a red flag."
+      }
+    },
+    "notable": "Natural dyes, good floral drawing and sound structure.",
+    "redFlags": "Modern Moldovan or Romanian reproductions. Fading. Holes in dark-dyed areas."
+  },
+  {
+    "id": "soumak",
+    "name": "Soumak",
+    "group": "flatweaves",
+    "regionSlug": "soumak",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "Caucasus, Shirvan and Kuba region, for antiques. Later Iranian and Afghan soumaks also exist.",
+    "schematic": {
+      "src": "data/schematics/soumak.svg",
+      "caption": "Schematic of loose yarn ends on the back of a weft-wrapped flatweave. The guide says those loose ends are normal."
+    },
+    "checks": {
+      "knot": {
+        "text": "Not a knotted pile. Weft-wrapped flatweave."
+      },
+      "pile": {
+        "text": "No pile. Heavier than a kilim."
+      },
+      "structure": {
+        "text": "Weft-wrapped flatweave. A smooth face with loose yarn ends left on the back. Those loose ends are normal. Heavier than a kilim. Check for holes and broken wefts. Find out whether it is antique Caucasian or a later Afghan or Iranian soumak. Moths hidden among the back floats are a red flag."
+      },
+      "motifs": {
+        "text": "Large diamond or medallion designs."
+      },
+      "colours": {
+        "empty": true,
+        "why": "The guide does not give a fuller palette."
+      },
+      "edges": null
+    },
+    "notable": "Loose weft ends on the back are normal.",
+    "redFlags": "Moths hidden among the back floats. Modern pieces sold as Caucasian. Adhesive on the underside."
+  },
+  {
+    "id": "pictorial",
+    "name": "Pictorial village tapestry",
+    "group": "flatweaves",
+    "regionSlug": "other",
+    "region": null,
+    "map": null,
+    "identifyingMarks": null,
+    "weaveIllustration": null,
+    "origin": "The guide does not state an origin. A vintage flatwoven pictorial textile.",
+    "checks": {
+      "knot": {
+        "text": "The flatweave introduction says these are woven rather than knotted. This entry does not name a knot."
+      },
+      "pile": {
+        "text": "Flatwoven, so no pile."
+      },
+      "structure": {
+        "text": "Small wall-hanging size. Treat it as a decorative textile. Check for moth and colourfastness."
+      },
+      "motifs": {
+        "text": "A flatwoven village or cityscape scene with horizontal stripes.",
+        "placeholders": [
+          {
+            "label": "Scene drawing",
+            "why": "The guide names a village or cityscape and does not describe the scene."
+          }
+        ]
+      },
+      "colours": {
+        "text": "Check colourfastness. Hues are not named."
+      },
+      "edges": null
+    },
+    "notable": "Treat it as a decorative textile. Check for moth and colourfastness.",
+    "redFlags": "Antique claims without any origin information."
+  }
+]
