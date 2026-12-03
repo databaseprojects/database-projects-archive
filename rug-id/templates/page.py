@@ -1,11 +1,12 @@
 """Page template. Groups and their indexes are built from the rug list."""
 
+import json
 from pathlib import Path
 
 from templates.empty_slot import empty_box, esc, esc_attr
 from templates.entry import render as render_entry
 from templates.opening import render as render_opening
-from templates.plates import sprite_markup
+from templates.plates import reset_figures, sprite_markup
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -92,7 +93,44 @@ def _group(group, rugs):
     return _section(group["id"], group["id"] + "-h", group.get("heading") or "", "".join(body), "rk-group")
 
 
+def _traced_sources(page):
+    """Object links used by the drawings, if the prose list does not already have them."""
+    existing = "\n".join(item.get("html") or "" for item in page.get("sources") or [])
+    seen = set()
+    found = []
+
+    def add(source):
+        items = source if isinstance(source, list) else ([source] if source else [])
+        for item in items:
+            if not isinstance(item, dict):
+                continue
+            href = item.get("href") or ""
+            if not href or href in existing or href in seen:
+                continue
+            seen.add(href)
+            found.append(
+                f'<li><a href="{esc_attr(href)}">{esc(item.get("title") or "Source")}</a>. '
+                "Drawing traced for this page.</li>"
+            )
+
+    def walk(node):
+        if isinstance(node, dict):
+            if "source" in node:
+                add(node["source"])
+            for value in node.values():
+                walk(value)
+        elif isinstance(node, list):
+            for value in node:
+                walk(value)
+
+    for path in (ROOT / "data" / "drawings.json", ROOT / "data" / "plates" / "baluch.json"):
+        if path.exists():
+            walk(json.loads(path.read_text(encoding="utf-8")))
+    return found
+
+
 def render(page, rugs):
+    reset_figures()
     assets = page["assets"]
     by_group = {}
     for rug in rugs:
@@ -110,6 +148,7 @@ def render(page, rugs):
     sources = []
     for item in page.get("sources") or []:
         sources.append(f'<li>{item.get("html") or ""}</li>')
+    sources.extend(_traced_sources(page))
     main.append(
         _section("sources", "sources-h", "Sources", '<ol class="rk-sources">' + "".join(sources) + "</ol>")
     )
