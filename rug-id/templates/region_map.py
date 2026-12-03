@@ -7,7 +7,7 @@ or zoom is invented here; both come from that rug's map object.
 
 import math
 
-from templates.empty_slot import empty_slot, esc, esc_attr
+from templates.empty_slot import empty_slot, esc, runs, esc_attr
 
 TILE = (
     "https://server.arcgisonline.com/ArcGIS/rest/services/"
@@ -18,12 +18,12 @@ TILE = (
 def render_region(value):
     if value is None or value == "":
         return empty_slot("Region", "Not in the source.")
-    if isinstance(value, str):
-        return esc(value)
+    if isinstance(value, (str, list)):
+        return runs(value)
     text = value.get("text") if isinstance(value, dict) else ""
     if not text:
         return empty_slot("Region", (value or {}).get("why") or "Not in the source.")
-    return esc(text)
+    return runs(text)
 
 
 def _tile_xy(lat, lng, zoom):
@@ -73,4 +73,10 @@ def render_map(value):
         + dot
         + label_html
         + "</div>"
+        + (
+            f'<p class="rk-cap">Town location: <a href="{esc_attr(value["coordSource"])}">'
+            f'{esc(value.get("coordTitle") or "coordinates")}</a>.</p>'
+            if value.get("coordSource")
+            else ""
+        )
     )

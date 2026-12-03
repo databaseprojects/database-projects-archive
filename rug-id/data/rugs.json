@@ -4,21 +4,108 @@
     "name": "Yomut",
     "group": "turkmen",
     "regionSlug": "other",
-    "region": null,
+    "region": [
+      "Northern Iran, around Gonbad-e Qabus, where many Yomut groups now live and weave. ",
+      {
+        "href": "https://www.iranicaonline.org/articles/carpets-xvi/",
+        "text": "“Carpets xvi. Central Asian carpets,” Encyclopaedia Iranica"
+      },
+      "."
+    ],
     "map": null,
     "identifyingMarks": null,
     "weaveIllustration": null,
-    "emptyEntry": true,
-    "why": "The guide has no Yomut section yet."
+    "origin": [
+      "One of the six major Turkmen tribes before the Russian conquest of 1860, named by the 17th-century historian Abu’l-Ghazi of Khiva. Many Yomut groups now live and weave in northern Iran, around Gonbad-e Qabus. ",
+      {
+        "href": "https://www.iranicaonline.org/articles/carpets-xvi/",
+        "text": "“Carpets xvi. Central Asian carpets,” Encyclopaedia Iranica"
+      },
+      "."
+    ],
+    "checks": {
+      "knot": {
+        "text": [
+          "Yomut weavers used all three knot types, symmetric and asymmetric open left or right, sometimes in the same carpet. Another survey describes Yomud knots as asymmetric, open to the left. ",
+          {
+            "href": "https://www.iranicaonline.org/articles/carpets-xvi/",
+            "text": "“Carpets xvi. Central Asian carpets,” Encyclopaedia Iranica"
+          },
+          "; ",
+          {
+            "href": "https://en.wikipedia.org/wiki/Oriental_rug",
+            "text": "Wikipedia, “Oriental rug”"
+          },
+          "."
+        ]
+      },
+      "pile": {
+        "text": [
+          "Sheep’s wool was the preferred fibre for pile and foundation in Turkmen weaving. ",
+          {
+            "href": "https://www.iranicaonline.org/articles/carpets-xvi/",
+            "text": "“Carpets xvi. Central Asian carpets,” Encyclopaedia Iranica"
+          },
+          "."
+        ]
+      },
+      "structure": {
+        "text": [
+          "Similar in structure to Tekke rugs, with less depressed warps. ",
+          {
+            "href": "https://en.wikipedia.org/wiki/Oriental_rug",
+            "text": "Wikipedia, “Oriental rug”"
+          },
+          "."
+        ]
+      },
+      "motifs": {
+        "text": [
+          "Typical guls are the dyrnak and kepse gul. ",
+          {
+            "href": "https://en.wikipedia.org/wiki/Oriental_rug",
+            "text": "Wikipedia, “Oriental rug”"
+          },
+          "."
+        ]
+      },
+      "colours": {
+        "text": [
+          "The red field is more subdued than Tekke red, with a brown hue. ",
+          {
+            "href": "https://en.wikipedia.org/wiki/Oriental_rug",
+            "text": "Wikipedia, “Oriental rug”"
+          },
+          "."
+        ]
+      },
+      "edges": null
+    },
+    "notable": null,
+    "redFlags": null
   },
   {
     "id": "ersari",
     "name": "Ersari",
     "group": "turkmen",
     "regionSlug": "amu-darya",
-    "region": null,
+    "region": [
+      "Many Ersari now live in north-west Afghanistan. Those who settled in villages along the Oxus in the 19th century took up patterns from Persian commercial carpets, such as the Herati. ",
+      {
+        "href": "https://www.iranicaonline.org/articles/carpets-xvi/",
+        "text": "“Carpets xvi. Central Asian carpets,” Encyclopaedia Iranica"
+      },
+      "."
+    ],
     "map": null,
-    "identifyingMarks": null,
+    "identifyingMarks": [
+      "Often more coarsely woven than other Turkmen groups. Herati-type designs borrowed from Persian commercial carpets. ",
+      {
+        "href": "https://www.iranicaonline.org/articles/carpets-xvi/",
+        "text": "“Carpets xvi. Central Asian carpets,” Encyclopaedia Iranica"
+      },
+      "."
+    ],
     "weaveIllustration": null,
     "origin": "Ersari tribes of the Amu Darya (Oxus) valley. Most pieces in the trade are 19th to early 20th century.",
     "schematic": {
@@ -75,9 +162,28 @@
     "name": "Tekke",
     "group": "turkmen",
     "regionSlug": "akhal-merv",
-    "region": null,
+    "region": [
+      "The dominant Turkmen tribe before the Russian conquest of 1860. Many Tekke groups now live and weave in northern Iran, around Gonbad-e Qabus. ",
+      {
+        "href": "https://www.iranicaonline.org/articles/carpets-xvi/",
+        "text": "“Carpets xvi. Central Asian carpets,” Encyclopaedia Iranica"
+      },
+      "."
+    ],
     "map": null,
-    "identifyingMarks": null,
+    "identifyingMarks": [
+      "Asymmetric knots, almost always open to the right. Warps often ivory, with a large share of ivory goat hair. Selvedge overcast in dark blue. ",
+      {
+        "href": "https://en.wikipedia.org/wiki/Oriental_rug",
+        "text": "Wikipedia, “Oriental rug”"
+      },
+      "; ",
+      {
+        "href": "https://www.iranicaonline.org/articles/carpets-xvi/",
+        "text": "“Carpets xvi. Central Asian carpets,” Encyclopaedia Iranica"
+      },
+      "."
+    ],
     "weaveIllustration": null,
     "origin": "Tekke, the largest Turkmen tribe, from the Akhal and Merv oases of Turkmenistan. Most antique pieces are 19th century.",
     "schematic": {
@@ -134,9 +240,23 @@
     "name": "Chodor",
     "group": "turkmen",
     "regionSlug": "khiva",
-    "region": null,
+    "region": [
+      "The Chaudor (Chodor) are one of the six major Turkmen tribes before 1860, named in sources as early as about 1075. ",
+      {
+        "href": "https://www.iranicaonline.org/articles/carpets-xvi/",
+        "text": "“Carpets xvi. Central Asian carpets,” Encyclopaedia Iranica"
+      },
+      "."
+    ],
     "map": null,
-    "identifyingMarks": null,
+    "identifyingMarks": [
+      "Warps of dark wool, with white cotton in the wefts. A purplish chestnut-brown field. Tauk nuska guls are common. ",
+      {
+        "href": "https://en.wikipedia.org/wiki/Oriental_rug",
+        "text": "Wikipedia, “Oriental rug”"
+      },
+      "."
+    ],
     "weaveIllustration": null,
     "origin": "Chodor Turkmen of north-west Turkmenistan and the Khiva (Khorezm) region. Mostly 19th century.",
     "schematic": {
@@ -144,8 +264,26 @@
       "caption": "Schematic of guls in staggered diagonal rows."
     },
     "checks": {
-      "knot": null,
-      "pile": null,
+      "knot": {
+        "text": [
+          "Asymmetric, open to the right. This helps tell Chodor from Yomut rugs. ",
+          {
+            "href": "https://en.wikipedia.org/wiki/Oriental_rug",
+            "text": "Wikipedia, “Oriental rug”"
+          },
+          "."
+        ]
+      },
+      "pile": {
+        "text": [
+          "Sheep’s wool was the preferred fibre for pile and foundation. Silk, and even cotton, appear only as small accents in the pile. ",
+          {
+            "href": "https://www.iranicaonline.org/articles/carpets-xvi/",
+            "text": "“Carpets xvi. Central Asian carpets,” Encyclopaedia Iranica"
+          },
+          "."
+        ]
+      },
       "structure": {
         "text": "Big tears with simple repair are structural problems, not character. The guide does not describe the knot or the foundation."
       },
@@ -193,7 +331,14 @@
     "name": "Ensi (Turkmen door rug)",
     "group": "turkmen",
     "regionSlug": "other",
-    "region": null,
+    "region": [
+      "The ensi is the Turkmen tent-door hanging, woven alongside door surrounds and tent bands. ",
+      {
+        "href": "https://www.iranicaonline.org/articles/carpets-xvi/",
+        "text": "“Carpets xvi. Central Asian carpets,” Encyclopaedia Iranica"
+      },
+      "."
+    ],
     "map": null,
     "identifyingMarks": null,
     "weaveIllustration": null,
@@ -203,8 +348,26 @@
       "caption": "Schematic of a field divided into quarters by a cross, with an arch at the top."
     },
     "checks": {
-      "knot": null,
-      "pile": null,
+      "knot": {
+        "text": [
+          "Varies by tribe. Iranica gives asymmetric open left for old Salor work, asymmetric generally open right for Tekke, almost always symmetric for Saryk, and all three types for Yomut, sometimes in one carpet. ",
+          {
+            "href": "https://www.iranicaonline.org/articles/carpets-xvi/",
+            "text": "“Carpets xvi. Central Asian carpets,” Encyclopaedia Iranica"
+          },
+          "."
+        ]
+      },
+      "pile": {
+        "text": [
+          "Sheep’s wool was the preferred fibre for pile and foundation. Silk, and even cotton, appear only as small accents in the pile. ",
+          {
+            "href": "https://www.iranicaonline.org/articles/carpets-xvi/",
+            "text": "“Carpets xvi. Central Asian carpets,” Encyclopaedia Iranica"
+          },
+          "."
+        ]
+      },
       "structure": {
         "text": "Usually around 4 x 5 ft. The gul and motif drawing should match the claimed tribe."
       },
@@ -238,9 +401,23 @@
     "name": "Turkmen / Turkomen (tribe not named)",
     "group": "turkmen",
     "regionSlug": "other",
-    "region": null,
+    "region": [
+      "Turkmen weaving of western and northern Turkestan. Before 1860 the six major tribes were Tekke, Salor, Saryk, Yomut, Chaudor and Ersari. ",
+      {
+        "href": "https://www.iranicaonline.org/articles/carpets-xvi/",
+        "text": "“Carpets xvi. Central Asian carpets,” Encyclopaedia Iranica"
+      },
+      "."
+    ],
     "map": null,
-    "identifyingMarks": null,
+    "identifyingMarks": [
+      "Knots may be symmetric or asymmetric, open left or right, with frequent irregular knots. Warps are often deeply depressed, and the ratio of horizontal to vertical knots is often close to 1:1. ",
+      {
+        "href": "https://en.wikipedia.org/wiki/Oriental_rug",
+        "text": "Wikipedia, “Oriental rug”"
+      },
+      "."
+    ],
     "weaveIllustration": null,
     "origin": "Generic dealer label for Turkmen work where the tribe is not specified. Turkomen is an older spelling.",
     "schematic": {
@@ -251,7 +428,16 @@
       "knot": {
         "text": "Asymmetric knots."
       },
-      "pile": null,
+      "pile": {
+        "text": [
+          "Sheep’s wool was the preferred fibre for pile and foundation. Silk, and even cotton, appear only as small accents in the pile. ",
+          {
+            "href": "https://www.iranicaonline.org/articles/carpets-xvi/",
+            "text": "“Carpets xvi. Central Asian carpets,” Encyclopaedia Iranica"
+          },
+          "."
+        ]
+      },
       "structure": {
         "text": "Cotton warps, and very even, machine-like rows, are red flags rather than a described structure. Tribal attribution drives value far more than the generic label."
       },
@@ -283,7 +469,14 @@
     "name": "Afghan Turkmen (Khal Mohammadi / Beshir style)",
     "group": "turkmen",
     "regionSlug": "northern-afghanistan",
-    "region": null,
+    "region": [
+      "Many Ersari Turkmen make their homes in north-west Afghanistan. ",
+      {
+        "href": "https://www.iranicaonline.org/articles/carpets-xvi/",
+        "text": "“Carpets xvi. Central Asian carpets,” Encyclopaedia Iranica"
+      },
+      "."
+    ],
     "map": null,
     "identifyingMarks": null,
     "weaveIllustration": null,
@@ -339,9 +532,31 @@
     "name": "Heriz",
     "group": "persian",
     "regionSlug": "heriz-district",
-    "region": null,
-    "map": null,
-    "identifyingMarks": null,
+    "region": [
+      "Heriz is a local centre for mainly room-size carpets. Tabriz is the market centre for the Iranian north-west. ",
+      {
+        "href": "https://en.wikipedia.org/wiki/Persian_carpet",
+        "text": "Wikipedia, “Persian carpet”"
+      },
+      "."
+    ],
+    "map": {
+      "lat": 38.2475,
+      "lng": 47.1164,
+      "zoom": 6,
+      "label": "Heris",
+      "pin": true,
+      "coordSource": "https://en.wikipedia.org/wiki/Heris",
+      "coordTitle": "Wikipedia, Heris"
+    },
+    "identifyingMarks": [
+      "Cotton warps and wefts. Rather coarse weave with high-quality wool. Prominent central medallions with rectilinear outlines highlighted in white. ",
+      {
+        "href": "https://en.wikipedia.org/wiki/Persian_carpet",
+        "text": "Wikipedia, “Persian carpet”"
+      },
+      "."
+    ],
     "weaveIllustration": null,
     "origin": "Heriz district villages near Tabriz, north-west Iran. Most pieces in the trade date from about 1880 to 1940.",
     "schematic": {
@@ -394,9 +609,31 @@
     "name": "Bakshaish",
     "group": "persian",
     "regionSlug": "heriz-district",
-    "region": null,
-    "map": null,
-    "identifyingMarks": null,
+    "region": [
+      "Labelled after the village of Bakhshayesh in north-west Iran. ",
+      {
+        "href": "https://en.wikipedia.org/wiki/Persian_carpet",
+        "text": "Wikipedia, “Persian carpet”"
+      },
+      "."
+    ],
+    "map": {
+      "lat": 38.1314,
+      "lng": 46.9461,
+      "zoom": 6,
+      "label": "Bakhshayesh",
+      "pin": true,
+      "coordSource": "https://en.wikipedia.org/wiki/Bakhshayesh",
+      "coordTitle": "Wikipedia, Bakhshayesh"
+    },
+    "identifyingMarks": [
+      "A large shield-shaped medallion. Less elaborate rectilinear patterns in salmon red and blue. ",
+      {
+        "href": "https://en.wikipedia.org/wiki/Persian_carpet",
+        "text": "Wikipedia, “Persian carpet”"
+      },
+      "."
+    ],
     "weaveIllustration": null,
     "origin": "Bakshaish (Bakhshayesh) village in the Heriz region. Mostly about 1850 to 1900.",
     "schematic": {
@@ -404,7 +641,16 @@
       "caption": "Schematic of a boteh. The guide glosses boteh as paisley. Not a measured drawing of a particular rug."
     },
     "checks": {
-      "knot": null,
+      "knot": {
+        "text": [
+          "Mainly symmetric. The regional summary says rugs woven in north-west Iran mainly use the symmetric knot. ",
+          {
+            "href": "https://en.wikipedia.org/wiki/Persian_carpet",
+            "text": "Wikipedia, “Persian carpet”"
+          },
+          "."
+        ]
+      },
       "pile": null,
       "structure": {
         "text": "Often squarish, gallery or long-runner formats. Earlier and more artistic than Heriz, in the guide’s words. Brittle foundation in very old pieces is a red flag. Knot and weft are not described."
@@ -451,8 +697,23 @@
     "name": "Serapi",
     "group": "persian",
     "regionSlug": "heriz-district",
-    "region": null,
-    "map": null,
+    "region": [
+      "Higher-quality Heriz carpets are known as Serapi. ",
+      {
+        "href": "https://en.wikipedia.org/wiki/Persian_carpet",
+        "text": "Wikipedia, “Persian carpet”"
+      },
+      "."
+    ],
+    "map": {
+      "lat": 38.2475,
+      "lng": 47.1164,
+      "zoom": 6,
+      "label": "Heris (Heriz district)",
+      "pin": true,
+      "coordSource": "https://en.wikipedia.org/wiki/Heris",
+      "coordTitle": "Wikipedia, Heris"
+    },
     "identifyingMarks": null,
     "weaveIllustration": null,
     "origin": "Trade name for the finest older rugs of the Heriz district. About 1870 to 1900.",
@@ -461,7 +722,16 @@
       "caption": "Schematic of a large angular medallion on an open field. Runners can carry a row of medallions."
     },
     "checks": {
-      "knot": null,
+      "knot": {
+        "text": [
+          "Mainly symmetric. The regional summary says rugs woven in north-west Iran mainly use the symmetric knot. ",
+          {
+            "href": "https://en.wikipedia.org/wiki/Persian_carpet",
+            "text": "Wikipedia, “Persian carpet”"
+          },
+          "."
+        ]
+      },
       "pile": null,
       "structure": {
         "text": "Cotton foundation. More open drawing than Heriz. Dry rot in the cotton is a red flag. Knot type is not stated."
@@ -508,7 +778,14 @@
     "regionSlug": "heriz-district",
     "region": null,
     "map": null,
-    "identifyingMarks": null,
+    "identifyingMarks": [
+      "Runners with square and octagonal medallions in succession. ",
+      {
+        "href": "https://en.wikipedia.org/wiki/Persian_carpet",
+        "text": "Wikipedia, “Persian carpet”"
+      },
+      "."
+    ],
     "weaveIllustration": null,
     "origin": "Karaja village in the Heriz district. Late 19th and 20th century.",
     "schematic": {
@@ -516,7 +793,16 @@
       "caption": "Schematic of hooked octagon medallions in a row."
     },
     "checks": {
-      "knot": null,
+      "knot": {
+        "text": [
+          "Mainly symmetric. The regional summary says rugs woven in north-west Iran mainly use the symmetric knot. ",
+          {
+            "href": "https://en.wikipedia.org/wiki/Persian_carpet",
+            "text": "Wikipedia, “Persian carpet”"
+          },
+          "."
+        ]
+      },
       "pile": {
         "text": "Hard-wearing coarse wool. Pile length is not given."
       },
@@ -551,9 +837,41 @@
     "name": "Serab (Sarab)",
     "group": "persian",
     "regionSlug": "sarab",
-    "region": null,
-    "map": null,
-    "identifyingMarks": null,
+    "region": [
+      "Sarab is a weaving area of north-west Iran. Iranica also describes Shahsevan carpets from around Sarab. ",
+      {
+        "href": "https://en.wikipedia.org/wiki/Persian_carpet",
+        "text": "Wikipedia, “Persian carpet”"
+      },
+      "; ",
+      {
+        "href": "https://www.iranicaonline.org/articles/carpets-xiv/",
+        "text": "Azadi, “Carpets xiv. Tribal carpets,” Encyclopaedia Iranica"
+      },
+      "."
+    ],
+    "map": {
+      "lat": 38,
+      "lng": 47.4833,
+      "zoom": 6,
+      "label": "Sarab County",
+      "pin": true,
+      "coordSource": "https://en.wikipedia.org/wiki/Sarab_County",
+      "coordTitle": "Wikipedia, Sarab County"
+    },
+    "identifyingMarks": [
+      "Runners and long rugs with broad main borders of camel hair, or wool dyed camel colour. Large interconnected medallions. Shahsevan pieces from around Sarab usually have two weft shoots after each row of knots. ",
+      {
+        "href": "https://en.wikipedia.org/wiki/Persian_carpet",
+        "text": "Wikipedia, “Persian carpet”"
+      },
+      "; ",
+      {
+        "href": "https://www.iranicaonline.org/articles/carpets-xiv/",
+        "text": "Azadi, “Carpets xiv. Tribal carpets,” Encyclopaedia Iranica"
+      },
+      "."
+    ],
     "weaveIllustration": null,
     "origin": "Sarab town and villages, East Azerbaijan, north-west Iran. Late 19th to early 20th century.",
     "schematic": {
@@ -561,7 +879,16 @@
       "caption": "Schematic of a chain of medallions. The guide says a chain of hooked medallions on a narrow field. The hooks are not drawn on this chain."
     },
     "checks": {
-      "knot": null,
+      "knot": {
+        "text": [
+          "Mainly symmetric. The regional summary says rugs woven in north-west Iran mainly use the symmetric knot. ",
+          {
+            "href": "https://en.wikipedia.org/wiki/Persian_carpet",
+            "text": "Wikipedia, “Persian carpet”"
+          },
+          "."
+        ]
+      },
       "pile": {
         "text": "Thick, coarse wool."
       },
@@ -596,13 +923,37 @@
     "name": "Ardabil (village rugs)",
     "group": "persian",
     "regionSlug": "ardabil",
-    "region": null,
-    "map": null,
+    "region": [
+      "Ardabil is an important north-west Iranian centre. In 1972 its carpet industry employed about 5,500 weavers, 60 percent of them men, and quality had suffered from commercialization. ",
+      {
+        "href": "https://www.iranicaonline.org/articles/carpets-xii/",
+        "text": "“Carpets xii. Pahlavi period,” Encyclopaedia Iranica"
+      },
+      "."
+    ],
+    "map": {
+      "lat": 38.2517,
+      "lng": 48.2975,
+      "zoom": 6,
+      "label": "Ardabil",
+      "pin": true,
+      "coordSource": "https://en.wikipedia.org/wiki/Ardabil",
+      "coordTitle": "Wikipedia, Ardabil"
+    },
     "identifyingMarks": null,
     "weaveIllustration": null,
     "origin": "Ardabil region, north-west Iran near the Caucasus border. Mostly 20th-century village work.",
     "checks": {
-      "knot": null,
+      "knot": {
+        "text": [
+          "Mainly symmetric. The regional summary says rugs woven in north-west Iran mainly use the symmetric knot. ",
+          {
+            "href": "https://en.wikipedia.org/wiki/Persian_carpet",
+            "text": "Wikipedia, “Persian carpet”"
+          },
+          "."
+        ]
+      },
       "pile": null,
       "structure": {
         "text": "Not the same as the famous 16th-century Ardabil Carpet design, which is copied by Tabriz and Kashan city workshops. Knot and foundation are not described for the village rugs. The guide says to check foundation and dyes."
@@ -623,13 +974,29 @@
     "name": "Early North-West Persian",
     "group": "persian",
     "regionSlug": "north-west-iran",
-    "region": null,
+    "region": [
+      "Tabriz is the market centre for the Iranian north-west. ",
+      {
+        "href": "https://en.wikipedia.org/wiki/Persian_carpet",
+        "text": "Wikipedia, “Persian carpet”"
+      },
+      "."
+    ],
     "map": null,
     "identifyingMarks": null,
     "weaveIllustration": null,
     "origin": "Generic label for 19th-century or earlier rugs from north-west Iran where the exact village is uncertain.",
     "checks": {
-      "knot": null,
+      "knot": {
+        "text": [
+          "Mainly symmetric. The regional summary says rugs woven in north-west Iran mainly use the symmetric knot. ",
+          {
+            "href": "https://en.wikipedia.org/wiki/Persian_carpet",
+            "text": "Wikipedia, “Persian carpet”"
+          },
+          "."
+        ]
+      },
       "pile": null,
       "structure": {
         "text": "Long rugs and runners. Wool foundation. A wool foundation and natural dyes support an early claim. Look for honest age wear, not repiling. Knot type is not stated."
@@ -650,9 +1017,31 @@
     "name": "Senneh",
     "group": "persian",
     "regionSlug": "kurdistan",
-    "region": null,
-    "map": null,
-    "identifyingMarks": null,
+    "region": [
+      "Sanandaj, formerly Senneh, capital of Iran’s Kurdistan province. Rugs from here are still sold under the trade name Senneh. ",
+      {
+        "href": "https://en.wikipedia.org/wiki/Persian_carpet",
+        "text": "Wikipedia, “Persian carpet”"
+      },
+      "."
+    ],
+    "map": {
+      "lat": 35.3114,
+      "lng": 46.9961,
+      "zoom": 6,
+      "label": "Sanandaj (Senneh)",
+      "pin": true,
+      "coordSource": "https://en.wikipedia.org/wiki/Sanandaj",
+      "coordTitle": "Wikipedia, Sanandaj"
+    },
+    "identifyingMarks": [
+      "Among the most finely woven Persian rugs, up to about 400 knots per square inch. Closely clipped pile on a cotton foundation, with silk in some antique pieces. Some have warps dyed in several colours, called rainbow warps in the trade. ",
+      {
+        "href": "https://en.wikipedia.org/wiki/Persian_carpet",
+        "text": "Wikipedia, “Persian carpet”"
+      },
+      "."
+    ],
     "weaveIllustration": null,
     "origin": "Sanandaj (Senneh), Kurdistan province, western Iran. 19th to early 20th century.",
     "schematic": {
@@ -678,7 +1067,16 @@
           }
         ]
       },
-      "colours": null,
+      "colours": {
+        "text": [
+          "Mostly blue in the field, or a pale red. ",
+          {
+            "href": "https://en.wikipedia.org/wiki/Persian_carpet",
+            "text": "Wikipedia, “Persian carpet”"
+          },
+          "."
+        ]
+      },
       "edges": {
         "text": "Silk side cords or warps in the finest pieces. Worn ends down to the knots are a red flag."
       }
@@ -691,16 +1089,47 @@
     "name": "Bidjar",
     "group": "persian",
     "regionSlug": "kurdistan",
-    "region": null,
-    "map": null,
-    "identifyingMarks": null,
+    "region": [
+      "Bijar is a town and county in Kurdistan province, about 120 miles north-north-west of Hamadan on the old road to Tabriz. It is one of Iran’s leading carpet-weaving areas. ",
+      {
+        "href": "https://www.iranicaonline.org/articles/bijar/",
+        "text": "“Bījār,” Encyclopaedia Iranica"
+      },
+      "."
+    ],
+    "map": {
+      "lat": 35.8728,
+      "lng": 47.6028,
+      "zoom": 6,
+      "label": "Bijar",
+      "pin": true,
+      "coordSource": "https://www.wikidata.org/wiki/Q720596",
+      "coordTitle": "Wikidata"
+    },
+    "identifyingMarks": [
+      "Stiff and heavy, the “iron rug”. It cannot be folded without risking the foundation. Alternate warps moderately to deeply depressed. Usually one of three wefts is much thicker than the others. Smaller patterns often lack outlining. ",
+      {
+        "href": "https://en.wikipedia.org/wiki/Persian_carpet",
+        "text": "Wikipedia, “Persian carpet”"
+      },
+      "."
+    ],
     "weaveIllustration": null,
     "origin": "Bijar and surrounding Kurdish villages, Kurdistan province, north-west Iran. Mostly late 19th to early 20th century for antiques.",
     "checks": {
       "knot": {
         "text": "Symmetric knot."
       },
-      "pile": null,
+      "pile": {
+        "text": [
+          "A highly packed pile. Warps, wefts and pile are kept wet while weaving, and the fabric is hammered tight, so the wool swells as it dries. ",
+          {
+            "href": "https://en.wikipedia.org/wiki/Persian_carpet",
+            "text": "Wikipedia, “Persian carpet”"
+          },
+          "."
+        ]
+      },
       "structure": {
         "text": "The iron rug: extremely dense, heavy and stiff. Usually double-wefted and tightly packed. Real density and resistance to folding. Do not fold an old Bidjar hard, as the foundation can crack. A floppy rug sold as Bidjar is a red flag. Dry, brittle foundation is a red flag."
       },
@@ -730,9 +1159,31 @@
     "name": "Hamadan",
     "group": "persian",
     "regionSlug": "hamadan",
-    "region": null,
-    "map": null,
-    "identifyingMarks": null,
+    "region": [
+      "Hamadan is a major production centre in western Iran. ",
+      {
+        "href": "https://en.wikipedia.org/wiki/Persian_carpet",
+        "text": "Wikipedia, “Persian carpet”"
+      },
+      "."
+    ],
+    "map": {
+      "lat": 34.7983,
+      "lng": 48.5147,
+      "zoom": 6,
+      "label": "Hamadan",
+      "pin": true,
+      "coordSource": "https://en.wikipedia.org/wiki/Hamadan",
+      "coordTitle": "Wikipedia, Hamadan"
+    },
+    "identifyingMarks": [
+      "Most so-called Hamadan carpets were woven by the Qaragözlü. Older pieces have cotton warps and wefts and use undyed camel hair, with only one weft shoot after each row of knots. ",
+      {
+        "href": "https://www.iranicaonline.org/articles/carpets-xiv/",
+        "text": "Azadi, “Carpets xiv. Tribal carpets,” Encyclopaedia Iranica"
+      },
+      "."
+    ],
     "weaveIllustration": null,
     "origin": "Hamadan city and hundreds of surrounding villages, western Iran. Late 19th to mid-20th century.",
     "schematic": {
@@ -779,9 +1230,28 @@
     "name": "Kurdish (Persian and Anatolian)",
     "group": "persian",
     "regionSlug": "kurdish-iran-anatolia",
-    "region": null,
+    "region": [
+      "Kurdish weaving spans south-eastern Turkey, western Iran, northern Iraq and northern Syria. Iranica names the Sanjabi and Kolyai as the best-known Kurdish nomadic weavers. ",
+      {
+        "href": "https://en.wikipedia.org/wiki/Persian_carpet",
+        "text": "Wikipedia, “Persian carpet”"
+      },
+      "; ",
+      {
+        "href": "https://www.iranicaonline.org/articles/carpets-xiv/",
+        "text": "Azadi, “Carpets xiv. Tribal carpets,” Encyclopaedia Iranica"
+      },
+      "."
+    ],
     "map": null,
-    "identifyingMarks": null,
+    "identifyingMarks": [
+      "Wool foundation, sometimes cotton. Warps white or brown, wefts brown or red. Selvedges overcast and reinforced in dark brown wool or goat hair. Kilim ends from about 2 cm to very long. ",
+      {
+        "href": "https://en.wikipedia.org/wiki/Persian_carpet",
+        "text": "Wikipedia, “Persian carpet”"
+      },
+      "."
+    ],
     "weaveIllustration": null,
     "origin": "Kurdish tribes and villages of western and north-west Iran and eastern Anatolia. 19th to 20th century.",
     "schematic": {
@@ -789,7 +1259,16 @@
       "caption": "Schematic of a boteh. Not every Kurdish rug uses it."
     },
     "checks": {
-      "knot": null,
+      "knot": {
+        "text": [
+          "Symmetric, in the summary table for Persian Kurdish rugs. ",
+          {
+            "href": "https://en.wikipedia.org/wiki/Persian_carpet",
+            "text": "Wikipedia, “Persian carpet”"
+          },
+          "."
+        ]
+      },
       "pile": {
         "text": "Thick, glossy wool. Heavy, floppy handle."
       },
@@ -820,8 +1299,23 @@
     "name": "Sultanabad",
     "group": "persian",
     "regionSlug": "sultanabad-arak",
-    "region": null,
-    "map": null,
+    "region": [
+      "Ziegler’s, a Manchester firm, set up an agency in Soltanabad, now Arak, between 1877 and 1882. By 1894 it organized weaving in 111 surrounding villages. ",
+      {
+        "href": "https://www.iranicaonline.org/articles/carpets-xi/",
+        "text": "“Carpets xi. Qajar period,” Encyclopaedia Iranica"
+      },
+      "."
+    ],
+    "map": {
+      "lat": 34.0914,
+      "lng": 49.6933,
+      "zoom": 6,
+      "label": "Arak (Soltanabad)",
+      "pin": true,
+      "coordSource": "https://en.wikipedia.org/wiki/Arak,_Iran",
+      "coordTitle": "Wikipedia, Arak, Iran"
+    },
     "identifyingMarks": null,
     "weaveIllustration": null,
     "origin": "Sultanabad, now Arak, region, western Iran. Workshop production about 1870 to 1920 for Western markets. Also modern Sultanabad-design rugs from India, Pakistan and Afghanistan.",
@@ -873,9 +1367,31 @@
     "name": "Ziegler Mahal",
     "group": "persian",
     "regionSlug": "sultanabad-arak",
-    "region": null,
-    "map": null,
-    "identifyingMarks": null,
+    "region": [
+      "Ziegler’s, a Manchester firm, set up an agency in Soltanabad, now Arak, between 1877 and 1882. By 1894 it organized weaving in 111 surrounding villages. ",
+      {
+        "href": "https://www.iranicaonline.org/articles/carpets-xi/",
+        "text": "“Carpets xi. Qajar period,” Encyclopaedia Iranica"
+      },
+      "."
+    ],
+    "map": {
+      "lat": 34.0914,
+      "lng": 49.6933,
+      "zoom": 6,
+      "label": "Arak (Soltanabad)",
+      "pin": true,
+      "coordSource": "https://en.wikipedia.org/wiki/Arak,_Iran",
+      "coordTitle": "Wikipedia, Arak, Iran"
+    },
+    "identifyingMarks": [
+      "Ziegler’s supplied dyed wool and patterns, and changed traditional palettes, sizes and designs to suit European and American retailers. ",
+      {
+        "href": "https://www.iranicaonline.org/articles/carpets-xi/",
+        "text": "“Carpets xi. Qajar period,” Encyclopaedia Iranica"
+      },
+      "."
+    ],
     "weaveIllustration": null,
     "origin": "Made for Ziegler & Co. in the Sultanabad/Arak region of central Persia, about 1880 to 1910.",
     "checks": {
@@ -932,7 +1448,15 @@
     "group": "persian",
     "regionSlug": "sultanabad-arak",
     "region": null,
-    "map": null,
+    "map": {
+      "lat": 33.9056,
+      "lng": 50.4572,
+      "zoom": 6,
+      "label": "Mahallat",
+      "pin": true,
+      "coordSource": "https://en.wikipedia.org/wiki/Mahallat",
+      "coordTitle": "Wikipedia, Mahallat"
+    },
     "identifyingMarks": null,
     "weaveIllustration": null,
     "origin": "Mahal (Mahallat) area villages around Arak, western Iran. Late 19th to mid-20th century.",
@@ -960,9 +1484,31 @@
     "name": "Farahan Sarouk",
     "group": "persian",
     "regionSlug": "sultanabad-arak",
-    "region": null,
-    "map": null,
-    "identifyingMarks": null,
+    "region": [
+      "A district near Arak with 62 villages, centred on Farmahin. It has been in Arak’s administrative district since 1937, and the Saruq design is named after one of its villages. ",
+      {
+        "href": "https://www.iranicaonline.org/articles/farahan/",
+        "text": "“Farāhān,” Encyclopaedia Iranica"
+      },
+      "."
+    ],
+    "map": {
+      "lat": 34.5044,
+      "lng": 49.6886,
+      "zoom": 6,
+      "label": "Farmahin, Farahan",
+      "pin": true,
+      "coordSource": "https://en.wikipedia.org/wiki/Farmahin",
+      "coordTitle": "Wikipedia, Farmahin"
+    },
+    "identifyingMarks": [
+      "A corroding green dye is typical. Less finely woven than Sarouk, often with the Garus pattern all over. ",
+      {
+        "href": "https://en.wikipedia.org/wiki/Persian_carpet",
+        "text": "Wikipedia, “Persian carpet”"
+      },
+      "."
+    ],
     "weaveIllustration": null,
     "origin": "Farahan district near Arak, western Iran. About 1880 to 1920. Farahan Sarouk means the earlier, finer Sarouk.",
     "checks": {
@@ -997,7 +1543,14 @@
     "name": "Lilihan",
     "group": "persian",
     "regionSlug": "sultanabad-arak",
-    "region": null,
+    "region": [
+      "Minudasht, a western Iranian production centre, is also known under the trade name Lilihan. ",
+      {
+        "href": "https://en.wikipedia.org/wiki/Persian_carpet",
+        "text": "Wikipedia, “Persian carpet”"
+      },
+      "."
+    ],
     "map": null,
     "identifyingMarks": null,
     "weaveIllustration": null,
@@ -1036,9 +1589,23 @@
     "name": "Qashqai",
     "group": "persian",
     "regionSlug": "fars",
-    "region": null,
+    "region": [
+      "The Qashqai, with many subtribes and clans, are the largest tribal weaving group in Fars. ",
+      {
+        "href": "https://www.iranicaonline.org/articles/carpets-xiv/",
+        "text": "Azadi, “Carpets xiv. Tribal carpets,” Encyclopaedia Iranica"
+      },
+      "."
+    ],
     "map": null,
-    "identifyingMarks": null,
+    "identifyingMarks": [
+      "All wool, usually with ivory warps, which tells Qashqai from Khamseh rugs. Wefts in natural colours or red. ",
+      {
+        "href": "https://en.wikipedia.org/wiki/Persian_carpet",
+        "text": "Wikipedia, “Persian carpet”"
+      },
+      "."
+    ],
     "weaveIllustration": null,
     "origin": "Qashqai nomadic confederation, Fars province, south-west Iran. 19th to 20th century.",
     "schematic": {
@@ -1046,7 +1613,16 @@
       "caption": "Schematic of interlocking diamonds."
     },
     "checks": {
-      "knot": null,
+      "knot": {
+        "text": [
+          "Asymmetric. The tribal summary table gives symmetric and asymmetric, open to the left, for Qashqai and Khamseh. ",
+          {
+            "href": "https://en.wikipedia.org/wiki/Persian_carpet",
+            "text": "Wikipedia, “Persian carpet”"
+          },
+          "."
+        ]
+      },
       "pile": {
         "text": "Lustrous wool. Glossy wool."
       },
@@ -1077,9 +1653,23 @@
     "name": "Gabbeh",
     "group": "persian",
     "regionSlug": "fars",
-    "region": null,
+    "region": [
+      "Said to have begun in Lorestan, then spread north among the Kurds as far as Sanandaj and Bijar, and south in Fars among the Qashqai. ",
+      {
+        "href": "https://www.iranicaonline.org/articles/gabba/",
+        "text": "“Gabba,” Encyclopaedia Iranica"
+      },
+      "."
+    ],
     "map": null,
-    "identifyingMarks": null,
+    "identifyingMarks": [
+      "Long pile, low knot density, and many rows of weft between each row of knots. Wool pile on wool warp and weft. Small size, about 90 × 150 cm or larger. ",
+      {
+        "href": "https://www.iranicaonline.org/articles/gabba/",
+        "text": "“Gabba,” Encyclopaedia Iranica"
+      },
+      "."
+    ],
     "weaveIllustration": null,
     "origin": "Luri and Qashqai tribes of Fars, south-west Iran. Antique tribal pieces versus a huge modern commercial category.",
     "schematic": {
@@ -1087,7 +1677,16 @@
       "caption": "Schematic of stripes, one of the minimal designs the guide names. Open fields, small animals and blocks are also named."
     },
     "checks": {
-      "knot": null,
+      "knot": {
+        "text": [
+          "Can be either symmetric or asymmetric. ",
+          {
+            "href": "https://www.iranicaonline.org/articles/gabba/",
+            "text": "“Gabba,” Encyclopaedia Iranica"
+          },
+          "."
+        ]
+      },
       "pile": {
         "text": "Thick, coarse, long pile. Heavy and floppy."
       },
@@ -1116,8 +1715,23 @@
     "name": "Shiraz",
     "group": "persian",
     "regionSlug": "fars",
-    "region": null,
-    "map": null,
+    "region": [
+      "Mid-20th-century surveys found rug making far more common in the villages around Shiraz, and among the tribes, especially the Qashqai, than in the city. ",
+      {
+        "href": "https://www.iranicaonline.org/articles/carpets-xii/",
+        "text": "“Carpets xii. Pahlavi period,” Encyclopaedia Iranica"
+      },
+      "."
+    ],
+    "map": {
+      "lat": 29.61,
+      "lng": 52.5425,
+      "zoom": 6,
+      "label": "Shiraz",
+      "pin": true,
+      "coordSource": "https://en.wikipedia.org/wiki/Shiraz",
+      "coordTitle": "Wikipedia, Shiraz"
+    },
     "identifyingMarks": null,
     "weaveIllustration": null,
     "origin": "Market name for tribal and village rugs sold through Shiraz, Fars province. Qashqai, Khamseh and Luri weavers.",
@@ -1126,7 +1740,16 @@
       "caption": "Schematic of a large central medallion."
     },
     "checks": {
-      "knot": null,
+      "knot": {
+        "text": [
+          "The tribal summary table gives symmetric and asymmetric, open to the left, for Qashqai and Khamseh weavers. ",
+          {
+            "href": "https://en.wikipedia.org/wiki/Persian_carpet",
+            "text": "Wikipedia, “Persian carpet”"
+          },
+          "."
+        ]
+      },
       "pile": null,
       "structure": {
         "text": "Wool foundation. Usually coarser than Qashqai. Good wool and complete sides are what count. Knot type is not stated."
@@ -1159,9 +1782,28 @@
     "name": "Afshar",
     "group": "persian",
     "regionSlug": "kerman",
-    "region": null,
+    "region": [
+      "The main body of the Afshar lives in Kerman province. Smaller Afshar groups weave north of Bijar in Kurdistan and in Khorasan. ",
+      {
+        "href": "https://www.iranicaonline.org/articles/carpets-xiv/",
+        "text": "Azadi, “Carpets xiv. Tribal carpets,” Encyclopaedia Iranica"
+      },
+      "."
+    ],
     "map": null,
-    "identifyingMarks": null,
+    "identifyingMarks": [
+      "Early Afshar pieces had red wool wefts. The summary table gives white and brown warps and orange-red or pink wefts, with selvedges reinforced in dyed wool. ",
+      {
+        "href": "https://www.iranicaonline.org/articles/carpets-xiv/",
+        "text": "Azadi, “Carpets xiv. Tribal carpets,” Encyclopaedia Iranica"
+      },
+      "; ",
+      {
+        "href": "https://en.wikipedia.org/wiki/Persian_carpet",
+        "text": "Wikipedia, “Persian carpet”"
+      },
+      "."
+    ],
     "weaveIllustration": null,
     "origin": "Afshar tribes of Kerman province, south-east Iran. 19th to early 20th century.",
     "schematic": {
@@ -1169,7 +1811,16 @@
       "caption": "Schematic of a diamond lattice, one of the designs the guide names. Boteh and chicken designs are also named. The chicken is not drawn."
     },
     "checks": {
-      "knot": null,
+      "knot": {
+        "text": [
+          "Symmetric and asymmetric, open to the right, in the tribal summary table. ",
+          {
+            "href": "https://en.wikipedia.org/wiki/Persian_carpet",
+            "text": "Wikipedia, “Persian carpet”"
+          },
+          "."
+        ]
+      },
       "pile": {
         "text": "Low pile with re-bound sides is a red flag, not a described pile type."
       },
@@ -1328,9 +1979,31 @@
     "name": "Kazak (including Bordjalou)",
     "group": "caucasian",
     "regionSlug": "kazak",
-    "region": null,
-    "map": null,
-    "identifyingMarks": null,
+    "region": [
+      "The Kazakh/Borchaly group of the western Transcaucasus, across parts of today’s Azerbaijan, Armenia and Georgia. ",
+      {
+        "href": "https://www.iranicaonline.org/articles/carpets-xv/",
+        "text": "“Carpets xv. Caucasian carpets,” Encyclopaedia Iranica"
+      },
+      "."
+    ],
+    "map": {
+      "lat": 41.0933,
+      "lng": 45.3661,
+      "zoom": 6,
+      "label": "Qazax (Kazak)",
+      "pin": true,
+      "coordSource": "https://en.wikipedia.org/wiki/Qazax",
+      "coordTitle": "Wikipedia, Qazax"
+    },
+    "identifyingMarks": [
+      "Relatively thick yarns, a deep, loosely knotted pile, and few colours: reds favoured, white frequent. Geometric motifs widely spaced and strongly contrasted. ",
+      {
+        "href": "https://www.iranicaonline.org/articles/carpets-xv/",
+        "text": "“Carpets xv. Caucasian carpets,” Encyclopaedia Iranica"
+      },
+      "."
+    ],
     "weaveIllustration": null,
     "origin": "Kazak (Gazakh) district of the south-west Caucasus: Armenia, Georgia, western Azerbaijan. Mostly about 1860 to 1920. Bordjalou is a Kazak sub-group.",
     "checks": {
@@ -1387,7 +2060,14 @@
     "name": "Moghan",
     "group": "caucasian",
     "regionSlug": "moghan",
-    "region": null,
+    "region": [
+      "Moghan was one of the Caucasian provinces in the northern Safavid empire, later ceded to Russia. ",
+      {
+        "href": "https://en.wikipedia.org/wiki/Oriental_rug",
+        "text": "Wikipedia, “Oriental rug”"
+      },
+      "."
+    ],
     "map": null,
     "identifyingMarks": null,
     "weaveIllustration": null,
@@ -1440,7 +2120,14 @@
     "name": "Seychour",
     "group": "caucasian",
     "regionSlug": "kuba",
-    "region": null,
+    "region": [
+      "Kuba district, in Iranica’s Kuba/Shirvan group of the eastern Transcaucasus. ",
+      {
+        "href": "https://www.iranicaonline.org/articles/carpets-xv/",
+        "text": "“Carpets xv. Caucasian carpets,” Encyclopaedia Iranica"
+      },
+      "."
+    ],
     "map": null,
     "identifyingMarks": null,
     "weaveIllustration": null,
@@ -1453,7 +2140,16 @@
       "knot": {
         "text": "The Caucasian introduction says symmetric knots are typical. This entry does not describe the wrap."
       },
-      "pile": null,
+      "pile": {
+        "text": [
+          "Iranica puts this area in its Kuba/Shirvan group: finely spun yarns and dense knotting. It places the Ganja/Karabakh pile between that group and the deep pile of the Kazakh/Borchaly group. ",
+          {
+            "href": "https://www.iranicaonline.org/articles/carpets-xv/",
+            "text": "“Carpets xv. Caucasian carpets,” Encyclopaedia Iranica"
+          },
+          "."
+        ]
+      },
       "structure": {
         "text": "A reinforced underside can hide damage. Knot and foundation are not stated in this entry."
       },
@@ -1491,9 +2187,31 @@
     "name": "Kuba",
     "group": "caucasian",
     "regionSlug": "kuba",
-    "region": null,
-    "map": null,
-    "identifyingMarks": null,
+    "region": [
+      "Kuba district, eastern Transcaucasus. Iranica’s Kuba/Shirvan group runs from the Kuba and Shemakha districts north along the southern Dagestan coast to Derbent. ",
+      {
+        "href": "https://www.iranicaonline.org/articles/carpets-xv/",
+        "text": "“Carpets xv. Caucasian carpets,” Encyclopaedia Iranica"
+      },
+      "."
+    ],
+    "map": {
+      "lat": 41.3597,
+      "lng": 48.5125,
+      "zoom": 6,
+      "label": "Quba (Kuba)",
+      "pin": true,
+      "coordSource": "https://en.wikipedia.org/wiki/Quba",
+      "coordTitle": "Wikipedia, Quba"
+    },
+    "identifyingMarks": [
+      "The highest quality in the Kuba/Shirvan group, and the greatest fidelity to traditional designs and natural dyes. Reds mainly from madder. Fields filled with graduated motifs, blue most common. ",
+      {
+        "href": "https://www.iranicaonline.org/articles/carpets-xv/",
+        "text": "“Carpets xv. Caucasian carpets,” Encyclopaedia Iranica"
+      },
+      "."
+    ],
     "weaveIllustration": null,
     "origin": "Kuba (Quba) district, north-east Caucasus. Late 19th to early 20th century.",
     "checks": {
@@ -1530,7 +2248,14 @@
     "name": "Perepedil",
     "group": "caucasian",
     "regionSlug": "kuba",
-    "region": null,
+    "region": [
+      "Kuba district, in Iranica’s Kuba/Shirvan group of the eastern Transcaucasus. ",
+      {
+        "href": "https://www.iranicaonline.org/articles/carpets-xv/",
+        "text": "“Carpets xv. Caucasian carpets,” Encyclopaedia Iranica"
+      },
+      "."
+    ],
     "map": null,
     "identifyingMarks": null,
     "weaveIllustration": null,
@@ -1543,7 +2268,16 @@
       "knot": {
         "text": "The Caucasian introduction says symmetric knots are typical. This entry does not describe the wrap."
       },
-      "pile": null,
+      "pile": {
+        "text": [
+          "Iranica puts this area in its Kuba/Shirvan group: finely spun yarns and dense knotting. It places the Ganja/Karabakh pile between that group and the deep pile of the Kazakh/Borchaly group. ",
+          {
+            "href": "https://www.iranicaonline.org/articles/carpets-xv/",
+            "text": "“Carpets xv. Caucasian carpets,” Encyclopaedia Iranica"
+          },
+          "."
+        ]
+      },
       "structure": {
         "text": "Fine weave. Knot and foundation are not stated in this entry."
       },
@@ -1581,9 +2315,31 @@
     "name": "Shirvan",
     "group": "caucasian",
     "regionSlug": "shirvan",
-    "region": null,
-    "map": null,
-    "identifyingMarks": null,
+    "region": [
+      "Shemakha district, eastern Transcaucasus, in Iranica’s Kuba/Shirvan group. ",
+      {
+        "href": "https://www.iranicaonline.org/articles/carpets-xv/",
+        "text": "“Carpets xv. Caucasian carpets,” Encyclopaedia Iranica"
+      },
+      "."
+    ],
+    "map": {
+      "lat": 40.6303,
+      "lng": 48.6414,
+      "zoom": 6,
+      "label": "Shamakhi (Shemakha)",
+      "pin": true,
+      "coordSource": "https://en.wikipedia.org/wiki/Shamakhi",
+      "coordTitle": "Wikipedia, Shamakhi"
+    },
+    "identifyingMarks": [
+      "Shemakha rugs are similar to Kuba work but less fine. Finely spun yarns, dense knotting, blue the most common colour and white understated. ",
+      {
+        "href": "https://www.iranicaonline.org/articles/carpets-xv/",
+        "text": "“Carpets xv. Caucasian carpets,” Encyclopaedia Iranica"
+      },
+      "."
+    ],
     "weaveIllustration": null,
     "origin": "Shirvan region, eastern Caucasus, Azerbaijan. About 1870 to 1920.",
     "schematic": {
@@ -1618,9 +2374,28 @@
     "name": "Karabagh",
     "group": "caucasian",
     "regionSlug": "karabagh",
-    "region": null,
+    "region": [
+      "Iranica’s Ganja/Karabakh group, woven in Shusha, Zangezur, Jevanshir and the former Karabakh district. ",
+      {
+        "href": "https://www.iranicaonline.org/articles/carpets-xv/",
+        "text": "“Carpets xv. Caucasian carpets,” Encyclopaedia Iranica"
+      },
+      "."
+    ],
     "map": null,
-    "identifyingMarks": null,
+    "identifyingMarks": [
+      "Designs and colours closer to Persian rugs than other Caucasian work. Karabakh reds tended not to be madder, unlike Kuba/Shirvan reds. ",
+      {
+        "href": "https://en.wikipedia.org/wiki/Oriental_rug",
+        "text": "Wikipedia, “Oriental rug”"
+      },
+      "; ",
+      {
+        "href": "https://www.iranicaonline.org/articles/carpets-xv/",
+        "text": "“Carpets xv. Caucasian carpets,” Encyclopaedia Iranica"
+      },
+      "."
+    ],
     "weaveIllustration": null,
     "origin": "Karabagh region, southern Caucasus. About 1870 to 1930.",
     "checks": {
@@ -1665,9 +2440,31 @@
     "name": "Gendje",
     "group": "caucasian",
     "regionSlug": "gendje",
-    "region": null,
-    "map": null,
-    "identifyingMarks": null,
+    "region": [
+      "Elizabetpol district, formerly Ganja, in Iranica’s Ganja/Karabakh group. ",
+      {
+        "href": "https://www.iranicaonline.org/articles/carpets-xv/",
+        "text": "“Carpets xv. Caucasian carpets,” Encyclopaedia Iranica"
+      },
+      "."
+    ],
+    "map": {
+      "lat": 40.6828,
+      "lng": 46.3606,
+      "zoom": 6,
+      "label": "Ganja (Gendje)",
+      "pin": true,
+      "coordSource": "https://en.wikipedia.org/wiki/Ganja,_Azerbaijan",
+      "coordTitle": "Wikipedia, Ganja, Azerbaijan"
+    },
+    "identifyingMarks": [
+      "Woven like the Kazakh group but designed like Kuba/Shirvan rugs. Intermediate in yarn thickness, design detail and pile depth. ",
+      {
+        "href": "https://www.iranicaonline.org/articles/carpets-xv/",
+        "text": "“Carpets xv. Caucasian carpets,” Encyclopaedia Iranica"
+      },
+      "."
+    ],
     "weaveIllustration": null,
     "origin": "Ganja (Gendje) area, western Azerbaijan. Late 19th to early 20th century.",
     "schematic": {
@@ -1703,7 +2500,15 @@
     "group": "caucasian",
     "regionSlug": "zakatala",
     "region": null,
-    "map": null,
+    "map": {
+      "lat": 41.6336,
+      "lng": 46.6433,
+      "zoom": 6,
+      "label": "Zaqatala",
+      "pin": true,
+      "coordSource": "https://en.wikipedia.org/wiki/Zaqatala_(city)",
+      "coordTitle": "Wikipedia, Zaqatala (city)"
+    },
     "identifyingMarks": null,
     "weaveIllustration": null,
     "origin": "Zakatala (Zaqatala) district, northern Azerbaijan. 19th century.",
@@ -1751,7 +2556,14 @@
     "name": "Lezghi",
     "group": "caucasian",
     "regionSlug": "lezghi",
-    "region": null,
+    "region": [
+      "The southern Dagestan coast as far as Derbent is part of Iranica’s Kuba/Shirvan group. ",
+      {
+        "href": "https://www.iranicaonline.org/articles/carpets-xv/",
+        "text": "“Carpets xv. Caucasian carpets,” Encyclopaedia Iranica"
+      },
+      "."
+    ],
     "map": null,
     "identifyingMarks": null,
     "weaveIllustration": null,
@@ -1764,7 +2576,16 @@
       "knot": {
         "text": "Symmetric knot."
       },
-      "pile": null,
+      "pile": {
+        "text": [
+          "Iranica puts this area in its Kuba/Shirvan group: finely spun yarns and dense knotting. It places the Ganja/Karabakh pile between that group and the deep pile of the Kazakh/Borchaly group. ",
+          {
+            "href": "https://www.iranicaonline.org/articles/carpets-xv/",
+            "text": "“Carpets xv. Caucasian carpets,” Encyclopaedia Iranica"
+          },
+          "."
+        ]
+      },
       "structure": {
         "text": "Symmetric knot on a wool foundation. Usually small, near-square formats. The Lezghi-star design was also woven in Kazak, Shirvan and Kuba rugs, so a Lezghi label is often a design name rather than a firm attribution."
       },
@@ -1786,9 +2607,23 @@
     "name": "Caucasian (district not named)",
     "group": "caucasian",
     "regionSlug": "other",
-    "region": null,
+    "region": [
+      "Iranica sorts Caucasian pile rugs into three groups: Kazakh/Borchaly in the west, Kuba/Shirvan in the east, and Ganja/Karabakh between them in weave. ",
+      {
+        "href": "https://www.iranicaonline.org/articles/carpets-xv/",
+        "text": "“Carpets xv. Caucasian carpets,” Encyclopaedia Iranica"
+      },
+      "."
+    ],
     "map": null,
-    "identifyingMarks": null,
+    "identifyingMarks": [
+      "The typical carpet is all wool and small, a field with borders. The main border almost always holds a vine scroll, continuous or broken. ",
+      {
+        "href": "https://www.iranicaonline.org/articles/carpets-xv/",
+        "text": "“Carpets xv. Caucasian carpets,” Encyclopaedia Iranica"
+      },
+      "."
+    ],
     "weaveIllustration": null,
     "origin": "Caucasus, where the dealer has not named the district.",
     "checks": {
@@ -1818,8 +2653,23 @@
     "group": "anatolian",
     "regionSlug": "usak",
     "region": null,
-    "map": null,
-    "identifyingMarks": null,
+    "map": {
+      "lat": 38.6778,
+      "lng": 29.4042,
+      "zoom": 6,
+      "label": "Uşak",
+      "pin": true,
+      "coordSource": "https://en.wikipedia.org/wiki/Uşak",
+      "coordTitle": "Wikipedia, Uşak"
+    },
+    "identifyingMarks": [
+      "Large knots, sometimes under 30 per square inch, on an all-wool foundation. Silky, luminous wool. ",
+      {
+        "href": "https://en.wikipedia.org/wiki/Ushak_carpet",
+        "text": "Wikipedia, “Ushak carpet”"
+      },
+      "."
+    ],
     "weaveIllustration": null,
     "origin": "Uşak region, western Anatolia. Antiques mostly about 1880 to 1930. Angora Oushak uses Angora goat, mohair, wool. Many modern Oushak-design rugs come from Turkey, India and Afghanistan.",
     "checks": {
@@ -1871,8 +2721,23 @@
     "group": "anatolian",
     "regionSlug": "central-anatolia",
     "region": null,
-    "map": null,
-    "identifyingMarks": null,
+    "map": {
+      "lat": 37.8744,
+      "lng": 32.4931,
+      "zoom": 6,
+      "label": "Konya",
+      "pin": true,
+      "coordSource": "https://en.wikipedia.org/wiki/Konya",
+      "coordTitle": "Wikipedia, Konya"
+    },
+    "identifyingMarks": [
+      "Wefts are red. Nomadic pieces have a foundation of dark wool or goat hair. Older pieces use earth tones: soft yellow, terracotta and browns. ",
+      {
+        "href": "https://en.wikipedia.org/wiki/Konya_carpet",
+        "text": "Wikipedia, “Konya carpet”"
+      },
+      "."
+    ],
     "weaveIllustration": null,
     "origin": "Konya region, Central Anatolia. 18th to early 20th century.",
     "schematic": {
@@ -1985,7 +2850,16 @@
       "colours": {
         "text": "Saturated colours. The guide does not name hues."
       },
-      "edges": null
+      "edges": {
+        "text": [
+          "Anatolian village and nomadic rugs especially have flat-woven kilim ends, woven without pile at the start and end. These sometimes carry pile-woven tribal signs or village crests. ",
+          {
+            "href": "https://en.wikipedia.org/wiki/Oriental_rug",
+            "text": "Wikipedia, “Oriental rug”"
+          },
+          "."
+        ]
+      }
     },
     "notable": "Long, glossy wool and saturated colours.",
     "redFlags": "Moths deep in the pile. Matted or shedding wool. Recent pieces sold as antique."
@@ -1996,13 +2870,46 @@
     "group": "anatolian",
     "regionSlug": "hereke",
     "region": null,
-    "map": null,
-    "identifyingMarks": null,
+    "map": {
+      "lat": 40.7908,
+      "lng": 29.6306,
+      "zoom": 6,
+      "label": "Hereke",
+      "pin": true,
+      "coordSource": "https://en.wikipedia.org/wiki/Hereke",
+      "coordTitle": "Wikipedia, Hereke"
+    },
+    "identifyingMarks": [
+      "Woven as wool on a cotton foundation or silk on silk. ",
+      {
+        "href": "https://en.wikipedia.org/wiki/Hereke_carpet",
+        "text": "Wikipedia, “Hereke carpet”"
+      },
+      "."
+    ],
     "weaveIllustration": null,
     "origin": "Hereke, near Istanbul. An imperial workshop founded in 1843, followed by a lot of later commercial production.",
     "checks": {
-      "knot": null,
-      "pile": null,
+      "knot": {
+        "text": [
+          "Symmetric (Turkish or Gördes). ",
+          {
+            "href": "https://en.wikipedia.org/wiki/Hereke_carpet",
+            "text": "Wikipedia, “Hereke carpet”"
+          },
+          "."
+        ]
+      },
+      "pile": {
+        "text": [
+          "About 1.5 to 2.0 mm for silk carpets and 4.0 to 5.0 mm for wool. ",
+          {
+            "href": "https://en.wikipedia.org/wiki/Hereke_carpet",
+            "text": "Wikipedia, “Hereke carpet”"
+          },
+          "."
+        ]
+      },
       "structure": {
         "text": "Very fine weave. Silk or fine wool. Silk pieces are often signed. Real fineness, and whether it is genuinely old or later commercial Hereke. Knot type is not stated."
       },
@@ -2076,7 +2983,16 @@
         "text": "Varies."
       },
       "colours": null,
-      "edges": null
+      "edges": {
+        "text": [
+          "Anatolian village and nomadic rugs especially have flat-woven kilim ends, woven without pile at the start and end. These sometimes carry pile-woven tribal signs or village crests. ",
+          {
+            "href": "https://en.wikipedia.org/wiki/Oriental_rug",
+            "text": "Wikipedia, “Oriental rug”"
+          },
+          "."
+        ]
+      }
     },
     "notable": "Ask for the region, age and dye type. Compare with the Oushak, Konya and kilim sections.",
     "redFlags": "Antique on contemporary pieces. Chemical washing. Artificial distressing."
@@ -2086,9 +3002,23 @@
     "name": "Mamluk (and Mamluk-design)",
     "group": "egyptian",
     "regionSlug": "mamluk",
-    "region": null,
+    "region": [
+      "Cairo, under the Mamluk sultanate. Venice was the main European market. ",
+      {
+        "href": "https://en.wikipedia.org/wiki/Oriental_rug",
+        "text": "Wikipedia, “Oriental rug”"
+      },
+      "."
+    ],
     "map": null,
-    "identifyingMarks": null,
+    "identifyingMarks": [
+      "True Mamluk carpets use S-spun, Z-plied wool, unlike nearly all other oriental rugs. The palette is limited to bright red, pale blue and light green. ",
+      {
+        "href": "https://en.wikipedia.org/wiki/Oriental_rug",
+        "text": "Wikipedia, “Oriental rug”"
+      },
+      "."
+    ],
     "weaveIllustration": null,
     "origin": "True Mamluk carpets were woven in Cairo about 1450 to 1550 and are museum-level objects. Rugs called Mamluk today are almost always modern revival rugs, mostly from Afghanistan and Pakistan from the 1980s onwards.",
     "schematic": {
@@ -2096,7 +3026,16 @@
       "caption": "Schematic of an eight-pointed star inside concentric frames."
     },
     "checks": {
-      "knot": null,
+      "knot": {
+        "text": [
+          "Asymmetric, for true Cairo-woven Mamluk carpets. ",
+          {
+            "href": "https://en.wikipedia.org/wiki/Mamluk_carpets",
+            "text": "Wikipedia, “Mamluk carpets”"
+          },
+          "."
+        ]
+      },
       "pile": null,
       "structure": {
         "text": "A vintage Mamluk is a revival design. Judge it like any newer rug: wool quality, dye quality and knot density. Knot type is not stated."
@@ -2132,8 +3071,23 @@
     "group": "chinese",
     "regionSlug": "northern-china",
     "region": null,
-    "map": null,
-    "identifyingMarks": null,
+    "map": {
+      "lat": 39.1336,
+      "lng": 117.2054,
+      "zoom": 6,
+      "label": "Tianjin",
+      "pin": true,
+      "coordSource": "https://en.wikipedia.org/wiki/Tianjin",
+      "coordTitle": "Wikipedia, Tianjin"
+    },
+    "identifyingMarks": [
+      "Relief carving: the pile is clipped unevenly along the outlines of the design. This is often seen in Chinese and Tibetan rugs. ",
+      {
+        "href": "https://en.wikipedia.org/wiki/Oriental_rug",
+        "text": "Wikipedia, “Oriental rug”"
+      },
+      "."
+    ],
     "weaveIllustration": null,
     "origin": "Northern China, Tianjin and Beijing workshops, about 1920 to 1940, made for export. Nichols refers to Walter Nichols’s Tianjin workshop.",
     "checks": {
@@ -2189,8 +3143,23 @@
     "group": "chinese",
     "regionSlug": "northern-china",
     "region": null,
-    "map": null,
-    "identifyingMarks": null,
+    "map": {
+      "lat": 39.9067,
+      "lng": 116.3975,
+      "zoom": 6,
+      "label": "Beijing",
+      "pin": true,
+      "coordSource": "https://en.wikipedia.org/wiki/Beijing",
+      "coordTitle": "Wikipedia, Beijing"
+    },
+    "identifyingMarks": [
+      "Relief carving: the pile is clipped unevenly along the outlines of the design. This is often seen in Chinese and Tibetan rugs. ",
+      {
+        "href": "https://en.wikipedia.org/wiki/Oriental_rug",
+        "text": "Wikipedia, “Oriental rug”"
+      },
+      "."
+    ],
     "weaveIllustration": null,
     "origin": "Beijing and northern China. Late 19th to early 20th century.",
     "checks": {
@@ -2243,14 +3212,45 @@
     "name": "Khotan (East Turkestan)",
     "group": "chinese",
     "regionSlug": "east-turkestan",
-    "region": null,
-    "map": null,
-    "identifyingMarks": null,
+    "region": [
+      "Khotan is the easternmost and most important of the old pile-weaving centres with Kashgar and Yarkand. ",
+      {
+        "href": "https://www.iranicaonline.org/articles/carpets-xvi/",
+        "text": "“Carpets xvi. Central Asian carpets,” Encyclopaedia Iranica"
+      },
+      "."
+    ],
+    "map": {
+      "lat": 37.1167,
+      "lng": 79.9167,
+      "zoom": 6,
+      "label": "Hotan (Khotan)",
+      "pin": true,
+      "coordSource": "https://en.wikipedia.org/wiki/Hotan",
+      "coordTitle": "Wikipedia, Hotan"
+    },
+    "identifyingMarks": [
+      "Commercial pieces are generally coarsely woven on cotton foundations. Some of the finest have eight-pointed stars strikingly like 15th-century Anatolian rugs. ",
+      {
+        "href": "https://www.iranicaonline.org/articles/carpets-xvi/",
+        "text": "“Carpets xvi. Central Asian carpets,” Encyclopaedia Iranica"
+      },
+      "."
+    ],
     "weaveIllustration": null,
     "origin": "Oasis towns of Khotan, Yarkand and Kashgar in Xinjiang, East Turkestan, western China. 18th to early 20th century.",
     "checks": {
       "knot": null,
-      "pile": null,
+      "pile": {
+        "text": [
+          "Silk is often used for the whole pile, not only for accents. ",
+          {
+            "href": "https://www.iranicaonline.org/articles/carpets-xvi/",
+            "text": "“Carpets xvi. Central Asian carpets,” Encyclopaedia Iranica"
+          },
+          "."
+        ]
+      },
       "structure": {
         "text": "Wool on a cotton foundation. Long gallery formats. A supple feel. Dry, crumbly cotton foundation and extensive repiling are red flags. Knot type is not stated."
       },
@@ -2298,7 +3298,14 @@
     "name": "Rya (Scandinavian)",
     "group": "european",
     "regionSlug": "scandinavia",
-    "region": null,
+    "region": [
+      "The ryijy is the Finnish form. It was long used as a bedcover, with the pile facing the body. ",
+      {
+        "href": "https://en.wikipedia.org/wiki/Ryijy",
+        "text": "Wikipedia, “Ryijy”"
+      },
+      "."
+    ],
     "map": null,
     "identifyingMarks": null,
     "weaveIllustration": null,
@@ -2308,7 +3315,16 @@
       "caption": "Schematic of a long pile. The guide says several rows of plain weave lie between the knot rows. Those plain-weave rows are not drawn."
     },
     "checks": {
-      "knot": null,
+      "knot": {
+        "text": [
+          "Knotted pile like a Persian carpet, but the knots are further apart and much larger and longer. ",
+          {
+            "href": "https://en.wikipedia.org/wiki/Ryijy",
+            "text": "Wikipedia, “Ryijy”"
+          },
+          "."
+        ]
+      },
       "pile": {
         "text": "Long, loose pile. Moths in the long pile are a red flag."
       },
@@ -2371,7 +3387,14 @@
     "regionSlug": "navajo",
     "region": null,
     "map": null,
-    "identifyingMarks": null,
+    "identifyingMarks": [
+      "No fringe: the continuous warp does not extend beyond the weaving. ",
+      {
+        "href": "https://en.wikipedia.org/wiki/Navajo_weaving",
+        "text": "Wikipedia, “Navajo weaving”"
+      },
+      "."
+    ],
     "weaveIllustration": null,
     "origin": "Diné (Navajo) Nation in Arizona, New Mexico and Utah. 19th century to present. Regional styles include Ganado, Two Grey Hills, Teec Nos Pos and Crystal.",
     "schematic": {
@@ -2379,7 +3402,16 @@
       "caption": "Schematic of warps that loop at both ends, so there is no cut fringe."
     },
     "checks": {
-      "knot": null,
+      "knot": {
+        "text": [
+          "Not knotted. The warp is one continuous length of yarn, and the slit weave of kilims is not used. ",
+          {
+            "href": "https://en.wikipedia.org/wiki/Navajo_weaving",
+            "text": "Wikipedia, “Navajo weaving”"
+          },
+          "."
+        ]
+      },
       "pile": {
         "text": "Tapestry-woven flatweave, so there is no pile. Wear is not described as low pile."
       },
@@ -2395,7 +3427,16 @@
           }
         ]
       },
-      "colours": null,
+      "colours": {
+        "text": [
+          "Natural undyed sheep wool, natural dyes and commercial dyes. Two Grey Hills is mostly black and white, and Ganado is red-dominated. ",
+          {
+            "href": "https://en.wikipedia.org/wiki/Navajo_weaving",
+            "text": "Wikipedia, “Navajo weaving”"
+          },
+          "."
+        ]
+      },
       "edges": {
         "text": "Twisted side cords along the edges. Uncut warp loops at both ends. Copies may have no true side cords, or a bundle of warps at the sides. A few genuine types, Gallup throws and some Germantowns, do have fringe."
       }
@@ -2410,11 +3451,27 @@
     "regionSlug": "hooked",
     "region": null,
     "map": null,
-    "identifyingMarks": null,
+    "identifyingMarks": [
+      "Antique hooked rugs after 1850 are on burlap, which was easy to get as grain and feed bags. New England developed pre-printed designs on burlap. ",
+      {
+        "href": "https://en.wikipedia.org/wiki/Rug_hooking",
+        "text": "Wikipedia, “Rug hooking”"
+      },
+      "."
+    ],
     "weaveIllustration": null,
     "origin": "USA and Canada: New England, Pennsylvania, the Maritimes. 19th to early 20th century.",
     "checks": {
-      "knot": null,
+      "knot": {
+        "text": [
+          "Not knotted. Loops of yarn or fabric strips are pulled through a stiff woven base such as burlap, linen or rug warp with a hook. ",
+          {
+            "href": "https://en.wikipedia.org/wiki/Rug_hooking",
+            "text": "Wikipedia, “Rug hooking”"
+          },
+          "."
+        ]
+      },
       "pile": {
         "text": "Loops of fabric strips, not a knotted wool pile."
       },
@@ -2443,7 +3500,14 @@
     "regionSlug": "kilim",
     "region": null,
     "map": null,
-    "identifyingMarks": null,
+    "identifyingMarks": [
+      "Slits where colours meet, because each colour’s weft turns back at the boundary. The warps show only at the ends, as a fringe usually tied in bunches. ",
+      {
+        "href": "https://en.wikipedia.org/wiki/Kilim",
+        "text": "Wikipedia, “Kilim”"
+      },
+      "."
+    ],
     "weaveIllustration": null,
     "origin": "Anatolia, and also Iran, the Caucasus and the Balkans.",
     "schematic": {
@@ -2525,7 +3589,14 @@
     "regionSlug": "soumak",
     "region": null,
     "map": null,
-    "identifyingMarks": null,
+    "identifyingMarks": [
+      "No slits where colours meet. The back is left ragged with loose weft ends, sometimes several inches long. Stronger than a kilim. ",
+      {
+        "href": "https://en.wikipedia.org/wiki/Soumak",
+        "text": "Wikipedia, “Soumak”"
+      },
+      "."
+    ],
     "weaveIllustration": null,
     "origin": "Caucasus, Shirvan and Kuba region, for antiques. Later Iranian and Afghan soumaks also exist.",
     "schematic": {
