@@ -55,7 +55,10 @@ def render(rug):
         )
 
     glyphs = "".join(drawn(item, marked=True) for item in spec.get("field") or [])
-    field_gaps = "".join(gap(item.get("label") or "", item.get("why")) for item in spec.get("fieldGaps") or [])
+    field_gaps = "".join(
+        gap(item.get("label") or "", item.get("why"), item.get("source"))
+        for item in spec.get("fieldGaps") or []
+    )
     field = (
         '<div class="rk-field" id="baluch-motifs">'
         '<h4 class="rk-kicker">Motifs</h4>'
@@ -65,27 +68,40 @@ def render(rug):
     )
 
     knot = drawn(spec["knot"], marked=True) + "".join(
-        gap(item.get("label") or "", item.get("why")) for item in spec.get("knotGaps") or []
+        gap(item.get("label") or "", item.get("why"), item.get("source"))
+        for item in spec.get("knotGaps") or []
     )
     pile = drawn(spec["pile"], marked=True) + "".join(
-        gap(item.get("label") or "", item.get("why")) for item in spec.get("pileGaps") or []
+        gap(item.get("label") or "", item.get("why"), item.get("source"))
+        for item in spec.get("pileGaps") or []
     )
-    density = spec.get("density") or {}
-    structure = (
-        drawn(spec["structure"], marked=True)
-        + figure(
+    density = spec.get("density") or None
+    density_html = ""
+    if density:
+        density_html = figure(
             density_grid(density.get("title") or "Knot density", density.get("desc") or ""),
             density.get("caption") or "",
+            source=density.get("source"),
         )
-        + "".join(gap(item.get("label") or "", item.get("why")) for item in spec.get("structureGaps") or [])
+    structure = (
+        drawn(spec["structure"], marked=True)
+        + density_html
+        + "".join(
+            gap(item.get("label") or "", item.get("why"), item.get("source"))
+            for item in spec.get("structureGaps") or []
+        )
     )
     colours = (
         render_chips((rug.get("checks") or {}).get("colours", {}).get("chips"))
         + f'<p class="rk-cap">{esc(spec.get("coloursCaption") or "")}</p>'
-        + "".join(gap(item.get("label") or "", item.get("why")) for item in spec.get("colourGaps") or [])
+        + "".join(
+            gap(item.get("label") or "", item.get("why"), item.get("source"))
+            for item in spec.get("colourGaps") or []
+        )
     )
     edges = drawn(spec["edge"], marked=True) + "".join(
-        gap(item.get("label") or "", item.get("why")) for item in spec.get("edgeGaps") or []
+        gap(item.get("label") or "", item.get("why"), item.get("source"))
+        for item in spec.get("edgeGaps") or []
     )
     size = spec.get("sizeGap") or {}
 
@@ -96,7 +112,11 @@ def render(rug):
         + _cell("baluch-structure", "Structure", structure)
         + _cell("baluch-colours", "Colours", colours)
         + _cell("baluch-edges", "Edges", edges)
-        + _cell("baluch-size", "Size", gap(size.get("label") or "Size", size.get("why")))
+        + _cell(
+            "baluch-size",
+            "Size",
+            gap(size.get("label") or "Size", size.get("why"), size.get("source")),
+        )
         + "</div>"
     )
 

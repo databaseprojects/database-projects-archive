@@ -6,7 +6,7 @@
   "jumpNav": "<nav class=\"rk-jump\" id=\"rk-jump\" aria-label=\"Rug groups\">\n    <a class=\"vsf-tag\" href=\"#turkmen\">Turkmen</a>\n    <a class=\"vsf-tag\" href=\"#persian\">Persian</a>\n    <a class=\"vsf-tag\" href=\"#caucasian\">Caucasian</a>\n    <a class=\"vsf-tag\" href=\"#anatolian\">Anatolian</a>\n    <a class=\"vsf-tag\" href=\"#egyptian\">Egyptian</a>\n    <a class=\"vsf-tag\" href=\"#chinese\">Chinese</a>\n    <a class=\"vsf-tag\" href=\"#european\">European</a>\n    <a class=\"vsf-tag\" href=\"#american\">Navajo and American</a>\n    <a class=\"vsf-tag\" href=\"#flatweaves\">Flatweaves</a>\n    <a class=\"vsf-tag\" href=\"#sources\">Sources</a>\n    <div class=\"rk-tagfold\" id=\"rk-tagfold\" hidden>\n      <button type=\"button\" class=\"rk-tags-toggle\" id=\"rk-tags-toggle\" aria-expanded=\"false\" aria-controls=\"rk-tags\" aria-label=\"Regions\">\n        <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 9l6 6 6-6\"/></svg>\n      </button>\n      <div class=\"rk-tagdrop\" id=\"rk-tagdrop\" aria-hidden=\"true\">\n        <div class=\"rk-tags\" id=\"rk-tags\" role=\"group\" aria-label=\"Regions\"></div>\n      </div>\n    </div>\n  </nav>",
   "assets": {
     "siteCss": "../css/site.css?v=20261011a",
-    "rugCss": "../css/rug-id.css?v=20261203b",
+    "rugCss": "../css/rug-id.css?v=20261203c",
     "regionCss": "../css/region-timeline.css?v=20261202c",
     "rugJs": "../js/rug-id.js?v=20261203b",
     "regionJs": "../js/region-timeline.js?v=20261202d"

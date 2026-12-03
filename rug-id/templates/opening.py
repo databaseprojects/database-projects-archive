@@ -17,7 +17,7 @@ def _column(column):
     for item in column.get("plates") or []:
         parts.append(drawn(item))
     for item in column.get("gaps") or []:
-        parts.append(gap(item.get("label") or "Drawing", item.get("why")))
+        parts.append(gap(item.get("label") or "Drawing", item.get("why"), item.get("source")))
     parts.append("</div>")
     return "".join(parts)
 
