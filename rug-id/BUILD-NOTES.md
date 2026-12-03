@@ -117,3 +117,7 @@ Two schematics were not carried over: the Ziegler niche, which the page itself c
 Each entry ends with four shared empty slots: Region, Map, Identifying marks, Weave illustration. The six checks above them are unchanged in structure.
 
 Sources drop the dealer collection and the currency-conversion link that existed for those prices. Added, after the existing guide sources: Bonhams, Christie’s, Sotheby’s, Rippon Boswell, the Textile Museum collections, the V&A textiles collection, the V&A carpet records, the V&A Ardabil Carpet article, the Met Department of Islamic Art, Hali, and Azadi’s Encyclopaedia Iranica article (already cited on the Baluch sheet).
+
+## Researched fill, 3 Dec 2026
+
+Empty knot, pile, colour and edge checks, Region, Identifying marks and Map were filled only where a fetched source states the point. Each filled sentence links its source inline, and every source is listed under Sources. Yomut now has an entry built from Encyclopaedia Iranica and the Oriental rug survey. Maps use the town or district named in the entry, with coordinates from the linked Wikipedia or Wikidata page, at zoom 6 with a pin. Region and Identifying marks accept the same text runs (strings and links) as the checks. Weave illustration stays empty for a later drawing pass. Anything a source did not state is still an empty slot.
