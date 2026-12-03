@@ -4,6 +4,8 @@ from pathlib import Path
 
 from templates.empty_slot import empty_box, esc, esc_attr
 from templates.entry import render as render_entry
+from templates.opening import render as render_opening
+from templates.plates import sprite_markup
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -58,6 +60,11 @@ def _blocks(blocks):
     return "".join(out)
 
 
+def _prose(blocks):
+    kept = [block for block in blocks or [] if block.get("type") in ("note", "glossary")]
+    return _blocks(kept)
+
+
 def _section(section_id, heading_id, heading, body, extra_class=""):
     css = "rk-sec" + (f" {extra_class}" if extra_class else "")
     return (
@@ -91,22 +98,13 @@ def render(page, rugs):
     for rug in rugs:
         by_group.setdefault(rug.get("group"), []).append(rug)
     main = [
+        sprite_markup(),
         f'<h1 class="rk-name">{esc(page.get("heading") or "Rug ID")}</h1>',
         f'<p class="rk-lead">{esc(page.get("intro") or "")}</p>',
         page.get("jumpNav") or "",
     ]
-    checks = page["checks"]
-    main.append(_section("checks", "checks-h", checks.get("heading") or "Checks", _blocks(checks.get("blocks"))))
-    pile = page.get("pile")
-    if pile:
-        main.append(
-            _section(
-                "pile-knot-weave",
-                "pile-knot-weave-h",
-                pile.get("heading") or "",
-                _blocks(pile.get("blocks")),
-            )
-        )
+    more = _prose((page.get("checks") or {}).get("blocks")) + _prose((page.get("pile") or {}).get("blocks"))
+    main.append(render_opening(more))
     for group in page.get("groups") or []:
         main.append(_group(group, by_group.get(group["id"], [])))
     sources = []

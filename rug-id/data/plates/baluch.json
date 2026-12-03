@@ -1,0 +1,148 @@
+{
+  "place": "Khorasan and Sistan, in northeastern Iran. Not in Makran, where most Baluch live.",
+  "era": ["Late 19th", "Mid-20th century"],
+  "field": [
+    {
+      "symbol": "motif-niche",
+      "viewBox": "0 0 160 180",
+      "title": "Prayer niche",
+      "desc": "A rectangular field with an arch. The Baluch Rugs sheet describes a prayer niche, sometimes filled with undyed camel hair. The guide names a mihrab arch.",
+      "caption": "Prayer niche, the guide’s mihrab. Sometimes filled with undyed camel hair."
+    },
+    {
+      "symbol": "motif-honeycomb",
+      "viewBox": "0 0 200 150",
+      "title": "Honeycomb of lozenges",
+      "desc": "Offset rows of lozenges. The Baluch Rugs sheet calls this honeycomb, with the ground disappearing.",
+      "caption": "Honeycomb. Offset rows of lozenges, so the ground disappears."
+    },
+    {
+      "symbol": "motif-octagons",
+      "viewBox": "0 0 220 88",
+      "title": "Octagons in a row",
+      "desc": "Two octagons joined by a short line. The Baluch Rugs sheet names octagons in a regular row.",
+      "caption": "Octagons in a regular row. Rectangles and hexagons are named with them."
+    },
+    {
+      "symbol": "motif-plant",
+      "viewBox": "0 0 140 150",
+      "title": "Angular plant form",
+      "desc": "An angular stem with hooked arms. The Baluch Rugs sheet says plant forms are drawn angular, and that motif names are not well recorded.",
+      "caption": "Plant forms, drawn angular. The sheet adds no motif name."
+    }
+  ],
+  "fieldGaps": [
+    {
+      "label": "Border",
+      "why": "Not described for this type."
+    },
+    {
+      "label": "Striped cane",
+      "why": "The guide names striped cane designs and does not describe the drawing."
+    }
+  ],
+  "knot": {
+    "symbol": "knot-open-left",
+    "viewBox": "0 0 240 200",
+    "title": "Asymmetrical knot open to the left",
+    "desc": "The yarn wraps the right warp completely and only passes behind the left warp, so the open side faces left. The Baluch Rugs sheet says every carpet in that account uses this knot.",
+    "caption": "Asymmetric knot, open to the left. The right warp is wrapped. The left warp is not encircled."
+  },
+  "knotGaps": [
+    {
+      "label": "Symmetric knot",
+      "why": "The guide names it and does not describe the wrap. The Baluch sheet says these carpets use the open-left knot."
+    },
+    {
+      "label": "Open right",
+      "why": "Not in the source. The Baluch sheet says open to the left."
+    },
+    {
+      "label": "Jufti",
+      "why": "Not in the source."
+    }
+  ],
+  "pile": {
+    "symbol": "structure-baluch",
+    "viewBox": "0 0 280 168",
+    "title": "Pile cross-section",
+    "desc": "Knots sit on level warps. Two weft shoots lie between the rows. The pile ends stand up from each knot. The Baluch Rugs sheet gives the pile as two-ply wool, loosely twisted.",
+    "caption": "Pile ends stand up from the knots. Two-ply wool, loosely twisted. The guide calls the wool glossy and lustrous."
+  },
+  "pileGaps": [
+    {
+      "label": "Pile height",
+      "why": "Not given as low, medium or high."
+    },
+    {
+      "label": "Even wear",
+      "why": "Not drawn for this type."
+    },
+    {
+      "label": "Worn to the knots",
+      "why": "Not drawn for this type."
+    }
+  ],
+  "structure": {
+    "symbol": "structure-baluch",
+    "viewBox": "0 0 280 168",
+    "title": "Warp, weft, and pile",
+    "desc": "The same cross-section: pile, knots, two brown weft shoots, and warps. Older warps are light wool. Cotton appears in newer pieces.",
+    "caption": "Two brown weft shoots between the rows. Older warps are light two-ply wool, Z-spun and S-twisted. Cotton in newer pieces."
+  },
+  "structureGaps": [
+    {
+      "label": "Depressed warps",
+      "why": "Not in the source."
+    },
+    {
+      "label": "Weave steps",
+      "why": "The sheet draws the finished structure. It does not describe a sequence of setting the warp, tying, passing the weft, and cutting."
+    }
+  ],
+  "density": {
+    "title": "Knot density",
+    "desc": "An even field of dots. It stands for the density named on the Baluch Rugs sheet, 90,000 to 200,000 knots per square metre. The dots are not a counted inch, and they are not one dot per knot.",
+    "caption": "The Baluch sheet states 90,000 to 200,000 knots per square metre. One listing there is marked about 450,000. This grid is not a counted inch."
+  },
+  "coloursCaption": "Navy, aubergine, rust, brown, and ivory, and sometimes a camel-hair field. Camel hair is undyed. The chips stand in for those names. They are not measured from a rug.",
+  "colourGaps": [
+    {
+      "label": "Dye class",
+      "why": "The entry does not say whether these colours are natural or synthetic. Camel hair is undyed."
+    }
+  ],
+  "edge": {
+    "symbol": "edge-selvedge",
+    "viewBox": "0 0 180 160",
+    "title": "Double-corded goat-hair selvedge",
+    "desc": "Four warps with two cords across them. The Baluch Rugs sheet describes a dark brown or black goat-hair selvedge, up to 2 centimetres wide, shown as a double cord.",
+    "caption": "Side finish, not a fringe. Goat hair, dark brown or black, up to 2 centimetres wide, drawn as a double cord over four warps."
+  },
+  "edgeGaps": [
+    {
+      "label": "Flatwoven end",
+      "why": "The guide names original flatwoven ends and does not describe the weave."
+    },
+    {
+      "label": "Braided selvedge",
+      "why": "The sheet says a braided selvedge is rare and does not describe the braid."
+    },
+    {
+      "label": "Triple cord",
+      "why": "The sheet says triple and quadruple cords are usual too, and draws the double cord."
+    }
+  ],
+  "sizeGap": {
+    "label": "Size",
+    "why": "The sheet says these are usually small and lists several sizes. It does not give one standard outline."
+  },
+  "flags": [
+    "Dull, dry wool",
+    "Corroded dark areas turned to holes",
+    "Chemical wash on modern Afghan Baluch"
+  ],
+  "marks": "The marks named for this type are the open-left knot, the two brown wefts, and the wide goat-hair selvedge.",
+  "mapCaption": "No source gives a centre, so the map has no dot and no printed coordinate. The frame is the eastern Iran and Afghanistan border.",
+  "timeline": "baluch"
+}
