@@ -1,0 +1,7 @@
+<svg viewBox="0 0 180 150" role="img" aria-labelledby="d3t d3d"><title id="d3t">Schematic of guls in staggered diagonal rows.</title><desc id="d3d">Schematic of guls in staggered diagonal rows.</desc>
+<g fill="none" stroke="#111" stroke-width="1.35" stroke-linejoin="round">
+<path d="M18 28h12l8-10h16l8 10h12v22H62l-8 10H38l-8-10H18z"/>
+<path d="M78 28h12l8-10h16l8 10h12v22h-12l-8 10H98l-8-10H78z"/>
+<path d="M48 78h12l8-10h16l8 10h12v22H96l-8 10H72l-8-10H48z"/>
+<path d="M108 78h12l8-10h16l8 10h12v22h-12l-8 10h-16l-8-10h-12z"/>
+</g></svg>

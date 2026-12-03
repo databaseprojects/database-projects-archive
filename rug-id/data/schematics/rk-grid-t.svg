@@ -1,0 +1,9 @@
+<svg viewBox="0 0 200 140" role="img" aria-labelledby="rk-grid-t rk-grid-d">
+          <title id="rk-grid-t">Even grid</title>
+          <desc id="rk-grid-d">A perfectly even grid of dots. The guide says that points to machine-made or hand-tufted work.</desc>
+          <g fill="#111">
+            <circle cx="40" cy="32" r="2"/><circle cx="72" cy="32" r="2"/><circle cx="104" cy="32" r="2"/><circle cx="136" cy="32" r="2"/><circle cx="168" cy="32" r="2"/>
+            <circle cx="40" cy="64" r="2"/><circle cx="72" cy="64" r="2"/><circle cx="104" cy="64" r="2"/><circle cx="136" cy="64" r="2"/><circle cx="168" cy="64" r="2"/>
+            <circle cx="40" cy="96" r="2"/><circle cx="72" cy="96" r="2"/><circle cx="104" cy="96" r="2"/><circle cx="136" cy="96" r="2"/><circle cx="168" cy="96" r="2"/>
+          </g>
+        </svg>

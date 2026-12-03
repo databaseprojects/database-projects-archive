@@ -1,0 +1,268 @@
+{
+  "title": "Rug ID — databaseprojects",
+  "heading": "Rug ID",
+  "intro": "A reference for identifying rugs by type. Each entry covers the knot, pile, structure, motifs, colours and edges, with regions, maps, identifying marks and weave illustrations to come. This page is a work in progress.",
+  "nav": "<nav class=\"bk-nav\" aria-label=\"Index\"><a href=\"../\">Home</a><a href=\"../vacant/\">Vacant</a><a href=\"../broken/\" hidden>Broken</a><a href=\"../found-photographs/\">Found Photographs</a><a href=\"../restricted-area/\" hidden>Restricted Area</a><a href=\"../dogs-waiting-out-front/\" hidden>Dogs Waiting Out Front</a><a href=\"../front-entrance-statues/\" hidden>Front Entrance Statues</a><a href=\"../car-colours/\">Car Colours</a><a href=\"../convenient-store-colors/\">Convenience Store Colours</a><a href=\"../ski-hills/\">Ski Hills</a><a href=\"../bike-routes/\">Bike Routes</a><a href=\"../rivers/\">Rivers</a><a href=\"../rug-id/\" class=\"active\" aria-current=\"page\">Rug ID</a><!-- hidden: <a href=\"../keyword-scraping/\">Keyword Scraping</a> --><a href=\"../info/\">INFO</a></nav>",
+  "jumpNav": "<nav class=\"rk-jump\" id=\"rk-jump\" aria-label=\"Rug groups\">\n    <a class=\"vsf-tag\" href=\"#turkmen\">Turkmen</a>\n    <a class=\"vsf-tag\" href=\"#persian\">Persian</a>\n    <a class=\"vsf-tag\" href=\"#caucasian\">Caucasian</a>\n    <a class=\"vsf-tag\" href=\"#anatolian\">Anatolian</a>\n    <a class=\"vsf-tag\" href=\"#egyptian\">Egyptian</a>\n    <a class=\"vsf-tag\" href=\"#chinese\">Chinese</a>\n    <a class=\"vsf-tag\" href=\"#european\">European</a>\n    <a class=\"vsf-tag\" href=\"#american\">Navajo and American</a>\n    <a class=\"vsf-tag\" href=\"#flatweaves\">Flatweaves</a>\n    <a class=\"vsf-tag\" href=\"#sources\">Sources</a>\n    <div class=\"rk-tagfold\" id=\"rk-tagfold\" hidden>\n      <button type=\"button\" class=\"rk-tags-toggle\" id=\"rk-tags-toggle\" aria-expanded=\"false\" aria-controls=\"rk-tags\" aria-label=\"Regions\">\n        <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 9l6 6 6-6\"/></svg>\n      </button>\n      <div class=\"rk-tagdrop\" id=\"rk-tagdrop\" aria-hidden=\"true\">\n        <div class=\"rk-tags\" id=\"rk-tags\" role=\"group\" aria-label=\"Regions\"></div>\n      </div>\n    </div>\n  </nav>",
+  "assets": {
+    "siteCss": "../css/site.css?v=20261011a",
+    "rugCss": "../css/rug-id.css?v=20261203a",
+    "regionCss": "../css/region-timeline.css?v=20261202c",
+    "rugJs": "../js/rug-id.js?v=20261202d",
+    "regionJs": "../js/region-timeline.js?v=20261202d"
+  },
+  "groups": [
+    {
+      "id": "turkmen",
+      "heading": "Turkmen (Central Asia)",
+      "note": "Woven by Turkmen tribes of today’s Turkmenistan, Uzbekistan, northern Afghanistan and north-east Iran. The repeating octagonal gul, a tribal emblem, is the giveaway. The shape of the gul is the main clue to the tribe. The guide has no Yomut section yet."
+    },
+    {
+      "id": "persian",
+      "heading": "Persian (Iran)",
+      "note": "Iran has the widest range of types, from rough tribal rugs to fine city and workshop carpets. Persian names usually refer to a town, district or tribe, or sometimes to a trade grade.",
+      "insertAfter": "baluch",
+      "partial": "partials/baluch-sheet.html"
+    },
+    {
+      "id": "caucasian",
+      "heading": "Caucasian",
+      "note": "From the Caucasus, today’s Azerbaijan, Armenia, Georgia and Dagestan, mostly about 1860 to 1920. Bold geometry, saturated natural colours, wool foundation and symmetric knots are typical."
+    },
+    {
+      "id": "anatolian",
+      "heading": "Anatolian / Turkish",
+      "note": "From Anatolia, Turkey. Village and nomad rugs often have wool foundations and saturated colours. Workshop pieces, Hereke and Oushak, range from very fine to very coarse."
+    },
+    {
+      "id": "egyptian",
+      "heading": "Egyptian (Mamluk design)",
+      "note": "The guide has one entry under this heading."
+    },
+    {
+      "id": "chinese",
+      "heading": "Chinese and East Turkestan",
+      "note": "The guide groups these three."
+    },
+    {
+      "id": "european",
+      "heading": "Scandinavian and European",
+      "note": "The guide has two entries here. Value on the designer rugs comes from the maker, not from a tribal origin."
+    },
+    {
+      "id": "american",
+      "heading": "Navajo and American",
+      "note": "The guide has two entries here."
+    },
+    {
+      "id": "flatweaves",
+      "heading": "Flatweaves (no pile)",
+      "note": "Flatweaves are woven rather than knotted, so they have no pile. Wear shows as thinning, broken wefts and holes rather than low pile."
+    }
+  ],
+  "sources": [
+    {
+      "html": "<a href=\"https://rug-wiki.com/identifying\">Rug Wiki: Identifying oriental rugs (home tests)</a>."
+    },
+    {
+      "html": "<a href=\"https://rug-wiki.com/identifying/recognise-natural-dyes\">Rug Wiki: Recognising natural dyes</a>."
+    },
+    {
+      "html": "<a href=\"https://rugsonnet.com/antique-rug-natural-vs-synthetic-dyes-guide/\">Rugs On Net: Natural vs synthetic dyes in antique rugs</a>."
+    },
+    {
+      "html": "<a href=\"https://nazmiyalantiquerugs.com/area-rug-guide/rug-making/natural-carpet-dyes-synthetic-chemical-rug-dyestuff-colors/\">Nazmiyal Antique Rugs: Natural vs synthetic rug dyes</a>."
+    },
+    {
+      "html": "<a href=\"https://www.catalinarug.com/blog/hand-made-vs-machine-made-rugs-tell-difference/\">Catalina Rug: Hand-made vs machine-made rugs</a>."
+    },
+    {
+      "html": "<a href=\"https://rugvaluation.com/fake.html\">RugValuation: Real vs fake Navajo rugs</a>."
+    },
+    {
+      "html": "<a href=\"https://www.doi.gov/sites/default/files/uploads/iacb_navajo_brochure_2017_web.pdf\">US Indian Arts and Crafts Board: “Shop Wisely” Navajo weaving brochure</a>."
+    },
+    {
+      "html": "Rug research sheet, Rug guide tab. Background on origins, structures and red flags, compiled from Bonhams/Skinner, Christie’s, Sotheby’s, Rippon Boswell, jozan.net and other auction and dealer sources. No link is given in the guide."
+    },
+    {
+      "html": "<a href=\"#baluch-sheet\">Baluch Rugs</a> sheet on this page. Used only for the Baluch entry, and labelled there."
+    },
+    {
+      "html": "<a href=\"https://www.bonhams.com/department/RUG/carpets-rugs-and-tapestries/\">Bonhams: Carpets, Rugs and Tapestries</a>. Auction department."
+    },
+    {
+      "html": "<a href=\"https://www.christies.com/en/departments/rugs-and-carpets\">Christie’s: Rugs and Carpets</a>. Auction department."
+    },
+    {
+      "html": "<a href=\"https://www.sothebys.com/en/departments/rugs-carpets\">Sotheby’s: Rugs and Carpets</a>. Auction department."
+    },
+    {
+      "html": "<a href=\"https://www.rippon-boswell-wiesbaden.de/\">Rippon Boswell &amp; Co.</a>. Wiesbaden auction house."
+    },
+    {
+      "html": "<a href=\"https://museum.gwu.edu/collections\">The George Washington University Museum and The Textile Museum: collections</a>."
+    },
+    {
+      "html": "<a href=\"https://www.vam.ac.uk/collections/textiles\">Victoria and Albert Museum: textiles collection</a>. Includes carpets."
+    },
+    {
+      "html": "<a href=\"https://collections.vam.ac.uk/search/?kw_object_type=Carpet\">Victoria and Albert Museum: carpet records</a>."
+    },
+    {
+      "html": "<a href=\"https://www.vam.ac.uk/articles/the-ardabil-carpet\">Victoria and Albert Museum: The Ardabil Carpet</a>."
+    },
+    {
+      "html": "<a href=\"https://www.metmuseum.org/departments/islamic-art\">The Metropolitan Museum of Art: Department of Islamic Art</a>."
+    },
+    {
+      "html": "<a href=\"https://www.hali.com/\">Hali</a>. Magazine of antique carpet and textile art."
+    },
+    {
+      "html": "<a href=\"https://www.iranicaonline.org/articles/baluchistan-v/\">Siawosch Azadi, “Baluchistan v. Baluch Carpets,” Encyclopaedia Iranica</a>."
+    }
+  ],
+  "checks": {
+    "heading": "Checks",
+    "blocks": [
+      {
+        "type": "note",
+        "html": "Each type below is filed under six checks: knot, pile, structure, motifs, colours, edges. An empty slot means the 19 October 2026 guide does not say. A schematic draws only the words beside it. It is not a drawing of a particular rug. Colour chips stand in for colour names. They are not measured from a rug, and they are not dye recipes."
+      },
+      {
+        "type": "row",
+        "figures": [
+          {
+            "svg": "data/schematics/rk-back-t.svg",
+            "caption": "Turn over a corner. On a hand-knotted rug the design shows almost as clearly on the back, and the knots are small, slightly irregular dots."
+          },
+          {
+            "svg": "data/schematics/rk-grid-t.svg",
+            "caption": "A perfectly even grid, a blurry design, or a glued canvas or latex backing means machine-made or hand-tufted."
+          },
+          {
+            "svg": "data/schematics/rk-warp-t.svg",
+            "caption": "On a hand-knotted rug the fringe is the warp, running straight out of the body. Warp means the lengthwise foundation threads. They become the fringe."
+          },
+          {
+            "svg": "data/schematics/rk-sew-t.svg",
+            "caption": "A fringe sewn or glued on as a separate strip points to machine-made or tufted work. Restorers sometimes add fringe to a worn hand-knotted rug, so check the back too. A missing fringe proves nothing."
+          }
+        ]
+      },
+      {
+        "type": "note",
+        "html": "Hand-overcast sides and a little irregularity, one end a bit wider or motifs that vary, are normal for handwork. Perfect symmetry and dead-straight edges suggest a machine. Flatweaves are different: kilims have small slits between colours, soumaks have loose yarn ends on the back, and Navajo weavings have continuous warp loops at both ends.",
+        "label": "Hand-knotted or machine-made"
+      },
+      {
+        "type": "row",
+        "figures": [
+          {
+            "svg": "data/schematics/rk-abr-t.svg",
+            "caption": "Abrash: soft horizontal bands of shade from different dye batches. The bands here are a schematic of that definition. Abrash supports handwork and natural dyes, and it can be imitated."
+          },
+          {
+            "svg": "data/schematics/rk-cor-t.svg",
+            "caption": "Dark browns and blacks, iron-mordanted, worn lower than the colours around them. The guide calls this corrosion, and says it is hard to fake."
+          }
+        ]
+      },
+      {
+        "type": "note",
+        "html": "Part the pile and compare the colour at the base with the tips, and compare the front with the back. Gentle lightening of the same colour is normal ageing. A dramatic change of hue, for example magenta on the back and grey-brown on the front, or purples gone brown, suggests an early synthetic aniline dye. Natural greens were dyed indigo then over-dyed yellow, so on old rugs they often drift towards blue. A uniformly bright green that is identical front and back suggests a later dye. Colour that rubs off on a damp white cloth means an unstable dye. It does not prove the dye type. Synthetic dyes appeared from the 1860s and were widespread by 1900, so a circa 1920 rug may well have some. No single test is conclusive. A lab test is the only proof.",
+        "label": "Natural or synthetic dyes"
+      },
+      {
+        "type": "note",
+        "html": "Even, honest wear across the field, with the pile lower in high-traffic areas, and a soft, supple handle. Wool foundations in many older tribal and village rugs. Cotton is common in workshop and later pieces. In the trade, antique usually means about 100 years or more, vintage means younger, and contemporary means new. Be wary of “antique” on its own.",
+        "label": "Signs of age"
+      },
+      {
+        "type": "note",
+        "html": "Holes, tears and splits. The quality of repairs: “simple” or “crude” repairs versus proper reweaving. Broken or missing edge binding and worn ends. On a hand-knotted rug, a frayed fringe means the foundation itself is unravelling. Moth damage, deep in long pile and on the back. Dry or brittle foundations that crack when folded. Stains and pet damage. Painted-in worn areas, marker or dye on bare spots. Tape, glue or backing on the underside that can hide damage. Shortened rugs with re-sewn ends.",
+        "label": "Condition"
+      },
+      {
+        "type": "note",
+        "html": "A high “was” price cut down to a low “now” price is a sales tactic, not evidence of value. Judge the rug: type, age, dyes, construction and condition. Words like “collectible”, “rare” or “excellent condition” are a seller’s own descriptions.",
+        "label": "Pricing tactics"
+      },
+      {
+        "type": "glossary",
+        "terms": [
+          {
+            "term": "Abrash",
+            "definition": "Natural bands of colour variation from different dye batches."
+          },
+          {
+            "term": "Warp",
+            "definition": "Lengthwise foundation threads. They become the fringe."
+          },
+          {
+            "term": "Weft",
+            "definition": "Crosswise threads."
+          },
+          {
+            "term": "Symmetric knot",
+            "definition": "Turkish knot. The guide names it and does not describe the wrap."
+          },
+          {
+            "term": "Asymmetric knot",
+            "definition": "Persian knot. The guide names it and does not describe the wrap."
+          }
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "slot": {
+            "label": "Knot drawing",
+            "why": "The guide names the symmetric and asymmetric knots and does not describe the wrap."
+          },
+          "caption": "Knot drawing. The guide equates symmetric with Turkish and asymmetric with Persian. It does not describe how the yarn wraps the warps, so no knot diagram is drawn. The Baluch Rugs sheet draws the open-left asymmetric knot for Baluch only.",
+          "style": "margin-top:0.9rem"
+        }
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "slot": {
+            "label": "Photograph",
+            "why": "None in the guide."
+          },
+          "caption": "Photograph. The guide has no photographs. None are added here."
+        }
+      }
+    ]
+  },
+  "pile": {
+    "heading": "Pile, knot and weave",
+    "blocks": [
+      {
+        "type": "note",
+        "html": "Three words describe how a rug is built: knot, pile and weave. This note only repeats what the guide and the <a href=\"#baluch-sheet\">Baluch Rugs sheet</a> say. If they do not say it, it is left out."
+      },
+      {
+        "type": "note",
+        "html": "The knots sit on the warps. The guide names two: the symmetric knot, which is the Turkish knot, and the asymmetric knot, which is the Persian knot. It does not describe how the yarn wraps the warps. The <a href=\"#br-knot-h\">Baluch Rugs sheet draws one asymmetric knot</a>, open to the left. The yarn wraps the right warp completely and only passes behind the left warp. The guide adds that the term “Senneh knot” means the asymmetric knot, while true Senneh rugs use the symmetric knot. On the back of a hand-knotted rug the design shows almost as clearly as on the front, and the knots are small, slightly irregular dots. A perfectly even grid points to machine-made or hand-tufted work.",
+        "label": "Knot"
+      },
+      {
+        "type": "note",
+        "html": "The pile is the yarn ends that stand up from each knot, as in the <a href=\"#br-pile-h\">pile cross-section</a>. The guide gives pile height as a cue. Some types have fine, short pile and others have long, coarse or shaggy pile. Rya has a long, loose pile, with several rows of plain weave between the knot rows. Pile that is lower in high-traffic areas is normal wear. The Baluch Rugs sheet gives its pile as two-ply wool, loosely twisted.",
+        "label": "Pile"
+      },
+      {
+        "type": "note",
+        "html": "Warp means the lengthwise foundation threads. They become the fringe. Weft means the crosswise threads. The Baluch Rugs sheet <a href=\"#br-weave-h\">draws warp, weft and pile</a>, with two weft shoots between the rows of knots. The guide also counts wefts as a cue: some types are single-wefted, some are double-wefted, and some have many wefts between the knot rows. Wool foundations are common in many older tribal and village rugs. Cotton is common in workshop and later pieces.",
+        "label": "Weave"
+      },
+      {
+        "type": "note",
+        "html": "<a href=\"#flatweaves\">Flatweaves</a> are woven rather than knotted, so they have no pile. Wear shows as thinning, broken wefts and holes rather than low pile. Kilim is a slit-tapestry weave, with small vertical slits where two colours meet. Soumak is weft-wrapped, with a smooth face and loose yarn ends left on the back. The Navajo weaving in the guide is tapestry-woven. Its warp is one continuous thread, so both ends finish in warp loops with no cut fringe.",
+        "label": "Flatweave or pile"
+      }
+    ]
+  }
+}

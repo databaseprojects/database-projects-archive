@@ -1,0 +1,7 @@
+<svg viewBox="0 0 200 90" role="img" aria-labelledby="d10t d10d"><title id="d10t">Schematic of hooked octagon medallions in a row.</title><desc id="d10d">Schematic of hooked octagon medallions in a row.</desc>
+<g fill="none" stroke="#111" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round">
+<path d="M16 30h14l8-12h18l8 12h14v24H64l-8 12H38l-8-12H16z"/>
+<path d="M22 30v-8h8M70 30v-8h-8"/>
+<path d="M108 30h14l8-12h18l8 12h14v24h-14l-8 12h-18l-8-12h-14z"/>
+<path d="M114 30v-8h8M162 30v-8h-8"/>
+</g></svg>
