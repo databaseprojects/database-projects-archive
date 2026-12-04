@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Candidate clumps for Found Photographs.
 
-Neighbours in the page's original scan order (data-order) are compared
-from their Cloudinary fronts: print shape, border, tone, and palette.
+Neighbours in the gallery's scan order are compared from their
+Cloudinary fronts: print shape, border, tone, and palette. The page
+keeps that order in data/index.v1.json, so the script reads the index
+when index.html has no figure tiles.
 A run of similar neighbours becomes one candidate. Confirmed clumps are
 a separate file (clumps.json) that Billy edits from the Clump review.
 
@@ -25,6 +27,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 HTML = ROOT / "found-photographs" / "index.html"
+INDEX = ROOT / "found-photographs" / "data" / "index.v1.json"
 OUT = ROOT / "found-photographs" / "clump-candidates.json"
 CACHE = Path("/tmp/fp-clump-cache")
 
@@ -57,6 +60,43 @@ def file_of(url):
     return re.sub(r"\.(jpe?g|png|webp)$", "", name, flags=re.I)
 
 
+def tile_record(order, name, url, aspect):
+    match = SCAN_RE.search(name + "_")
+    scan = None
+    batch = None
+    if match:
+        batch = match.group(1) + "_" + match.group(2)
+        scan = int(match.group(3))
+    return {
+        "order": int(order),
+        "file": name,
+        "url": url,
+        "aspect": float(aspect),
+        "batch": batch,
+        "scan": scan,
+    }
+
+
+def load_tiles_from_index():
+    """The gallery renders from the compact index, not from figure markup."""
+    data = json.loads(INDEX.read_text(encoding="utf-8"))
+    cloud = data.get("cloud") or "vtyvhdpv"
+    keys = data.get("key") or []
+    aspects = data.get("ar") or []
+    tiles = []
+    for index, key in enumerate(keys):
+        if not key:
+            continue
+        ar = aspects[index] if index < len(aspects) else 8500
+        url = (
+            "https://res.cloudinary.com/" + cloud +
+            "/image/upload/f_auto,q_auto,c_limit,w_800,h_800/"
+            "found-photographs/found-photographs/" + key + ".jpg"
+        )
+        tiles.append(tile_record(index + 1, key, url, (ar or 8500) / 10000.0))
+    return tiles
+
+
 def load_tiles():
     text = HTML.read_text(encoding="utf-8")
     tiles = []
@@ -66,23 +106,12 @@ def load_tiles():
         aspect = AR_RE.search(attrs)
         if not order or not front or not aspect:
             raise SystemExit("unparsed tile " + attrs[:160])
-        order, url, aspect = order.group(1), front.group(1), aspect.group(1)
-        name = file_of(url)
-        match = SCAN_RE.search(name + "_")
-        scan = None
-        batch = None
-        if match:
-            batch = match.group(1) + "_" + match.group(2)
-            scan = int(match.group(3))
-        tiles.append({
-            "order": int(order),
-            "file": name,
-            "url": url,
-            "aspect": float(aspect),
-            "batch": batch,
-            "scan": scan,
-        })
-    tiles.sort(key=lambda tile: tile["order"])
+        tiles.append(tile_record(order.group(1), file_of(front.group(1)), front.group(1), aspect.group(1)))
+    if tiles:
+        tiles.sort(key=lambda tile: tile["order"])
+        return tiles
+    if INDEX.exists():
+        return load_tiles_from_index()
     return tiles
 
 
