@@ -2819,6 +2819,16 @@ var FP_TIME = {
         armLazy();
         return;
       }
+      /* A search is showing a subset. Shuffle that subset and leave the
+         order that clearing the search returns to. */
+      if (document.documentElement.hasAttribute("data-fp-q")) {
+        fisherYates(fpOrder);
+        fpOrderGen++;
+        fpWinKey = "";
+        flow(function () { renderRowWindow(); }, { step: 18, total: 420, dur: 420 });
+        armLazy();
+        return;
+      }
     fisherYates(fpShuffle);
     fpOrder = fpShuffle.slice();
     fpOrderGen++;
@@ -2977,15 +2987,33 @@ var FP_TIME = {
   }
 
   function flashNoBack() {
+    var lb = document.getElementById("fp-lb");
+    var host = (lb && lb.querySelector(".fp-lb-frame")) || document.body;
     var n = document.getElementById("fp-noback");
+    if (n && n.parentNode !== host) {
+      n.parentNode.removeChild(n);
+      n = null;
+    }
     if (!n) {
       n = document.createElement("div");
       n.id = "fp-noback";
       n.className = "fp-noback";
+      n.setAttribute("role", "status");
+      n.setAttribute("aria-live", "polite");
       n.textContent = "no back";
-      document.body.appendChild(n);
+      host.appendChild(n);
     }
+    n.style.top = "";
+    n.style.bottom = "";
+    n.style.marginTop = "";
     n.classList.add("fp-noback-on");
+    var rect = n.getBoundingClientRect();
+    var vh = window.innerHeight || document.documentElement.clientHeight || 0;
+    if (rect.bottom > vh - 8 || rect.top < 8) {
+      n.style.top = "auto";
+      n.style.bottom = "14px";
+      n.style.marginTop = "0";
+    }
     clearTimeout(window._fpNoBackT);
     window._fpNoBackT = setTimeout(function () {
       n.classList.remove("fp-noback-on");
@@ -3571,6 +3599,11 @@ var FP_TIME = {
     if (isScatter()) mountScatter();
     else renderRowWindow();
     setCount();
+  };
+
+  /* Unfiltered shuffle order, so a search can keep that sequence. */
+  window.fpGallery.baseIds = function () {
+    return fpShuffle.slice();
   };
 
   window.fpGallery.releaseTile = releaseTile;
@@ -4202,26 +4235,165 @@ var FP_TIME = {
   function paintCount() {
     var c = document.querySelector(".fp-count");
     if (!c) return;
+    var shown;
     if (tagLists && window.fpGallery.showIds) {
-      var shown = picked.length ? intersect(picked).length : (photoTags.length || allTiles().length);
+      var ids = filteredIds();
+      shown = ids ? ids.length : (photoTags.length || allTiles().length);
       var total = photoTags.length || shown;
       c.textContent = shown + " of " + total;
+      paintFindCount(shown);
       return;
     }
     var all = allTiles();
-    var shown = 0;
+    shown = 0;
     all.forEach(function (tile) {
       if (!tile.hidden && !tile.classList.contains("fp-tag-leave")) shown++;
     });
+    var narrowed = filteredIds();
+    if (narrowed) shown = narrowed.length;
     c.textContent = shown + " of " + all.length;
+    paintFindCount(shown);
   }
 
   var picked = [];
   var photoTags = [];
   var tagLists = null;
   var tableHome = null;
+  var searchHay = [];
+  var queryWords = [];
+  var queryTimer = 0;
+  var SEARCH_WAIT = 150;
   var TAG_EASE = "cubic-bezier(.22,.8,.25,1)";
   var TAG_MS = 380;
+
+  function foldText(text) {
+    return String(text || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/['\u2019\u2018\u02bc]/g, "")
+      .toLowerCase();
+  }
+
+  function spellingFold(text) {
+    return foldText(text).replace(/colour/g, "color");
+  }
+
+  function addSearchText(parts, text) {
+    var raw = String(text || "").trim();
+    if (!raw) return;
+    parts.push(raw);
+    var spelled = raw.replace(/colour/gi, "color");
+    if (spelled.toLowerCase() !== raw.toLowerCase()) parts.push(spelled);
+  }
+
+  function addStem(parts, stem) {
+    var raw = String(stem || "").trim();
+    if (!raw) return;
+    var months = ["", "january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+    addSearchText(parts, raw);
+    addSearchText(parts, raw + ".jpg");
+    var m = raw.match(/((?:19|20)\d{2})[_-](\d{2})/);
+    if (!m) return;
+    addSearchText(parts, m[1]);
+    addSearchText(parts, m[2]);
+    addSearchText(parts, m[1] + "-" + m[2]);
+    var month = parseInt(m[2], 10);
+    if (month >= 1 && month <= 12) addSearchText(parts, months[month]);
+  }
+
+  /* Tags on the photograph, alias labels from its tag groups, place name,
+     file stems, and the date carried in those stems. */
+  function buildHayFromIndex(data) {
+    var vocab = {};
+    (data.tags || []).forEach(function (tag) { if (tag) vocab[tag] = true; });
+    var groups = [];
+    (data.tagGroups || []).forEach(function (group) {
+      if (!group || !group.length) return;
+      var members = {};
+      var labels = [];
+      group.forEach(function (label) {
+        if (!label) return;
+        if (vocab[label]) members[label] = true;
+        else labels.push(label);
+      });
+      if (labels.length) groups.push({ members: members, labels: labels });
+    });
+    searchHay = new Array(data.n);
+    var i;
+    for (i = 0; i < data.n; i++) {
+      var parts = [];
+      var names = photoTags[i] || [];
+      names.forEach(function (name) { addSearchText(parts, name); });
+      groups.forEach(function (group) {
+        var matched = false;
+        var t;
+        for (t = 0; t < names.length; t++) {
+          if (group.members[names[t]]) { matched = true; break; }
+        }
+        if (!matched) return;
+        group.labels.forEach(function (label) {
+          var want = spellingFold(label);
+          var ok = false;
+          var n;
+          for (n = 0; n < names.length; n++) {
+            var got = spellingFold(names[n]);
+            if (got === want || got.indexOf(want) !== -1) { ok = true; break; }
+          }
+          if (ok) addSearchText(parts, label);
+        });
+      });
+      addStem(parts, data.key[i]);
+      addStem(parts, data.bk[i]);
+      var loc = data.loc && data.loc[String(i)];
+      if (loc && loc.place) addSearchText(parts, loc.place);
+      searchHay[i] = foldText(parts.join("\n"));
+    }
+  }
+
+  function photoMatchesQuery(id) {
+    if (!queryWords.length) return true;
+    if (!searchHay.length) return true;
+    var hay = searchHay[id] || "";
+    var i;
+    for (i = 0; i < queryWords.length; i++) {
+      if (hay.indexOf(queryWords[i]) === -1) return false;
+    }
+    return true;
+  }
+
+  function readQuery() {
+    try {
+      return new URLSearchParams(location.search).get("q") || "";
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function writeQuery(text) {
+    var trimmed = String(text || "").replace(/^\s+|\s+$/g, "");
+    var params;
+    try { params = new URLSearchParams(location.search); }
+    catch (e) { return; }
+    if (trimmed) params.set("q", trimmed);
+    else params.delete("q");
+    var qs = params.toString();
+    var next = location.pathname + (qs ? "?" + qs : "") + location.hash;
+    var now = location.pathname + location.search + location.hash;
+    if (next === now) return;
+    history.replaceState(history.state, "", next);
+  }
+
+  function syncFindChrome() {
+    var input = document.querySelector(".fp-find-input");
+    var clear = document.querySelector(".fp-find-clear");
+    if (!clear) return;
+    var value = input ? String(input.value || "") : "";
+    clear.hidden = !value.replace(/^\s+|\s+$/g, "");
+  }
+
+  function filtering() {
+    return picked.length > 0 || queryWords.length > 0;
+  }
 
   function layoutNow() {
     var g = document.querySelector(".fp-grid");
@@ -4229,12 +4401,48 @@ var FP_TIME = {
   }
 
   function tileOk(tile) {
+    var id = tile._fpId;
+    if (id == null || id === "") id = +tile.getAttribute("data-order");
+    if (queryWords.length && !photoMatchesQuery(id)) return false;
     var tags = tile._fpTags || [];
     var i;
     for (i = 0; i < picked.length; i++) {
       if (tags.indexOf(picked[i]) === -1) return false;
     }
     return true;
+  }
+
+  /* Null when nothing is narrowing the gallery. Otherwise the ids to show,
+     in shuffle order, or in tag-list order when tags are selected. */
+  function filteredIds() {
+    if (!picked.length && !queryWords.length) return null;
+    var base;
+    var i;
+    if (picked.length) base = intersect(picked);
+    else if (window.fpGallery.baseIds) base = window.fpGallery.baseIds();
+    else {
+      base = [];
+      var n = searchHay.length || photoTags.length;
+      for (i = 0; i < n; i++) base.push(i);
+    }
+    if (!queryWords.length) return base;
+    var out = [];
+    for (i = 0; i < base.length; i++) {
+      if (photoMatchesQuery(base[i])) out.push(base[i]);
+    }
+    return out;
+  }
+
+  function paintFindCount(shown) {
+    var el = document.querySelector(".fp-find-count");
+    if (!el) return;
+    if (!queryWords.length) {
+      el.hidden = true;
+      el.textContent = "";
+      return;
+    }
+    el.hidden = false;
+    el.textContent = shown + (shown === 1 ? " photo" : " photos");
   }
 
   function stopTagAnim(tile) {
@@ -4656,13 +4864,20 @@ var FP_TIME = {
     return out;
   }
 
+  function markFilter(root) {
+    if (picked.length) root.setAttribute("data-fp-filter", picked.join("\u001f"));
+    else root.removeAttribute("data-fp-filter");
+    if (queryWords.length) root.setAttribute("data-fp-q", "1");
+    else root.removeAttribute("data-fp-q");
+  }
+
   function runIndexFilter() {
     var mode = layoutNow();
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var root = document.documentElement;
-    if (picked.length) root.setAttribute("data-fp-filter", picked.join("\u001f"));
-    else root.removeAttribute("data-fp-filter");
-    if (mode === "table" && picked.length) saveTableHome();
+    var active = filtering();
+    markFilter(root);
+    if (mode === "table" && active) saveTableHome();
     var before = new Map();
     allTiles().forEach(function (tile) {
       if (tile.hidden || tile.classList.contains("fp-tag-leave")) return;
@@ -4674,13 +4889,13 @@ var FP_TIME = {
       var rect = before.get(tile);
       if (!reduce && rect) pinLeave(tile, rect);
     });
-    var ids = picked.length ? intersect(picked) : null;
+    var ids = filteredIds();
     if (window.fpGallery.showIds) window.fpGallery.showIds(ids);
     if (mode === "table") {
-      if (picked.length) placeCluster();
+      if (active) placeCluster();
       else restoreTableHome();
       if (window.fpGallery.fitTableHeight) window.fpGallery.fitTableHeight();
-    } else if (!picked.length) {
+    } else if (!active) {
       tableHome = null;
     }
     paintTags();
@@ -4725,9 +4940,9 @@ var FP_TIME = {
     var mode = layoutNow();
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var root = document.documentElement;
-    if (picked.length) root.setAttribute("data-fp-filter", picked.join("\u001f"));
-    else root.removeAttribute("data-fp-filter");
-    if (mode === "table" && picked.length) saveTableHome();
+    var active = filtering();
+    markFilter(root);
+    if (mode === "table" && active) saveTableHome();
     var plan = allTiles().map(function (tile) {
       var show = tileOk(tile);
       var rect = null;
@@ -4742,14 +4957,14 @@ var FP_TIME = {
       if (window.fpGallery.dropMotion) window.fpGallery.dropMotion(entry.tile);
     });
     if (mode === "table") {
-      if (picked.length) placeCluster();
+      if (active) placeCluster();
       else restoreTableHome();
-    } else if (!picked.length) {
+    } else if (!active) {
       tableHome = null;
     }
     /* Row reads document order. Matches line up in scan order; clearing
        the filter puts the load shuffle back. */
-    if (window.fpGallery.useScanOrder) window.fpGallery.useScanOrder(picked.length > 0);
+    if (window.fpGallery.useScanOrder) window.fpGallery.useScanOrder(active);
     plan.forEach(function (entry) {
       stopTagAnim(entry.tile);
       if (entry.show) {
@@ -4820,6 +5035,13 @@ var FP_TIME = {
     var ok;
     if (tagLists && picked.length) {
       var ids = intersect(picked);
+      if (queryWords.length) {
+        var next = [];
+        for (i = 0; i < ids.length; i++) {
+          if (photoMatchesQuery(ids[i])) next.push(ids[i]);
+        }
+        ids = next;
+      }
       for (i = 0; i < ids.length; i++) {
         tags = photoTags[ids[i]] || [];
         for (j = 0; j < tags.length; j++) keep[tags[j]] = true;
@@ -4828,6 +5050,7 @@ var FP_TIME = {
       return keep;
     }
     for (i = 0; i < photoTags.length; i++) {
+      if (queryWords.length && !photoMatchesQuery(i)) continue;
       tags = photoTags[i];
       ok = true;
       for (j = 0; j < picked.length; j++) {
@@ -4960,6 +5183,8 @@ var FP_TIME = {
       if (photoTags[pid]) tile._fpTags = photoTags[pid].slice();
     });
     renderBar(data.featuredTags || [], counts, data.minTagCount, data.tagGroups, data.tags);
+    buildHayFromIndex(data);
+    primeSearch();
   }
 
   function mount(data) {
@@ -4984,8 +5209,69 @@ var FP_TIME = {
       photoTags.push(list);
       tagTiles(entry, byId);
     });
+    searchHay = [];
+    photos.forEach(function (entry, i) {
+      var parts = (photoTags[i] || []).slice();
+      addSearchText(parts, entry && entry.file);
+      addSearchText(parts, entry && entry.publicId);
+      addSearchText(parts, entry && entry.caption);
+      addSearchText(parts, entry && entry.description);
+      addSearchText(parts, entry && entry.place);
+      searchHay[i] = foldText(parts.join("\n"));
+    });
     renderBar(data.featuredTags || [], counts, data.minTagCount, data.tagGroups, data.tags);
+    primeSearch();
   }
+
+  function applyQuery(text, opts) {
+    opts = opts || {};
+    var trimmed = String(text || "").replace(/^\s+|\s+$/g, "");
+    queryWords = foldText(trimmed).split(/\s+/).filter(function (word) { return word; });
+    syncFindChrome();
+    if (opts.write !== false) writeQuery(trimmed);
+    if (searchHay.length || !queryWords.length) runFilter();
+  }
+
+  function primeSearch() {
+    var initial = readQuery();
+    var input = document.querySelector(".fp-find-input");
+    if (initial && input && input.value !== initial) input.value = initial;
+    if (initial) applyQuery(initial, { write: false });
+    else syncFindChrome();
+  }
+
+  function wireSearch() {
+    var input = document.querySelector(".fp-find-input");
+    var clear = document.querySelector(".fp-find-clear");
+    if (!input || input._fpWired) return;
+    input._fpWired = true;
+    input.addEventListener("input", function () {
+      syncFindChrome();
+      clearTimeout(queryTimer);
+      var value = input.value;
+      queryTimer = setTimeout(function () {
+        applyQuery(value, { write: true });
+      }, SEARCH_WAIT);
+    });
+    if (clear) {
+      clear.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        clearTimeout(queryTimer);
+        input.value = "";
+        applyQuery("", { write: true });
+        input.focus();
+      });
+    }
+    window.addEventListener("popstate", function () {
+      var text = readQuery();
+      if (input.value !== text) input.value = text;
+      clearTimeout(queryTimer);
+      applyQuery(text, { write: false });
+    });
+  }
+
+  wireSearch();
 
   document.addEventListener("click", function (e) {
     var btn = e.target && e.target.closest && e.target.closest(".fp-tag[data-fp-filter], .fp-tag[data-fp-clear]");
