@@ -23,6 +23,15 @@ HTML_PATH = ROOT / "index.html"
 TAGS_PATH = ROOT / "photo-tags.json"
 CLUMPS_PATH = ROOT / "tag-clumps.json"
 OUT_PATH = ROOT / "data" / "index.v1.json"
+# Shown ahead of every meaning group. Not featuredTags: that list stays
+# black-and-white, colour, sepia, and does not include colour shift.
+BAR_TOP = (
+    "black-and-white",
+    "colour",
+    "colour shift",
+    "sepia",
+)
+
 CLUMP_ORDER = (
     "objects and furniture",
     "homes",
@@ -208,6 +217,10 @@ def clump_rank():
     data = json.loads(CLUMPS_PATH.read_text(encoding="utf-8"))
     rank = {}
     n = 0
+    for tag in BAR_TOP:
+        if tag and tag not in rank:
+            n += 1
+            rank[tag] = n
     for name in CLUMP_ORDER:
         for tag in data.get(name) or []:
             if tag and tag not in rank:
