@@ -24,19 +24,20 @@ TAGS_PATH = ROOT / "photo-tags.json"
 CLUMPS_PATH = ROOT / "tag-clumps.json"
 OUT_PATH = ROOT / "data" / "index.v1.json"
 CLUMP_ORDER = (
-    "colour and print condition",
     "people",
+    "wearables",
     "animals",
-    "houses and buildings",
-    "trees",
+    "plants",
+    "homes",
     "vehicles",
-    "plants and flowers",
-    "water",
-    "landscape, sky and weather",
-    "roads and streets",
-    "furniture and indoor objects",
-    "events, places and seasons",
-    "other",
+    "documents and print",
+    "print colour",
+    "setting",
+    "other buildings and structures",
+    "landscape and water",
+    "sky and weather",
+    "objects and furniture",
+    "events and activities",
 )
 
 THUMB = (
@@ -195,20 +196,29 @@ def match_index(photos, key):
 
 
 def clump_rank():
-    """Map each named tag to a clump number. Unlisted tags sort after every named clump."""
+    """Map each named tag to a rank that preserves list order in tag-clumps.json.
+
+    Tags in earlier CLUMP_ORDER groups come first. Within a group, the order
+    written in tag-clumps.json is kept (needed so animal types sit beside
+    their parent rather than sorting A-Z across all animals). Unlisted tags
+    sort after every named clump, A-Z.
+    """
     if not CLUMPS_PATH.exists():
         return {}
     data = json.loads(CLUMPS_PATH.read_text(encoding="utf-8"))
     rank = {}
-    for index, name in enumerate(CLUMP_ORDER, start=1):
+    n = 0
+    for name in CLUMP_ORDER:
         for tag in data.get(name) or []:
             if tag and tag not in rank:
-                rank[tag] = index
+                n += 1
+                rank[tag] = n
     return rank
 
 
 def sort_key(tag, rank):
-    return (rank.get(tag, len(CLUMP_ORDER) + 1), tag.casefold(), tag)
+    after = (max(rank.values()) if rank else 0) + 1
+    return (rank.get(tag, after), tag.casefold(), tag)
 
 
 def order_vocab(vocab, tgs, rank):
