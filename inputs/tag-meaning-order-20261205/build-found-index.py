@@ -24,20 +24,20 @@ TAGS_PATH = ROOT / "photo-tags.json"
 CLUMPS_PATH = ROOT / "tag-clumps.json"
 OUT_PATH = ROOT / "data" / "index.v1.json"
 CLUMP_ORDER = (
-    "people",
-    "wearables",
-    "animals",
-    "plants",
-    "homes",
-    "vehicles",
-    "documents and print",
-    "print colour",
-    "setting",
-    "other buildings and structures",
-    "landscape and water",
-    "sky and weather",
     "objects and furniture",
+    "homes",
+    "other buildings and structures",
+    "animals",
+    "vehicles",
+    "landscape and water",
+    "plants",
     "events and activities",
+    "wearables",
+    "people",
+    "documents and print",
+    "sky and weather",
+    "setting",
+    "print colour",
 )
 
 THUMB = (
