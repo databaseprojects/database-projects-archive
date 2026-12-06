@@ -117,7 +117,7 @@ var FP_TIME = {
       ar: ar,
       sv: (fpIndex.sv && fpIndex.sv[String(id)]) || "",
       loc: (fpIndex.loc && fpIndex.loc[String(id)]) || null,
-      cut: fpIsCut(fpIndex.key[id] || ""),
+      cut: fpCutDir(fpIndex.key[id] || ""),
       tags: names
     };
   }
@@ -125,19 +125,20 @@ var FP_TIME = {
   /* Fronts with the scanner bed cut away: a transparent PNG under cutouts/.
      The original JPG stays where it was; only the gallery points elsewhere. */
   var fpCutSet = null;
-  function fpIsCut(key) {
-    if (!key) return false;
+  function fpCutDir(key) {
+    if (!key) return "";
     if (!fpCutSet) {
       fpCutSet = {};
-      (fpIndex.co || []).forEach(function (k) { fpCutSet[k] = true; });
+      (fpIndex.co || []).forEach(function (k) { fpCutSet[k] = "cutouts"; });
+      (fpIndex.co2 || []).forEach(function (k) { fpCutSet[k] = "cutouts-v2"; });
     }
-    return !!fpCutSet[key];
+    return fpCutSet[key] || "";
   }
 
   function fpSizedUrl(key, w, cut) {
     if (!key) return "";
     var cloud = fpIndex.cloud || "vtyvhdpv";
-    var path = cut ? "found-photographs/found-photographs/cutouts/" + key + ".png" : "found-photographs/found-photographs/" + key + ".jpg";
+    var path = cut ? "found-photographs/found-photographs/" + cut + "/" + key + ".png" : "found-photographs/found-photographs/" + key + ".jpg";
     return "https://res.cloudinary.com/" + cloud + "/image/upload/f_auto,q_auto,c_limit,w_" + w + ",h_" + w + "/" + path;
   }
 
@@ -5336,9 +5337,25 @@ var FP_TIME = {
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var hideTimer = 0;
+  var flash = panel.querySelector(".fp-flash-video");
+
+  /* The flash video only loads and plays while the panel is open. */
+  function flashPlay(on) {
+    if (!flash) return;
+    if (!on) {
+      flash.pause();
+      return;
+    }
+    if (reduce) return;
+    var p = flash.play();
+    if (p && p.catch) p.catch(function () {});
+  }
 
   function finishClose() {
-    if (!bar.classList.contains("fp-about-open")) panel.hidden = true;
+    if (!bar.classList.contains("fp-about-open")) {
+      panel.hidden = true;
+      flashPlay(false);
+    }
   }
 
   toggle.addEventListener("click", function (e) {
@@ -5356,6 +5373,7 @@ var FP_TIME = {
       }
       panel.getBoundingClientRect();
       bar.classList.add("fp-about-open");
+      flashPlay(true);
       return;
     }
     bar.classList.remove("fp-about-open");
