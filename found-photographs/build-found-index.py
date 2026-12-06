@@ -329,6 +329,10 @@ def build(tags, tiles, previous=None, fetch_ar=None):
             sv[str(index)] = row["sv"]
         if row.get("loc"):
             loc[str(index)] = row["loc"]
+    # Prints with the scanner bed cut away (transparent PNG under cutouts/).
+    # Carried from the previous index, kept only for keys still present.
+    present = set(keys)
+    cut = sorted(k for k in ((previous or {}).get("co") or []) if k in present)
     rank = clump_rank()
     vocab, tgs = order_vocab(vocab, tgs, rank)
     featured = sort_names(tags.get("featuredTags") or [])
@@ -346,6 +350,7 @@ def build(tags, tiles, previous=None, fetch_ar=None):
         "tags": vocab,
         "sv": sv,
         "loc": loc,
+        "co": cut,
         "featuredTags": featured,
         "minTagCount": tags.get("minTagCount", 3),
         "tagGroups": groups,
@@ -366,6 +371,7 @@ def scaled_payload(index, times):
         "tags": index["tags"],
         "sv": index.get("sv") or {},
         "loc": index.get("loc") or {},
+        "co": index.get("co") or [],
         "featuredTags": index.get("featuredTags") or [],
         "minTagCount": index.get("minTagCount", 3),
         "tagGroups": index.get("tagGroups") or [],
