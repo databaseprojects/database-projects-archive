@@ -718,6 +718,39 @@ html.fp-fold-hold .fp-grid[data-fp-layout="table"] .fp-tile {
   transition: box-shadow 0.25s ease;
 }
 
+/* Cut-out fronts: the scanner bed is transparent, so the tile box casts no
+   shadow. The print casts its own through its alpha. The back is a plain
+   scan and keeps the box shadow. */
+.fp-grid .fp-tile[data-fp-cut][data-fp-side="a"],
+.fp-grid .fp-tile[data-fp-cut][data-fp-side="a"]:hover,
+.fp-grid .fp-tile[data-fp-cut][data-fp-side="a"].fp-dragging,
+.fp-grid .fp-tile[data-fp-cut][data-fp-side="a"][data-fp-leaving] {
+  box-shadow: none !important;
+  overflow: visible;
+}
+
+.fp-tile[data-fp-cut][data-fp-side="a"] > img {
+  transition: opacity 0.22s ease, filter 0.3s ease;
+}
+
+.fp-grid[data-fp-layout="row"] .fp-tile[data-fp-cut][data-fp-side="a"]:hover > img {
+  filter: drop-shadow(0 calc(6px / var(--fp-hs, 1.03)) calc(10px / var(--fp-hs, 1.03)) rgba(0, 0, 0, 0.3));
+}
+
+.fp-grid[data-fp-layout="table"] .fp-tile[data-fp-cut][data-fp-side="a"] > img,
+.fp-grid[data-fp-layout="antigravity"] .fp-tile[data-fp-cut][data-fp-side="a"] > img {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.16));
+}
+
+.fp-grid[data-fp-layout="table"] .fp-tile[data-fp-cut][data-fp-side="a"]:hover > img,
+.fp-grid[data-fp-layout="antigravity"] .fp-tile[data-fp-cut][data-fp-side="a"]:hover > img {
+  filter: drop-shadow(0 5px 9px rgba(0, 0, 0, 0.22));
+}
+
+.fp-grid[data-fp-layout="table"] .fp-tile[data-fp-cut][data-fp-side="a"].fp-dragging > img {
+  filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.3));
+}
+
 .fp-grid[data-fp-layout="antigravity"] .fp-tile.fp-dragging {
   cursor: grabbing;
   z-index: 100000;
@@ -816,6 +849,12 @@ html.fp-item-dragging * {
   user-select: none;
   cursor: default;
   pointer-events: auto;
+}
+
+.fp-lb.fp-lb-cut .fp-lb-frame > img,
+.fp-lb.fp-lb-cut > img {
+  box-shadow: none;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.5));
 }
 
 .fp-lb.fp-can-flip .fp-lb-frame > img,

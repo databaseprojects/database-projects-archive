@@ -117,14 +117,28 @@ var FP_TIME = {
       ar: ar,
       sv: (fpIndex.sv && fpIndex.sv[String(id)]) || "",
       loc: (fpIndex.loc && fpIndex.loc[String(id)]) || null,
+      cut: fpIsCut(fpIndex.key[id] || ""),
       tags: names
     };
   }
 
-  function fpSizedUrl(key, w) {
+  /* Fronts with the scanner bed cut away: a transparent PNG under cutouts/.
+     The original JPG stays where it was; only the gallery points elsewhere. */
+  var fpCutSet = null;
+  function fpIsCut(key) {
+    if (!key) return false;
+    if (!fpCutSet) {
+      fpCutSet = {};
+      (fpIndex.co || []).forEach(function (k) { fpCutSet[k] = true; });
+    }
+    return !!fpCutSet[key];
+  }
+
+  function fpSizedUrl(key, w, cut) {
     if (!key) return "";
     var cloud = fpIndex.cloud || "vtyvhdpv";
-    return "https://res.cloudinary.com/" + cloud + "/image/upload/f_auto,q_auto,c_limit,w_" + w + ",h_" + w + "/found-photographs/found-photographs/" + key + ".jpg";
+    var path = cut ? "found-photographs/found-photographs/cutouts/" + key + ".png" : "found-photographs/found-photographs/" + key + ".jpg";
+    return "https://res.cloudinary.com/" + cloud + "/image/upload/f_auto,q_auto,c_limit,w_" + w + ",h_" + w + "/" + path;
   }
 
   function grid() {
@@ -306,7 +320,8 @@ var FP_TIME = {
   function posKey(tile) {
     var src = tile.getAttribute("data-front") || "";
     var base = (src.match(/FastFoto_[^/?#]+/i) || src.match(/[^/]+\.(?:jpe?g|png|webp)/i) || [src])[0];
-    return (base || src).split("?")[0];
+    /* A cut-out front is a .png; keep the saved table spot keyed on the .jpg name. */
+    return (base || src).split("?")[0].replace(/^(FastFoto_[^/]+)\.png$/i, "$1.jpg");
   }
 
   function loadPos() {
@@ -3147,6 +3162,8 @@ var FP_TIME = {
     lb._front = front;
     lb._back = back;
     lb._side = side === "b" && back ? "b" : "a";
+    lb._cut = tile.hasAttribute("data-fp-cut");
+    lb.classList.toggle("fp-lb-cut", lb._cut && lb._side === "a");
     var big = document.createElement("img");
     big.alt = img.alt || "";
     big.draggable = false;
@@ -3250,6 +3267,7 @@ var FP_TIME = {
         void cover.offsetWidth;
         cover.style.opacity = "1";
         lb._side = next;
+        lb.classList.toggle("fp-lb-cut", !!lb._cut && next === "a");
         tile.setAttribute("data-fp-side", next);
         showFace(tile, url);
         setTimeout(function () {
@@ -3404,7 +3422,9 @@ var FP_TIME = {
     tile._fpId = id;
     tile._fpTags = photo.tags.slice();
     tile.setAttribute("data-order", String(id));
-    tile.setAttribute("data-front", fpSizedUrl(photo.key, 800));
+    tile.setAttribute("data-front", fpSizedUrl(photo.key, 800, photo.cut));
+    if (photo.cut) tile.setAttribute("data-fp-cut", "");
+    else tile.removeAttribute("data-fp-cut");
     if (photo.bk) tile.setAttribute("data-back", fpSizedUrl(photo.bk, 800));
     else tile.removeAttribute("data-back");
     if (photo.sv) tile.setAttribute("data-sv", photo.sv);
@@ -3639,6 +3659,7 @@ var FP_TIME = {
       return;
     }
     fpIndex = data;
+    fpCutSet = null;
     var i;
     fpIds = [];
     for (i = 0; i < data.n; i++) fpIds.push(i);
