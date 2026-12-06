@@ -356,6 +356,8 @@ def build(tags, tiles, previous=None, fetch_ar=None):
     # Carried from the previous index, kept only for keys still present.
     present = set(keys)
     cut = sorted(k for k in ((previous or {}).get("co") or []) if k in present)
+    # Second batch, cut by edge detection (transparent PNG under cutouts-v2/).
+    cut2 = sorted(k for k in ((previous or {}).get("co2") or []) if k in present)
     rank = clump_rank()
     vocab, tgs = order_vocab(vocab, tgs, rank)
     featured = sort_names(tags.get("featuredTags") or [])
@@ -374,6 +376,7 @@ def build(tags, tiles, previous=None, fetch_ar=None):
         "sv": sv,
         "loc": loc,
         "co": cut,
+        "co2": cut2,
         "featuredTags": featured,
         "minTagCount": tags.get("minTagCount", 3),
         "tagGroups": groups,
@@ -395,6 +398,7 @@ def scaled_payload(index, times):
         "sv": index.get("sv") or {},
         "loc": index.get("loc") or {},
         "co": index.get("co") or [],
+        "co2": index.get("co2") or [],
         "featuredTags": index.get("featuredTags") or [],
         "minTagCount": index.get("minTagCount", 3),
         "tagGroups": index.get("tagGroups") or [],
