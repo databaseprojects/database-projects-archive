@@ -1040,7 +1040,8 @@
     "silver-star-mountain-resort": "20261124ss",
     "northstar-at-tahoe-resort": "20261126nsz10",
     "bromont-montagne-d-experience": "20261127broz12",
-    "aspen-highlands": "20261127ahl10cw"
+    "aspen-highlands": "20261127ahl10cw",
+    "hunter-mountain": "20261206hunterbe"
   };
 
   function assetV(slug) {
@@ -1520,7 +1521,8 @@
       hill.slug === "mont-tremblant-resort-station-mont-tremblant" ||
       hill.slug === "northstar-at-tahoe-resort" ||
       hill.slug === "bromont-montagne-d-experience" ||
-      hill.slug === "aspen-highlands"
+      hill.slug === "aspen-highlands" ||
+      hill.slug === "hunter-mountain"
     ) ? washV : ASSET_V;
     fetch(url.replace(".svg?v=" + washV, ".wash.svg?v=" + washFileV)).then(function (res) {
       if (!res.ok) throw new Error("wash");
