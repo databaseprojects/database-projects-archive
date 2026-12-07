@@ -860,6 +860,8 @@ PLAN_TURN_DEG = {
     "winter-park-resort": 142.7,
     # job 20261206br30: -161.720893 -> -191.72 (published plan 30° CCW; -161.720893 was the unlisted baked frame in usa/ut.json)
     "brighton-resort": -191.72,
+    # job 20261206mtpl180: -139.029633 -> -319.03 (published plan 180° CCW; -139.029633 was the unlisted baked frame in quebec.json)
+    "mont-tremblant-resort-station-mont-tremblant": -319.03,
 }
 
 PLAN_TURN_SCALE = {
