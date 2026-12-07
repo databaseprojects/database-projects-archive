@@ -4672,7 +4672,7 @@
   onIdle(function () { ensureBoundaries().catch(function () {}); });
 
 
-  fetch("hill-index.json?v=20261127asmpad").then(function (res) {
+  fetch("hill-index.json?v=20261206wcz5").then(function (res) {
     if (!res.ok) throw new Error("index");
     return res.json();
   }).then(function (index) {
