@@ -1704,6 +1704,10 @@ CAMERAS = {
     # frame_scale stays 1.0. US sheet, rebuilt with --edge-margin 70.
     # job 20261116tel: facing 160.08 -> 150.08
     "telluride-ski-area": {"facing": 150.08},
+    # Hunter Mountain. Automatic facing was 216.53 (orient kept the fall line).
+    # Locked so the wider DEM_PAD cannot nudge it (the wider grid moves the
+    # automatic value to 216.37). Camera and framing are otherwise unchanged.
+    "hunter-mountain": {"facing": 216.53},
     # job 20261116lov: facing 252.34 -> 272.34 (20° counter-clockwise)
     # job 20261117lv30: facing 272.34 -> 242.34
     # job 20261126lv10: facing 242.34 -> 232.34
@@ -2041,6 +2045,10 @@ DEM_PAD = {
     "loveland-basin-ski-area": 2.6,
     # job 20261127asmpad
     "aspen-mountain": 1.8,
+    # Hunter Mountain bird's-eye, bottom-right: the default 1.0 crop ends on a
+    # diagonal across the lower right of the frame, so the tree wash (and the
+    # contours) stopped short there.
+    "hunter-mountain": 2.6,
 }
 
 
