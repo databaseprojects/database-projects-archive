@@ -1735,7 +1735,8 @@ CAMERAS = {
     # job 20261127asmpad: facing None -> 199.21
     "aspen-mountain": {"facing": 199.21},
     # job 20261206br30: facing None -> 191.5
-    "brighton-resort": {"facing": 191.5},
+    # job 20261206brtilt: elevation 15.0 -> 25.0 (10° steeper, more top-down; facing stays 191.5)
+    "brighton-resort": {"facing": 191.5, "elevation": 25.0},
 }
 
 
