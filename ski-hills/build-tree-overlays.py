@@ -468,7 +468,13 @@ TREE_BANDS = (
 # Kicking Horse keeps a third-length ground step so the canopy mesh on
 # that face stays dense. Skyline clipping does not depend on it, and it
 # is not an opt-out of the clip.
-TREE_STEP_DIV = {"kicking-horse-resort": 3}
+TREE_STEP_DIV = {
+    "kicking-horse-resort": 3,
+    # Loon Mountain bird's-eye: bottom-left near-field and top-right skyline
+    # tree gaps. A finer ground step keeps quads under the 32 px limit and
+    # reaches the crest, same approach as Kicking Horse.
+    "loon-mountain-resort": 3,
+}
 # Opt-in sub-cell smoothing for a bird's-eye wash: (ground step divisor,
 # canvas blur sigma in canvas px, simplify tolerance in sheet px). At a
 # close zoom a 10 m cell is several sheet px wide and the flat-filled
