@@ -485,6 +485,8 @@ TREE_SMOOTH = {
     "mont-tremblant-resort-station-mont-tremblant": (4, 6.0, 0.65),
     # Arapahoe Basin, job 20261123ab10z: smooth skyline-cut, same as Grouse.
     "arapahoe-basin": (4, 6.0, 0.65),
+    # Brighton Resort, job 20261206br30: smooth skyline-cut, same as Grouse.
+    "brighton-resort": (4, 6.0, 0.65),
 
 }
 
