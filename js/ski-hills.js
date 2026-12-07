@@ -51,6 +51,7 @@
     "silver-star-mountain-resort": "https://i0rg0r-v3.myshopify.com/products/silver-star-mountain-resort",
     "snowbasin-resort": "https://i0rg0r-v3.myshopify.com/products/snowbasin-resort",
     "steamboat-ski-resort": "https://i0rg0r-v3.myshopify.com/products/steamboat-ski-resort",
+    "stevens-pass": "https://i0rg0r-v3.myshopify.com/products/stevens-pass",
     "stowe-mountain-resort": "https://i0rg0r-v3.myshopify.com/products/stowe-mountain-resort",
     "sun-peaks-resort": "https://i0rg0r-v3.myshopify.com/products/sun-peaks-resort",
     "sun-valley-bald-mountain": "https://i0rg0r-v3.myshopify.com/products/sun-valley-bald-mountain",
