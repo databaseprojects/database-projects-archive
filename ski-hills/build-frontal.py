@@ -1267,8 +1267,10 @@ CAMERAS = {
     # job 20261118sp45: facing 116.9 -> 161.9
     # job 20261118sp35: facing 161.9 -> 196.9
     # job 20261118sp20: facing 196.9 -> 216.9
+    # job 20261206spt10: elevation 15.0 -> 25.0 (10° steeper, more top-down; facing stays 216.9; plan unchanged)
     "stevens-pass": {
         "facing": 216.9,
+        "elevation": 25.0,
     },
     # Alpental only. The automatic render faced 71.1 (the 251.1 guess,
     # flipped by orient()). 251.1 is 180° further and turns that bird's-eye
