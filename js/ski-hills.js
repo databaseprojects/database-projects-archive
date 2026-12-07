@@ -4676,7 +4676,7 @@
   onIdle(function () { ensureBoundaries().catch(function () {}); });
 
 
-  fetch("hill-index.json?v=20261206mtpl180").then(function (res) {
+  fetch("hill-index.json?v=20261206lnz10").then(function (res) {
     if (!res.ok) throw new Error("index");
     return res.json();
   }).then(function (index) {
