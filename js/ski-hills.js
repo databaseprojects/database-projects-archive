@@ -62,7 +62,8 @@
     "wachusett-mountain-ski-area": "https://i0rg0r-v3.myshopify.com/products/wachusett-mountain-ski-area",
     "whistler-blackcomb": "https://i0rg0r-v3.myshopify.com/products/whistler-blackcomb",
     "whitewater-ski-resort": "https://i0rg0r-v3.myshopify.com/products/whitewater-ski-resort",
-    "winter-park-resort": "https://i0rg0r-v3.myshopify.com/products/winter-park-resort"
+    "winter-park-resort": "https://i0rg0r-v3.myshopify.com/products/winter-park-resort",
+    "wolf-creek-ski-area": "https://i0rg0r-v3.myshopify.com/products/wolf-creek-ski-area"
   };
   var grid = document.getElementById("sh-grid");
   var count = document.querySelector(".sh-count");
