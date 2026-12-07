@@ -2094,8 +2094,83 @@ def hard_edge_ready(slug):
     return True
 
 
-def _write_plan_bands(contour_path, dst_c_slug, tree_wash_d, bands):
+# Plan contours rebuilt from the cached DEM over the whole drawn window, for
+# hills whose zoomed-out plan runs past the stored lines. Value is the contour
+# interval in metres. Loon Mountain's stored lines are the 50 m levels of its
+# cached DEM; they stopped about 16 px outside the old frame, so the 10% zoom-out
+# (job 20261206lnz10) left the outer 22 card units without contours.
+PLAN_CONTOUR_STEP = {"loon-mountain-resort": 50}
+
+
+def plan_card_window(slug):
+    """Unshifted plan window the card and the lightbox draw, plus 25 units."""
+    rows = json.loads((REPO_ROOT / "hill-index.json").read_text()).get("hills") or []
+    bb = next((r.get("bounds") for r in rows if r.get("slug") == slug), None)
+    x0, y0, x1, y1 = -60.0, -160.0, 1060.0, 1000.0
+    if bb:
+        bx0, by0, bx1, by1 = bb
+        for lim in (1000.0, 880.0):
+            sc = min(920.0 / (bx1 - bx0), (lim - 80.0) / (by1 - by0))
+            ddx = 500.0 - (bx0 + bx1) / 2.0 * sc
+            ddy = 40.0 + (lim - 80.0) / 2.0 - (by0 + by1) / 2.0 * sc
+            x0 = min(x0, -ddx / sc - 25.0)
+            y0 = min(y0, -ddy / sc - 25.0)
+            x1 = max(x1, (1000.0 - ddx) / sc + 25.0)
+            y1 = max(y1, (lim - ddy) / sc + 25.0)
+    return x0, y0, x1, y1
+
+
+def rebuild_plan_contours(slug, to_px, dem_path, step):
+    """Contour lines of the cached DEM in stored plan pixels, clipped to the
+    drawn window. Same compact path format as the other contour files."""
+    import contourpy
+
+    x0, y0, x1, y1 = plan_card_window(slug)
+    with rasterio.open(dem_path) as ds:
+        arr = ds.read(1).astype(np.float64)
+        tf = ds.transform
+        nodata = ds.nodata
+    if nodata is not None:
+        arr = np.where(arr == nodata, np.nan, arr)
+    rows, cols = arr.shape
+    lon = tf.c + (np.arange(cols) + 0.5) * tf.a
+    lat = tf.f + (np.arange(rows) + 0.5) * tf.e
+    gen = contourpy.contour_generator(lon, lat, np.ma.masked_invalid(arr))
+    lo = math.ceil(float(np.nanmin(arr)) / step) * step
+    kept = []
+    for level in np.arange(lo, float(np.nanmax(arr)), step):
+        for line in gen.lines(float(level)):
+            cmd = []
+            last = None
+            for i, (lo_x, la_y) in enumerate(line):
+                px, py = to_px(lo_x, la_y)
+                if px < x0 or px > x1 or py < y0 or py > y1:
+                    if len(cmd) >= 2:
+                        enc = compact_points(cmd, close=False)
+                        if enc:
+                            kept.append(enc)
+                    cmd = []
+                    last = None
+                    continue
+                pair = (round(float(px), 1), round(float(py), 1))
+                end = i == len(line) - 1
+                if last is not None and not end and math.hypot(pair[0] - last[0], pair[1] - last[1]) < 0.4:
+                    continue
+                if last == pair:
+                    continue
+                cmd.append(pair)
+                last = pair
+            if len(cmd) >= 2:
+                enc = compact_points(cmd, close=False)
+                if enc:
+                    kept.append(enc)
+    return kept
+
+
+def _write_plan_bands(contour_path, dst_c_slug, tree_wash_d, bands, lines=None):
     src_c = json.loads(contour_path.read_text())
+    if lines is not None:
+        src_c["lines"] = lines
     src_c["lines"] = [
         compact_point_list(line) if isinstance(line, str) else line
         for line in (src_c.get("lines") or [])
@@ -2189,7 +2264,11 @@ def generate_overlay(slug):
         # Whitewater's plan is the published sheet turned 135°
         # counter-clockwise and refit to the 48 pad, baked into
         # hills.json (20261118ww135). Use the solved frame.
-        if slug in ("ski-apache", "snowbird", "vail", "beaver-creek", "loveland-basin-ski-area", "arapahoe-basin", "marmot-basin", "powder-mountain-ski-resort", "whitewater-ski-resort"):
+        # Loon Mountain's published plan is the north-up sheet turned about
+        # 198° and scaled 1.05, baked into the hill's stored pixels and not
+        # in PLAN_TURN_DEG. Use the solved frame so the wash follows the
+        # stored pixels (job 20261206lnplfix).
+        if slug in ("ski-apache", "snowbird", "vail", "beaver-creek", "loveland-basin-ski-area", "arapahoe-basin", "marmot-basin", "powder-mountain-ski-resort", "whitewater-ski-resort", "loon-mountain-resort"):
             _to_px, unmap = ski_apache_plan_frame(hill, geom_raw)
         elif slug in PLAN_MATCHED_FRAME:
             _to_px, unmap, _info = matched_plan_frame(hill, geom_raw)
@@ -2199,7 +2278,10 @@ def generate_overlay(slug):
         tree_wash_d, _, _, bands = generate_plan_tree_wash(
             slug, hill, geom_raw, wc_path, conc_path, pixel_unmap=unmap
         )
-        tree_wash_len = _write_plan_bands(contour_path, dst_c_slug, tree_wash_d, bands)
+        plan_lines = None
+        if slug in PLAN_CONTOUR_STEP:
+            plan_lines = rebuild_plan_contours(slug, _to_px, bf.DEM, PLAN_CONTOUR_STEP[slug])
+        tree_wash_len = _write_plan_bands(contour_path, dst_c_slug, tree_wash_d, bands, plan_lines)
     elif dst_c_slug.exists():
         tree_wash_len = len(json.loads(dst_c_slug.read_text()).get("treeWash", "") or "")
 
