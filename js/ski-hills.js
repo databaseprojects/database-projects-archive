@@ -216,7 +216,7 @@
     az: "20261105g50",
     nv: "20261105g50",
     sd: "20261105g50",
-    ut: "20261123pc15r",
+    ut: "20261206br30",
     ct: "20261105g50",
     ri: "20261105g50",
     va: "20261105g50",
@@ -233,7 +233,7 @@
   US_STATES.forEach(function (id) {
     catalogs["us-" + id] = {
       file: "usa/" + id + ".json?v=" + (US_FILE_VERSION[id] || "20261105g50"),
-      index: R2_BASE + "contours/usa-index.json?v=20261127asmpad",
+      index: R2_BASE + "contours/usa-index.json?v=20261206br30",
       label: US_STATE_NAMES[id]
     };
   });
@@ -999,7 +999,7 @@
     "snowbird": "20261130sbz",
     "stevens-pass": "20261206spt10",
     "mad-river-glen": "20261116b1",
-    "brighton-resort": "20261116sky",
+    "brighton-resort": "20261206br30",
     "park-city-mountain-resort": "20261123pc15r",
     "breckenridge": "20261116brk",
     "lake-louise-ski-area": "20261116ll30",
@@ -4676,7 +4676,7 @@
   onIdle(function () { ensureBoundaries().catch(function () {}); });
 
 
-  fetch("hill-index.json?v=20261206wcz5").then(function (res) {
+  fetch("hill-index.json?v=20261206br30").then(function (res) {
     if (!res.ok) throw new Error("index");
     return res.json();
   }).then(function (index) {
