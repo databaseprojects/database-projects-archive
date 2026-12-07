@@ -1042,7 +1042,7 @@
     "northstar-at-tahoe-resort": "20261126nsz10",
     "bromont-montagne-d-experience": "20261127broz12",
     "aspen-highlands": "20261127ahl10cw",
-    "loon-mountain-resort": "20261206lntg",
+    "loon-mountain-resort": "20261206lnplfix",
     "hunter-mountain": "20261206hunterbe"
   };
 
