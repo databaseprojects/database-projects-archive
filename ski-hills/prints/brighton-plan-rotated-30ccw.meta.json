@@ -1,0 +1,48 @@
+{
+  "slug": "brighton-resort",
+  "name": "Brighton Resort",
+  "variant": "rotated-30ccw",
+  "viewBox": "0 0 1000 1000",
+  "original_plan_angle_deg": -161.720893,
+  "new_plan_angle_deg": -191.72,
+  "new_plan_angle_from_northup_deg": 168.28,
+  "original_facing_deg": 161.5,
+  "new_facing_deg": 191.5,
+  "elevation_deg": 15.0,
+  "original_content_bbox": [
+    48.0,
+    48.0,
+    712.0,
+    952.0
+  ],
+  "new_content_bbox": [
+    48.1,
+    48.0,
+    952.0,
+    818.9
+  ],
+  "contour_interval_m": 20,
+  "contour_src": "glo-30",
+  "contour_lines": 239,
+  "tree_colour": "#336641",
+  "lift_width_mm": 0.348,
+  "lift_width_uu": 1.414634,
+  "token": "20261206br30",
+  "original_assets": {
+    "plan_hill": "ski-hills/usa/ut.json (brighton-resort)",
+    "plan_contours": "ski-hills/contours/brighton-resort.json",
+    "plan_wash": "ski-hills/contours/brighton-resort.wash.json",
+    "birdseye": "ski-hills/frontal/brighton-resort.svg",
+    "birdseye_wash": "ski-hills/frontal/brighton-resort.wash.svg"
+  },
+  "files": {
+    "plan": "brighton-plan-rotated-30ccw.svg",
+    "plan_trees": "brighton-plan-rotated-30ccw-trees.svg",
+    "contours": "brighton-plan-rotated-30ccw.json",
+    "tree_wash": "brighton-plan-rotated-30ccw.wash.json",
+    "hill": "brighton-plan-rotated-30ccw.hill.json",
+    "birdseye": "brighton-birdseye-rotated-30ccw.svg",
+    "birdseye_wash": "brighton-birdseye-rotated-30ccw.wash.svg"
+  },
+  "note": "Standalone variants. The live slug sheets were not replaced. Rotated corners are filled from genuine GLO-30 contours and ESA WorldCover / Sentinel-2 tree wash. Bird's-eye was re-rendered with build-frontal.py."
+}
