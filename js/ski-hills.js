@@ -93,9 +93,9 @@
       label: "Alberta"
     },
     qc: {
-      file: "quebec.json?v=20261206mtpl180",
+      file: "quebec.json?v=20261206mtpl35",
       names: "quebec-names.json?v=20261105cmt",
-      index: R2_BASE + "contours/quebec-index.json?v=20261206mtpl180",
+      index: R2_BASE + "contours/quebec-index.json?v=20261206mtpl35",
       label: "Quebec"
     },
     on: {
@@ -1037,12 +1037,12 @@
     "mount-washington-alpine-resort": "20261120mw10",
     "alta-ski-area": "20261122rst6",
     "cypress-mountain": "20261123cyz89",
-    "mont-tremblant-resort-station-mont-tremblant": "20261206mtpl180",
+    "mont-tremblant-resort-station-mont-tremblant": "20261206mtpl35",
     "silver-star-mountain-resort": "20261124ss",
     "northstar-at-tahoe-resort": "20261126nsz10",
     "bromont-montagne-d-experience": "20261127broz12",
     "aspen-highlands": "20261127ahl10cw",
-    "loon-mountain-resort": "20261206lnplfix",
+    "loon-mountain-resort": "20261206lntg",
     "hunter-mountain": "20261206hunterbe"
   };
 
@@ -4677,7 +4677,7 @@
   onIdle(function () { ensureBoundaries().catch(function () {}); });
 
 
-  fetch("hill-index.json?v=20261206lnz10").then(function (res) {
+  fetch("hill-index.json?v=20261206mtpl35").then(function (res) {
     if (!res.ok) throw new Error("index");
     return res.json();
   }).then(function (index) {
