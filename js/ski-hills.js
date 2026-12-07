@@ -51,6 +51,7 @@
     "silver-star-mountain-resort": "https://i0rg0r-v3.myshopify.com/products/silver-star-mountain-resort",
     "snowbasin-resort": "https://i0rg0r-v3.myshopify.com/products/snowbasin-resort",
     "steamboat-ski-resort": "https://i0rg0r-v3.myshopify.com/products/steamboat-ski-resort",
+    "stevens-pass": "https://i0rg0r-v3.myshopify.com/products/stevens-pass",
     "stowe-mountain-resort": "https://i0rg0r-v3.myshopify.com/products/stowe-mountain-resort",
     "sun-peaks-resort": "https://i0rg0r-v3.myshopify.com/products/sun-peaks-resort",
     "sun-valley-bald-mountain": "https://i0rg0r-v3.myshopify.com/products/sun-valley-bald-mountain",
@@ -1035,11 +1036,12 @@
     "mount-washington-alpine-resort": "20261120mw10",
     "alta-ski-area": "20261122rst6",
     "cypress-mountain": "20261123cyz89",
-    "mont-tremblant-resort-station-mont-tremblant": "20261123mt180",
+    "mont-tremblant-resort-station-mont-tremblant": "20261206mt4510",
     "silver-star-mountain-resort": "20261124ss",
     "northstar-at-tahoe-resort": "20261126nsz10",
     "bromont-montagne-d-experience": "20261127broz12",
     "aspen-highlands": "20261127ahl10cw",
+    "loon-mountain-resort": "20261206lntg",
     "hunter-mountain": "20261206hunterbe"
   };
 
@@ -1521,6 +1523,7 @@
       hill.slug === "northstar-at-tahoe-resort" ||
       hill.slug === "bromont-montagne-d-experience" ||
       hill.slug === "aspen-highlands" ||
+      hill.slug === "loon-mountain-resort" ||
       hill.slug === "hunter-mountain"
     ) ? washV : ASSET_V;
     fetch(url.replace(".svg?v=" + washV, ".wash.svg?v=" + washFileV)).then(function (res) {
@@ -4673,7 +4676,7 @@
   onIdle(function () { ensureBoundaries().catch(function () {}); });
 
 
-  fetch("hill-index.json?v=20261127asmpad").then(function (res) {
+  fetch("hill-index.json?v=20261206wcz5").then(function (res) {
     if (!res.ok) throw new Error("index");
     return res.json();
   }).then(function (index) {

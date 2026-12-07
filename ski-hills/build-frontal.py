@@ -1495,9 +1495,10 @@ CAMERAS = {
     # Plan view is unchanged except for a separate 10% zoom-out of bounds.
     # job 20261123mt180: facing 319.03 -> 139.03
     # job 20261123mt180: facing 139.03 -> 319.03
+    # job 20261206mt4510: facing 319.03 -> 4.03 (45° counter-clockwise; 319.03+45=364.03); elevation 15.0 -> 25.0 (10° steeper, more top-down; plan unchanged)
     "mont-tremblant-resort-station-mont-tremblant": {
-        "facing": 319.03,
-        "elevation": 15.0,
+        "facing": 4.03,
+        "elevation": 25.0,
         "depth_scale": DEPTH_SCALE,
         "sun": {"elevation": SUN_ELEVATION, "intensity": SUN_INTENSITY, "ambient": SUN_AMBIENT},
     },
