@@ -1,0 +1,43 @@
+{
+  "slug": "stevens-pass",
+  "name": "Stevens Pass",
+  "variant": "plan-zoom-out-10",
+  "viewBox_original": "0 0 1000 1000",
+  "viewBox_new": "0 0 1000 1000",
+  "zoom": 0.9,
+  "zoom_centre": [
+    500.0,
+    500.0
+  ],
+  "plan_angle_deg": -191.9,
+  "plan_angle_from_northup_deg": 168.1,
+  "original_content_bbox": [
+    48.0,
+    48.0,
+    952.0,
+    597.6
+  ],
+  "new_content_bbox": [
+    93.2,
+    93.2,
+    906.8,
+    587.8
+  ],
+  "original_span": 904.0,
+  "new_span": 813.6,
+  "px_per_m_original": 0.307389,
+  "px_per_m_new": 0.276652,
+  "contour_interval_m": 20,
+  "contour_src": "glo-30",
+  "contour_lines": 261,
+  "tree_colour": "#336641",
+  "lift_width_mm": 0.348,
+  "files": {
+    "plan": "stevens-pass-plan-zoom-out-10.svg",
+    "plan_trees": "stevens-pass-plan-zoom-out-10-trees.svg",
+    "contours": "stevens-pass-plan-zoom-out-10.json",
+    "tree_wash": "stevens-pass-plan-zoom-out-10.wash.json",
+    "hill": "stevens-pass-plan-zoom-out-10.hill.json"
+  },
+  "note": "Standalone variant. The live plan files were not replaced. Newly exposed margins are filled from genuine GLO-30 contours and ESA WorldCover / Sentinel-2 tree wash."
+}
