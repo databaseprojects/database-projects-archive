@@ -491,6 +491,8 @@ TREE_SMOOTH = {
     "mont-tremblant-resort-station-mont-tremblant": (4, 6.0, 0.65),
     # Arapahoe Basin, job 20261123ab10z: smooth skyline-cut, same as Grouse.
     "arapahoe-basin": (4, 6.0, 0.65),
+    # Brighton Resort, job 20261206br30: smooth skyline-cut, same as Grouse.
+    "brighton-resort": (4, 6.0, 0.65),
 
 }
 
@@ -856,6 +858,8 @@ PLAN_TURN_DEG = {
     "park-city-mountain-resort": 137.91,
     # job 20261123wp10ccw: 162.7 -> 152.7 (published plan 10° CCW; 162.7 was the unlisted published frame, 360° minus the 197.3° automatic facing; coordinates refit into the official 48/904 PLAN_TURN frame so plan trees line up)
     "winter-park-resort": 142.7,
+    # job 20261206br30: -161.720893 -> -191.72 (published plan 30° CCW; -161.720893 was the unlisted baked frame in usa/ut.json)
+    "brighton-resort": -191.72,
 }
 
 PLAN_TURN_SCALE = {

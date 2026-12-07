@@ -1734,6 +1734,8 @@ CAMERAS = {
     "aspen-highlands": {"facing": 215.9},
     # job 20261127asmpad: facing None -> 199.21
     "aspen-mountain": {"facing": 199.21},
+    # job 20261206br30: facing None -> 191.5
+    "brighton-resort": {"facing": 191.5},
 }
 
 
