@@ -999,7 +999,7 @@
     "snowbird": "20261130sbz",
     "stevens-pass": "20261206spt10",
     "mad-river-glen": "20261116b1",
-    "brighton-resort": "20261206br30",
+    "brighton-resort": "20261206brtilt",
     "park-city-mountain-resort": "20261123pc15r",
     "breckenridge": "20261116brk",
     "lake-louise-ski-area": "20261116ll30",
