@@ -1069,7 +1069,7 @@
     "loon-mountain-resort": "20261206lntg",
     "hunter-mountain": "20261206hunterbe",
     "lutsen-mountains": "20261209maps",
-    "sugarbush-resort": "20261209maps",
+    "sugarbush-resort": "20261209sbt",
     "mount-snow": "20261209maps",
     "big-bear-ski-resort": "20261209bbpa"
   };
@@ -1556,7 +1556,8 @@
       hill.slug === "hunter-mountain" ||
       hill.slug === "lutsen-mountains" ||
       hill.slug === "mount-snow" ||
-      hill.slug === "big-bear-ski-resort"
+      hill.slug === "big-bear-ski-resort" ||
+      hill.slug === "sugarbush-resort"
     ) ? washV : ASSET_V;
     fetch(url.replace(".svg?v=" + washV, ".wash.svg?v=" + washFileV)).then(function (res) {
       if (!res.ok) throw new Error("wash");
