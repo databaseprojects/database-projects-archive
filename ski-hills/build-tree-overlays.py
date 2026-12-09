@@ -1188,9 +1188,9 @@ def ski_apache_plan_frame(hill, geom_data):
 # Plans whose stored lines are in a different order than the geom, or whose
 # baked turn is not a 48/904 PLAN_TURN refit. The tree wash uses the
 # order-free solved frame below. Grouse Mountain, 20261120gro.
-# Mount Snow and Bear Mountain (Big Bear Lake) are recorded so a zoom
-# rebuild follows the baked pixels. Their angles are not changed here.
-PLAN_MATCHED_FRAME = {"grouse-mountain", "mount-snow", "bear-mountain"}
+# Mount Snow is recorded so a zoom rebuild follows the baked pixels.
+# Big Bear Ski Resort (Pennsylvania) is north-up but not a 48/904 refit.
+PLAN_MATCHED_FRAME = {"grouse-mountain", "mount-snow", "big-bear-ski-resort"}
 
 
 def matched_plan_frame(hill, geom_data, tol=1.0):
@@ -2222,7 +2222,7 @@ PLAN_CONTOUR_STEP = {
     "whitefish-mountain-resort": 50,
     "sugarbush-resort": 50,
     "mount-snow": 20,
-    "bear-mountain": 20,
+    "big-bear-ski-resort": 20,
 }
 
 
