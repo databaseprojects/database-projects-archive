@@ -1247,20 +1247,12 @@ CAMERAS = {
     # (the 187.39 guess, flipped by orient()). 267.4 is 100° less, which
     # turns the bird's-eye drawing 100° clockwise. Plan view was turned
     # 180° separately (7.39 → 187.39) and is not locked to this (Nov 5).
-    # job 20261209maps: facing 267.4 -> 87.4 (180° counter-clockwise; 267.4+180).
-    # The US margin fit absorbs a frame_scale of 1/1.10 (it landed at 0.988
-    # of the turned sheet). post_scale 1/1.10 is applied after that fit, so
-    # the bird's-eye is 10% smaller than the turned sheet. Plan zoom is the
-    # hill-index window. Strokes stay 2.2 / 1.7.
     "bear-mountain": {
-        "facing": 87.4,
+        "facing": 267.4,
         "elevation": 15.0,
         "depth_scale": DEPTH_SCALE,
         "sun": {"elevation": SUN_ELEVATION, "intensity": SUN_INTENSITY, "ambient": SUN_AMBIENT},
         "ridge_fade": 0.10,
-        "post_scale": 1 / 1.10,
-        "run_width": 2.2,
-        "lift_width": 1.7,
     },
     # White Pass only. The automatic guess was 172.4 and orient() flipped
     # it, so the drawing faced 352.4. 62.4 was 70° further. 107.4 is
@@ -1772,6 +1764,17 @@ CAMERAS = {
         "run_width": 2.2,
         "lift_width": 1.7,
     },
+    # Big Bear Ski Resort (Pennsylvania), not Bear Mountain in California.
+    # Published automatic facing is 231.3. 51.3 is 180° further, which turns
+    # the bird's-eye upside down. Locked so the wider DEM cannot flip it.
+    # post_scale 1/1.10 zooms out 10% after the US margin fit.
+    # job 20261209bbpa: facing 231.3 -> 51.3; post_scale 1.0 -> 1/1.10.
+    "big-bear-ski-resort": {
+        "facing": 51.3,
+        "post_scale": 1 / 1.10,
+        "run_width": 2.2,
+        "lift_width": 1.7,
+    },
     # job 20261206br30: facing None -> 191.5
     # job 20261206brtilt: elevation 15.0 -> 25.0 (10° steeper, more top-down; facing stays 191.5)
     "brighton-resort": {"facing": 191.5, "elevation": 25.0},
@@ -2051,10 +2054,13 @@ DEM_PAD = {
     # contours and the tree wash need the same widen used for Murray Ridge
     # / Attitash / Stoneham.
     "mount-rose-ski-tahoe": 2.6,
-    # Bear Mountain (Big Bear Lake, California). Was 2.6 after the 100° turn.
-    # job 20261209maps: 2.6 -> 4.0 so the 180° bird's-eye turn and the 10%
-    # zoom-out still reach the frame corners.
-    "bear-mountain": 4.0,
+    # Bear Mountain (facing 267.4, 100° CW). Turned sheet corners reach past
+    # the default 1.0 crop, so contours and the tree wash need a wider DEM
+    # pad (same as Bear Valley / Attitash / Stoneham).
+    "bear-mountain": 2.6,
+    # Big Bear Ski Resort (Pennsylvania). A 180° bird's-eye turn plus a
+    # 10% zoom reaches past the default crop.
+    "big-bear-ski-resort": 4.0,
     # job 20261209maps: bird's-eye turned 10° counter-clockwise and tilted
     # 10° steeper. Plan is unchanged.
     "powder-mountain-ski-resort": 1.8,
