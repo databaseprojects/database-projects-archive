@@ -46,6 +46,26 @@ PLAN_ART_SIZE = FRAME - 2.0 * PLAN_ART_PAD  # 904
 # JS fitArt() pad around the hill bounds inside the card / lightbox.
 FIT_ART_PAD = 40.0
 
+
+def widen_bounds(bounds, factor):
+    """Grow an axis-aligned plan window around its centre.
+
+    ``factor`` 1.10 is a 10% zoom-out: the same centre, 10% more terrain
+    on each side. Values are rounded to 0.1 viewBox units, the same
+    precision the hill index stores.
+    """
+    x0, y0, x1, y1 = (float(v) for v in bounds)
+    cx = (x0 + x1) / 2.0
+    cy = (y0 + y1) / 2.0
+    w = (x1 - x0) * float(factor)
+    h = (y1 - y0) * float(factor)
+    return [
+        round(cx - w / 2.0, 1),
+        round(cy - h / 2.0, 1),
+        round(cx + w / 2.0, 1),
+        round(cy + h / 2.0, 1),
+    ]
+
 # Bird's-eye DEM fit gutter inside build-frontal / tree projection (not print).
 FRONTAL_FIT_GUTTER = 4.0
 

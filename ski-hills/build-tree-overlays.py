@@ -862,6 +862,20 @@ PLAN_TURN_DEG = {
     "brighton-resort": -191.72,
     # job 20261206mtpl35: -319.03 -> -354.03 (published plan 35° CCW from the live 20261206mtpl180 frame)
     "mont-tremblant-resort-station-mont-tremblant": -354.03,
+    # Lutsen. The published plan was the unlisted 50.81° frame (plan_turn
+    # reproduces the stored pixels). 65.81 is 15° further clockwise.
+    # Clockwise increases this angle. The 10% bounds zoom stays.
+    # job 20261209maps: 50.81 -> 65.81
+    "lutsen-mountains": 65.81,
+    # Whitefish. The published plan is north-up (angle 0). -22 is 22°
+    # counter-clockwise. Negative is counter-clockwise in this frame.
+    # job 20261209maps: 0.0 -> -22.0
+    "whitefish-mountain-resort": -22.0,
+    # Sugarbush. Records the published frame (105.94°). The pixels are
+    # already that turn; this entry lets a zoom rebuild sample the same
+    # ground. Not an additional rotation.
+    # job 20261209maps: published frame recorded, plan zoomed out 10%
+    "sugarbush-resort": 105.94,
 }
 
 PLAN_TURN_SCALE = {
@@ -951,6 +965,70 @@ def turned_px(fr, lon, lat):
     px = PLAN_ART_PAD + (rx - fr["rminx"]) / fr["rspan"] * PLAN_ART_SIZE
     py = PLAN_ART_PAD + (ry - fr["rminy"]) / fr["rspan"] * PLAN_ART_SIZE
     return px, py
+
+
+def plan_turn_to_px(slug, geom_data, deg=None, scale=None):
+    """Lon/lat to stored plan pixels for a PLAN_TURN_DEG hill.
+
+    ``deg`` and ``scale`` override the published dictionaries so a retarget
+    can project the old frame and the new one with the same function.
+    Returns None when the hill has no turn and no override.
+    """
+    if deg is None:
+        deg = PLAN_TURN_DEG.get(slug)
+    if deg is None or not geom_data or not _geom_run_points(geom_data):
+        return None
+    if scale is None:
+        scale = PLAN_TURN_SCALE.get(slug, 1.0)
+    fr = plan_turn_frames(geom_data, deg)
+    cx = PLAN_ART_PAD + PLAN_ART_SIZE / 2.0
+    cy = cx
+
+    def to_px(lon, lat, _fr=fr, _scale=scale, _cx=cx, _cy=cy):
+        px, py = turned_px(_fr, lon, lat)
+        if _scale != 1.0:
+            px = _cx + (px - _cx) * _scale
+            py = _cy + (py - _cy) * _scale
+        return px, py
+
+    return to_px
+
+
+def plan_retarget_map(geom_data, old_deg, new_deg, old_scale=1.0, new_scale=1.0):
+    """Similarity that carries stored pixels from one plan turn to another.
+
+    Both frames are the same geographic runs, so the map is one rotation,
+    scale and shift. Applying it keeps every stored vertex, including a
+    line the geom no longer matches point for point.
+    """
+    src_px = plan_turn_to_px("_retarget", geom_data, deg=old_deg, scale=old_scale)
+    dst_px = plan_turn_to_px("_retarget", geom_data, deg=new_deg, scale=new_scale)
+    src = []
+    dst = []
+    for feat in geom_data.get("runs") or []:
+        for line in feat.get("lines") or []:
+            for lon, lat in line:
+                src.append(src_px(lon, lat))
+                dst.append(dst_px(lon, lat))
+    if len(src) < 8:
+        raise RuntimeError("plan retarget needs run geometry")
+    S = np.asarray(src, dtype=np.float64)
+    D = np.asarray(dst, dtype=np.float64)
+    sc = S.mean(axis=0)
+    dc = D.mean(axis=0)
+    M, _, _, _ = np.linalg.lstsq(S - sc, D - dc, rcond=None)
+
+    def apply(px, py, _M=M, _sc=sc, _dc=dc):
+        v = np.array([px - _sc[0], py - _sc[1]], dtype=np.float64)
+        q = v @ _M + _dc
+        return float(q[0]), float(q[1])
+
+    return apply
+
+
+def format_plan_path(points):
+    """One-decimal viewBox path, the precision the catalogues store."""
+    return " ".join(f"{x:.1f},{y:.1f}" for x, y in points)
 
 
 def plan_pixel_unmap(slug, geom_data):
@@ -1074,9 +1152,12 @@ def ski_apache_plan_frame(hill, geom_data):
 
     return to_px, unmap
 
-# Plans whose stored lines are in a different order than the geom. The tree
-# wash uses the order-free solved frame below. Grouse Mountain, 20261120gro.
-PLAN_MATCHED_FRAME = {"grouse-mountain"}
+# Plans whose stored lines are in a different order than the geom, or whose
+# baked turn is not a 48/904 PLAN_TURN refit. The tree wash uses the
+# order-free solved frame below. Grouse Mountain, 20261120gro.
+# Mount Snow and Bear Mountain (Big Bear Lake) are recorded so a zoom
+# rebuild follows the baked pixels. Their angles are not changed here.
+PLAN_MATCHED_FRAME = {"grouse-mountain", "mount-snow", "bear-mountain"}
 
 
 def matched_plan_frame(hill, geom_data, tol=1.0):
@@ -2099,7 +2180,15 @@ def hard_edge_ready(slug):
 # interval in metres. Loon Mountain's stored lines are the 50 m levels of its
 # cached DEM; they stopped about 16 px outside the old frame, so the 10% zoom-out
 # (job 20261206lnz10) left the outer 22 card units without contours.
-PLAN_CONTOUR_STEP = {"loon-mountain-resort": 50}
+PLAN_CONTOUR_STEP = {
+    "loon-mountain-resort": 50,
+    # job 20261209maps: plan turn or 10% zoom-out, same interval already published.
+    "lutsen-mountains": 20,
+    "whitefish-mountain-resort": 50,
+    "sugarbush-resort": 50,
+    "mount-snow": 20,
+    "bear-mountain": 20,
+}
 
 
 def plan_card_window(slug):
@@ -2275,6 +2364,7 @@ def generate_overlay(slug):
             print("matched plan frame", slug, _info, flush=True)
         else:
             unmap = plan_pixel_unmap(slug, geom_raw)
+            _to_px = plan_turn_to_px(slug, geom_raw)
         tree_wash_d, _, _, bands = generate_plan_tree_wash(
             slug, hill, geom_raw, wc_path, conc_path, pixel_unmap=unmap
         )
