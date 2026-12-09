@@ -1520,6 +1520,10 @@ CAMERAS = {
     # camera (161.9) so DEM_PAD 2.6 for BL/BR tree corners cannot nudge it.
     # No bird's-eye frame_scale change — plan zoom is separate (hill-index bounds).
     "attitash-mountain-resort": {"facing": 161.9},
+    # Sugarbush (job 20261209sbt). Facing locked at the automatic camera the
+    # published sheet uses (254.06) so the wider DEM_PAD cannot nudge orient().
+    # Frame, zoom and the US 70 px margin fit are unchanged.
+    "sugarbush-resort": {"facing": 254.06},
     # Black Mountain (NH). Lock the pre-pad automatic camera (334.3) so a
     # wider DEM_PAD cannot flip orient(). Top-left trees and contours were
     # past the default 1.0 crop (same pattern as Fernie / Marmot / Holiday
@@ -2046,7 +2050,11 @@ DEM_PAD = {
     # job 20261209maps: plan and bird's-eye both turned 22° counter-clockwise.
     "whitefish-mountain-resort": 2.6,
     # job 20261209maps: plan zoomed out 10%. Bird's-eye is not re-rendered.
-    "sugarbush-resort": 1.8,
+    # job 20261209sbt: 1.8 -> 2.4. The published bird's-eye was cut from a 1.0
+    # DEM crop, which ends on a slanted line across the top and bottom of the
+    # sheet (about 10% of the height at the left and 24% at the right at the
+    # top), so contours and trees stopped short there. 2.4 reaches both edges.
+    "sugarbush-resort": 2.4,
     # job 20261209maps: plan and bird's-eye both zoomed out 10%.
     "mount-snow": 2.6,
     # Angel Fire Resort (NM). Bird's-eye top-right and bottom-left corners
