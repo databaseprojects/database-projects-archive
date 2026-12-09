@@ -203,7 +203,7 @@
     md: "20261105g50",
     me: "20261105g50",
     mi: "20261105g50",
-    mt: "20261117bsp146",
+    mt: "20261209maps",
     nh: "20261105g50",
     nj: "20261105g50",
     nm: "20261116t65",
@@ -215,7 +215,7 @@
     wi: "20261110wcp",
     wv: "20261105g50",
     wy: "20261105g50",
-    mn: "20261105g50",
+    mn: "20261209maps",
     az: "20261105g50",
     nv: "20261105g50",
     sd: "20261105g50",
@@ -236,7 +236,7 @@
   US_STATES.forEach(function (id) {
     catalogs["us-" + id] = {
       file: "usa/" + id + ".json?v=" + (US_FILE_VERSION[id] || "20261105g50"),
-      index: R2_BASE + "contours/usa-index.json?v=20261206br30",
+      index: R2_BASE + "contours/usa-index.json?v=20261209maps",
       label: US_STATE_NAMES[id]
     };
   });
@@ -1029,9 +1029,9 @@
     "aspen-mountain": "20261127asmpad",
     "okemo-mountain": "20261118okp",
     "marmot-basin": "20261118mb45",
-    "whitefish-mountain-resort": "20261118wfr",
+    "whitefish-mountain-resort": "20261209maps",
     "timberline-lodge-ski-area": "20261118tbl",
-    "powder-mountain-ski-resort": "20261118pdz5",
+    "powder-mountain-ski-resort": "20261209maps",
     "whitewater-ski-resort": "20261118wwrc",
     "purgatory-resort": "20261118pg180",
     "bridger-bowl": "20261118bbr",
@@ -1045,7 +1045,11 @@
     "bromont-montagne-d-experience": "20261127broz12",
     "aspen-highlands": "20261127ahl10cw",
     "loon-mountain-resort": "20261206lnplfix",
-    "hunter-mountain": "20261206hunterbe"
+    "hunter-mountain": "20261206hunterbe",
+    "lutsen-mountains": "20261209maps",
+    "sugarbush-resort": "20261209maps",
+    "mount-snow": "20261209maps",
+    "bear-mountain": "20261209maps"
   };
 
   function assetV(slug) {
@@ -1527,7 +1531,10 @@
       hill.slug === "bromont-montagne-d-experience" ||
       hill.slug === "aspen-highlands" ||
       hill.slug === "loon-mountain-resort" ||
-      hill.slug === "hunter-mountain"
+      hill.slug === "hunter-mountain" ||
+      hill.slug === "lutsen-mountains" ||
+      hill.slug === "mount-snow" ||
+      hill.slug === "bear-mountain"
     ) ? washV : ASSET_V;
     fetch(url.replace(".svg?v=" + washV, ".wash.svg?v=" + washFileV)).then(function (res) {
       if (!res.ok) throw new Error("wash");
@@ -4679,7 +4686,7 @@
   onIdle(function () { ensureBoundaries().catch(function () {}); });
 
 
-  fetch("hill-index.json?v=20261206mtpl35").then(function (res) {
+  fetch("hill-index.json?v=20261209maps").then(function (res) {
     if (!res.ok) throw new Error("index");
     return res.json();
   }).then(function (index) {

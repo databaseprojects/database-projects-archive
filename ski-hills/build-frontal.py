@@ -1281,12 +1281,20 @@ CAMERAS = {
     # (the 187.39 guess, flipped by orient()). 267.4 is 100° less, which
     # turns the bird's-eye drawing 100° clockwise. Plan view was turned
     # 180° separately (7.39 → 187.39) and is not locked to this (Nov 5).
+    # job 20261209maps: facing 267.4 -> 87.4 (180° counter-clockwise; 267.4+180).
+    # The US margin fit absorbs a frame_scale of 1/1.10 (it landed at 0.988
+    # of the turned sheet). post_scale 1/1.10 is applied after that fit, so
+    # the bird's-eye is 10% smaller than the turned sheet. Plan zoom is the
+    # hill-index window. Strokes stay 2.2 / 1.7.
     "bear-mountain": {
-        "facing": 267.4,
+        "facing": 87.4,
         "elevation": 15.0,
         "depth_scale": DEPTH_SCALE,
         "sun": {"elevation": SUN_ELEVATION, "intensity": SUN_INTENSITY, "ambient": SUN_AMBIENT},
         "ridge_fade": 0.10,
+        "post_scale": 1 / 1.10,
+        "run_width": 2.2,
+        "lift_width": 1.7,
     },
     # White Pass only. The automatic guess was 172.4 and orient() flipped
     # it, so the drawing faced 352.4. 62.4 was 70° further. 107.4 is
@@ -1319,8 +1327,14 @@ CAMERAS = {
         "facing": 212.5,
     },
     # Powder Mountain (Utah) only, not Lost Trail. Automatic 6.5; turned 180°.
+    # job 20261209maps: facing 186.5 -> 196.5 (10° counter-clockwise on screen);
+    # elevation 15.0 -> 25.0 (10° steeper, more top-down). Plan is unchanged.
+    # Strokes stay 2.2 / 1.7.
     "powder-mountain-ski-resort": {
-        "facing": 186.5,
+        "facing": 196.5,
+        "elevation": 25.0,
+        "run_width": 2.2,
+        "lift_width": 1.7,
     },
     "white-pass-ski-area": {
         "facing": 107.4,
@@ -1661,8 +1675,12 @@ CAMERAS = {
     # 40° less, which turns the drawing 40° clockwise on screen. No bird's-eye
     # zoom (frame_scale stays 1.0). Facing locked so a wider DEM_PAD cannot
     # nudge orient() (2026-11-05).
+    # job 20261209maps: facing 269.1 -> 294.1 (25° counter-clockwise on screen).
+    # Plan is a separate 15° clockwise turn. Strokes stay 2.2 / 1.7.
     "lutsen-mountains": {
-        "facing": 269.1,
+        "facing": 294.1,
+        "run_width": 2.2,
+        "lift_width": 1.7,
     },
     # Whitecap Mountain only. Automatic facing was 53.9 (orient() flipped
     # default 233.9 so the summit sat away from the viewer). 233.9 is 180°
@@ -1761,6 +1779,29 @@ CAMERAS = {
     "aspen-highlands": {"facing": 215.9},
     # job 20261127asmpad: facing None -> 199.21
     "aspen-mountain": {"facing": 199.21},
+    # Whitefish. The published automatic facing is 350.7 (edge margin 70
+    # reproduces the live runs). 12.7 is 22° further counter-clockwise.
+    # job 20261209maps: facing 350.7 -> 12.7. Plan is turned the same way.
+    # Strokes stay 2.2 / 1.7.
+    "whitefish-mountain-resort": {
+        "facing": 12.7,
+        "run_width": 2.2,
+        "lift_width": 1.7,
+    },
+    # Mount Snow. The published automatic facing is 249.0. Locked so the
+    # wider DEM cannot move it. post_scale 1/1.10 zooms the bird's-eye out
+    # 10% after the US margin fit (a frame_scale of 1/1.10 only reached
+    # 0.95 of the live sheet, because that sheet is already margin-fitted).
+    # job 20261209maps: post_scale 1.0 -> 1/1.10. Plan zoom is separate.
+    "mount-snow": {
+        "facing": 249.0,
+        "post_scale": 1 / 1.10,
+        "run_width": 2.2,
+        "lift_width": 1.7,
+    },
+    # job 20261206br30: facing None -> 191.5
+    # job 20261206brtilt: elevation 15.0 -> 25.0 (10° steeper, more top-down; facing stays 191.5)
+    "brighton-resort": {"facing": 191.5, "elevation": 25.0},
 }
 
 
@@ -1996,7 +2037,15 @@ DEM_PAD = {
     # clockwise. Wider sheet / rotated corners reach past the default 1.0
     # crop, so contours and the tree wash need the same widen used for
     # Mont-Sainte-Anne / Snowbird / Sasquatch (2026-11-05).
-    "lutsen-mountains": 1.8,
+    # job 20261209maps: 1.8 -> 2.6 after another 25° counter-clockwise
+    # bird's-eye turn and a 15° clockwise plan turn.
+    "lutsen-mountains": 2.6,
+    # job 20261209maps: plan and bird's-eye both turned 22° counter-clockwise.
+    "whitefish-mountain-resort": 2.6,
+    # job 20261209maps: plan zoomed out 10%. Bird's-eye is not re-rendered.
+    "sugarbush-resort": 1.8,
+    # job 20261209maps: plan and bird's-eye both zoomed out 10%.
+    "mount-snow": 2.6,
     # Angel Fire Resort (NM). Bird's-eye top-right and bottom-left corners
     # were past the default 1.0 crop, so contours and the tree wash stopped
     # short there. 1.8 reaches both corners (Lost Trail / Pajarito / Fernie).
@@ -2029,10 +2078,13 @@ DEM_PAD = {
     # contours and the tree wash need the same widen used for Murray Ridge
     # / Attitash / Stoneham.
     "mount-rose-ski-tahoe": 2.6,
-    # Bear Mountain (facing 267.4, 100° CW). Turned sheet corners reach past
-    # the default 1.0 crop, so contours and the tree wash need a wider DEM
-    # pad (same as Bear Valley / Attitash / Stoneham).
-    "bear-mountain": 2.6,
+    # Bear Mountain (Big Bear Lake, California). Was 2.6 after the 100° turn.
+    # job 20261209maps: 2.6 -> 4.0 so the 180° bird's-eye turn and the 10%
+    # zoom-out still reach the frame corners.
+    "bear-mountain": 4.0,
+    # job 20261209maps: bird's-eye turned 10° counter-clockwise and tilted
+    # 10° steeper. Plan is unchanged.
+    "powder-mountain-ski-resort": 1.8,
     # Camelback Mountain Resort (PA). Bird's-eye top edge trees were past the
     # default 1.0 DEM/WorldCover crop, so contours and the tree wash stopped
     # short there. 2.6 reaches the top of the frame (Attitash / Bear Valley /

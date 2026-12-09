@@ -891,6 +891,24 @@ PLAN_TURN_DEG = {
     "park-city-mountain-resort": 137.91,
     # job 20261123wp10ccw: 162.7 -> 152.7 (published plan 10° CCW; 162.7 was the unlisted published frame, 360° minus the 197.3° automatic facing; coordinates refit into the official 48/904 PLAN_TURN frame so plan trees line up)
     "winter-park-resort": 142.7,
+    # job 20261206br30: -161.720893 -> -191.72 (published plan 30° CCW; -161.720893 was the unlisted baked frame in usa/ut.json)
+    "brighton-resort": -191.72,
+    # job 20261206mtpl35: -319.03 -> -354.03 (published plan 35° CCW from the live 20261206mtpl180 frame)
+    "mont-tremblant-resort-station-mont-tremblant": -354.03,
+    # Lutsen. The published plan was the unlisted 50.81° frame (plan_turn
+    # reproduces the stored pixels). 65.81 is 15° further clockwise.
+    # Clockwise increases this angle. The 10% bounds zoom stays.
+    # job 20261209maps: 50.81 -> 65.81
+    "lutsen-mountains": 65.81,
+    # Whitefish. The published plan is north-up (angle 0). -22 is 22°
+    # counter-clockwise. Negative is counter-clockwise in this frame.
+    # job 20261209maps: 0.0 -> -22.0
+    "whitefish-mountain-resort": -22.0,
+    # Sugarbush. Records the published frame (105.94°). The pixels are
+    # already that turn; this entry lets a zoom rebuild sample the same
+    # ground. Not an additional rotation.
+    # job 20261209maps: published frame recorded, plan zoomed out 10%
+    "sugarbush-resort": 105.94,
 }
 
 PLAN_TURN_SCALE = {
@@ -980,6 +998,70 @@ def turned_px(fr, lon, lat):
     px = PLAN_ART_PAD + (rx - fr["rminx"]) / fr["rspan"] * PLAN_ART_SIZE
     py = PLAN_ART_PAD + (ry - fr["rminy"]) / fr["rspan"] * PLAN_ART_SIZE
     return px, py
+
+
+def plan_turn_to_px(slug, geom_data, deg=None, scale=None):
+    """Lon/lat to stored plan pixels for a PLAN_TURN_DEG hill.
+
+    ``deg`` and ``scale`` override the published dictionaries so a retarget
+    can project the old frame and the new one with the same function.
+    Returns None when the hill has no turn and no override.
+    """
+    if deg is None:
+        deg = PLAN_TURN_DEG.get(slug)
+    if deg is None or not geom_data or not _geom_run_points(geom_data):
+        return None
+    if scale is None:
+        scale = PLAN_TURN_SCALE.get(slug, 1.0)
+    fr = plan_turn_frames(geom_data, deg)
+    cx = PLAN_ART_PAD + PLAN_ART_SIZE / 2.0
+    cy = cx
+
+    def to_px(lon, lat, _fr=fr, _scale=scale, _cx=cx, _cy=cy):
+        px, py = turned_px(_fr, lon, lat)
+        if _scale != 1.0:
+            px = _cx + (px - _cx) * _scale
+            py = _cy + (py - _cy) * _scale
+        return px, py
+
+    return to_px
+
+
+def plan_retarget_map(geom_data, old_deg, new_deg, old_scale=1.0, new_scale=1.0):
+    """Similarity that carries stored pixels from one plan turn to another.
+
+    Both frames are the same geographic runs, so the map is one rotation,
+    scale and shift. Applying it keeps every stored vertex, including a
+    line the geom no longer matches point for point.
+    """
+    src_px = plan_turn_to_px("_retarget", geom_data, deg=old_deg, scale=old_scale)
+    dst_px = plan_turn_to_px("_retarget", geom_data, deg=new_deg, scale=new_scale)
+    src = []
+    dst = []
+    for feat in geom_data.get("runs") or []:
+        for line in feat.get("lines") or []:
+            for lon, lat in line:
+                src.append(src_px(lon, lat))
+                dst.append(dst_px(lon, lat))
+    if len(src) < 8:
+        raise RuntimeError("plan retarget needs run geometry")
+    S = np.asarray(src, dtype=np.float64)
+    D = np.asarray(dst, dtype=np.float64)
+    sc = S.mean(axis=0)
+    dc = D.mean(axis=0)
+    M, _, _, _ = np.linalg.lstsq(S - sc, D - dc, rcond=None)
+
+    def apply(px, py, _M=M, _sc=sc, _dc=dc):
+        v = np.array([px - _sc[0], py - _sc[1]], dtype=np.float64)
+        q = v @ _M + _dc
+        return float(q[0]), float(q[1])
+
+    return apply
+
+
+def format_plan_path(points):
+    """One-decimal viewBox path, the precision the catalogues store."""
+    return " ".join(f"{x:.1f},{y:.1f}" for x, y in points)
 
 
 def plan_pixel_unmap(slug, geom_data):
@@ -1103,9 +1185,12 @@ def ski_apache_plan_frame(hill, geom_data):
 
     return to_px, unmap
 
-# Plans whose stored lines are in a different order than the geom. The tree
-# wash uses the order-free solved frame below. Grouse Mountain, 20261120gro.
-PLAN_MATCHED_FRAME = {"grouse-mountain"}
+# Plans whose stored lines are in a different order than the geom, or whose
+# baked turn is not a 48/904 PLAN_TURN refit. The tree wash uses the
+# order-free solved frame below. Grouse Mountain, 20261120gro.
+# Mount Snow and Bear Mountain (Big Bear Lake) are recorded so a zoom
+# rebuild follows the baked pixels. Their angles are not changed here.
+PLAN_MATCHED_FRAME = {"grouse-mountain", "mount-snow", "bear-mountain"}
 
 
 def matched_plan_frame(hill, geom_data, tol=1.0):
@@ -2125,8 +2210,91 @@ def hard_edge_ready(slug):
     return True
 
 
-def _write_plan_bands(contour_path, dst_c_slug, tree_wash_d, bands):
+# Plan contours rebuilt from the cached DEM over the whole drawn window, for
+# hills whose zoomed-out plan runs past the stored lines. Value is the contour
+# interval in metres. Loon Mountain's stored lines are the 50 m levels of its
+# cached DEM; they stopped about 16 px outside the old frame, so the 10% zoom-out
+# (job 20261206lnz10) left the outer 22 card units without contours.
+PLAN_CONTOUR_STEP = {
+    "loon-mountain-resort": 50,
+    # job 20261209maps: plan turn or 10% zoom-out, same interval already published.
+    "lutsen-mountains": 20,
+    "whitefish-mountain-resort": 50,
+    "sugarbush-resort": 50,
+    "mount-snow": 20,
+    "bear-mountain": 20,
+}
+
+
+def plan_card_window(slug):
+    """Unshifted plan window the card and the lightbox draw, plus 25 units."""
+    rows = json.loads((REPO_ROOT / "hill-index.json").read_text()).get("hills") or []
+    bb = next((r.get("bounds") for r in rows if r.get("slug") == slug), None)
+    x0, y0, x1, y1 = -60.0, -160.0, 1060.0, 1000.0
+    if bb:
+        bx0, by0, bx1, by1 = bb
+        for lim in (1000.0, 880.0):
+            sc = min(920.0 / (bx1 - bx0), (lim - 80.0) / (by1 - by0))
+            ddx = 500.0 - (bx0 + bx1) / 2.0 * sc
+            ddy = 40.0 + (lim - 80.0) / 2.0 - (by0 + by1) / 2.0 * sc
+            x0 = min(x0, -ddx / sc - 25.0)
+            y0 = min(y0, -ddy / sc - 25.0)
+            x1 = max(x1, (1000.0 - ddx) / sc + 25.0)
+            y1 = max(y1, (lim - ddy) / sc + 25.0)
+    return x0, y0, x1, y1
+
+
+def rebuild_plan_contours(slug, to_px, dem_path, step):
+    """Contour lines of the cached DEM in stored plan pixels, clipped to the
+    drawn window. Same compact path format as the other contour files."""
+    import contourpy
+
+    x0, y0, x1, y1 = plan_card_window(slug)
+    with rasterio.open(dem_path) as ds:
+        arr = ds.read(1).astype(np.float64)
+        tf = ds.transform
+        nodata = ds.nodata
+    if nodata is not None:
+        arr = np.where(arr == nodata, np.nan, arr)
+    rows, cols = arr.shape
+    lon = tf.c + (np.arange(cols) + 0.5) * tf.a
+    lat = tf.f + (np.arange(rows) + 0.5) * tf.e
+    gen = contourpy.contour_generator(lon, lat, np.ma.masked_invalid(arr))
+    lo = math.ceil(float(np.nanmin(arr)) / step) * step
+    kept = []
+    for level in np.arange(lo, float(np.nanmax(arr)), step):
+        for line in gen.lines(float(level)):
+            cmd = []
+            last = None
+            for i, (lo_x, la_y) in enumerate(line):
+                px, py = to_px(lo_x, la_y)
+                if px < x0 or px > x1 or py < y0 or py > y1:
+                    if len(cmd) >= 2:
+                        enc = compact_points(cmd, close=False)
+                        if enc:
+                            kept.append(enc)
+                    cmd = []
+                    last = None
+                    continue
+                pair = (round(float(px), 1), round(float(py), 1))
+                end = i == len(line) - 1
+                if last is not None and not end and math.hypot(pair[0] - last[0], pair[1] - last[1]) < 0.4:
+                    continue
+                if last == pair:
+                    continue
+                cmd.append(pair)
+                last = pair
+            if len(cmd) >= 2:
+                enc = compact_points(cmd, close=False)
+                if enc:
+                    kept.append(enc)
+    return kept
+
+
+def _write_plan_bands(contour_path, dst_c_slug, tree_wash_d, bands, lines=None):
     src_c = json.loads(contour_path.read_text())
+    if lines is not None:
+        src_c["lines"] = lines
     src_c["lines"] = [
         compact_point_list(line) if isinstance(line, str) else line
         for line in (src_c.get("lines") or [])
@@ -2228,6 +2396,7 @@ def generate_overlay(slug):
             print("matched plan frame", slug, _info, flush=True)
         else:
             unmap = plan_pixel_unmap(slug, geom_raw)
+            _to_px = plan_turn_to_px(slug, geom_raw)
         tree_wash_d, _, _, bands = generate_plan_tree_wash(
             slug, hill, geom_raw, wc_path, conc_path, pixel_unmap=unmap
         )
