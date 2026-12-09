@@ -1069,7 +1069,7 @@
     "lutsen-mountains": "20261209maps",
     "sugarbush-resort": "20261209maps",
     "mount-snow": "20261209maps",
-    "bear-mountain": "20261209maps"
+    "big-bear-ski-resort": "20261209bbpa"
   };
 
   function assetV(slug) {
@@ -1554,7 +1554,7 @@
       hill.slug === "hunter-mountain" ||
       hill.slug === "lutsen-mountains" ||
       hill.slug === "mount-snow" ||
-      hill.slug === "bear-mountain"
+      hill.slug === "big-bear-ski-resort"
     ) ? washV : ASSET_V;
     fetch(url.replace(".svg?v=" + washV, ".wash.svg?v=" + washFileV)).then(function (res) {
       if (!res.ok) throw new Error("wash");
@@ -4706,7 +4706,7 @@
   onIdle(function () { ensureBoundaries().catch(function () {}); });
 
 
-  fetch("hill-index.json?v=20261209maps").then(function (res) {
+  fetch("hill-index.json?v=20261209bbpa").then(function (res) {
     if (!res.ok) throw new Error("index");
     return res.json();
   }).then(function (index) {
