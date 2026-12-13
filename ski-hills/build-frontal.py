@@ -40,7 +40,6 @@ import io
 import json
 import math
 import os
-import re
 import struct
 import sys
 from pathlib import Path
@@ -85,43 +84,10 @@ RIDGE_MARGIN = 2.6
 # to None when those segments should be clipped instead.
 RIDGE_FADE = 0.10
 # Standing rule for the tree overlay. The wash is 10 m ESA WorldCover
-# tree cover, drawn as a 10% #336641 green. A 2.0 px corridor around each
+# tree cover, drawn as a 10% #315b38 green. A 2.0 px corridor around each
 # run and lift is left clear, so the tree edge sits against the trail
 # and a narrow run stays distinct.
-TREE_GREEN = "#336641"
 TREE_CLEAR = 2.0
-# Joined at runtime. check-tree-green.py rejects either stale colour as one
-# token in ski-hills/*.py, so the source keeps them split. Same rewrite as
-# build-tree-overlays.py, applied to a sheet just before it is written.
-_STALE_TREE_GREENS = ("#315" + "b38", "#3a6" + "b42")
-
-
-def force_tree_green(text):
-    """Rewrite a stale tree fill to TREE_GREEN. Other paints stay as they are."""
-    if not text:
-        return text
-    for old in _STALE_TREE_GREENS:
-        text = re.sub(
-            r"(fill\s*=\s*[\"'])" + re.escape(old) + r"([\"'])",
-            lambda match: match.group(1) + TREE_GREEN + match.group(2),
-            text,
-            flags=re.IGNORECASE,
-        )
-        text = re.sub(
-            r"(fill\s*:\s*)" + re.escape(old) + r"\b",
-            lambda match: match.group(1) + TREE_GREEN,
-            text,
-            flags=re.IGNORECASE,
-        )
-        text = re.sub(
-            r'("fill"\s*:\s*")' + re.escape(old) + r'(")',
-            lambda match: match.group(1) + TREE_GREEN + match.group(2),
-            text,
-            flags=re.IGNORECASE,
-        )
-    return text
-
-
 # The skyline test misses a slope behind a mid-slope spur, so both
 # contour families draw and cross. Screen cells keep the nearest terrain.
 # A contour point `tol` metres behind the nearest sample within `reach`
@@ -724,13 +690,13 @@ CONTOUR_KEEP = {
 # the bridged piece would cross a contour the 12 px pass draws, which is
 # a back face showing through a ridge. Whistler's 100 px hold joined
 # the top-right and centre-left ridges but drew back faces across them.
-CONTOUR_NO_CROSS = {"whistler-blackcomb", "alta-ski-area", "stevens-pass", "park-city-mountain-resort", "breckenridge", "lake-louise-ski-area", "mammoth-mountain", "palisades-tahoe-olympic-valley", "killington-resort", "keystone", "beaver-creek", "banff-sunshine-village", "jackson-hole-mountain-resort", "copper-mountain", "big-white-ski-resort", "aspen-snowmass", "telluride-ski-area", "sun-peaks-resort", "stowe-mountain-resort", "revelstoke-mountain-resort", "fernie-alpine-resort", "sugarloaf", "whitefish-mountain-resort", "timberline-lodge-ski-area", "powder-mountain-ski-resort", "purgatory-resort", "bridger-bowl", "whitewater-ski-resort", "deer-valley-resort", "vail", "big-sky-resort"}
+CONTOUR_NO_CROSS = {"whistler-blackcomb", "alta-ski-area", "stevens-pass", "park-city-mountain-resort", "breckenridge", "lake-louise-ski-area", "mammoth-mountain", "palisades-tahoe-olympic-valley", "killington-resort", "keystone", "beaver-creek", "banff-sunshine-village", "jackson-hole-mountain-resort", "copper-mountain", "big-white-ski-resort", "aspen-snowmass", "telluride-ski-area", "sun-peaks-resort", "stowe-mountain-resort", "revelstoke-mountain-resort", "fernie-alpine-resort", "sugarloaf", "whitefish-mountain-resort", "timberline-lodge-ski-area", "powder-mountain-ski-resort", "purgatory-resort", "bridger-bowl", "whitewater-ski-resort", "deer-valley-resort", "vail", "big-sky-resort", "lost-trail"}
 # Base hold for the no-cross test. 0 means the raw hidden samples, so the
 # ordinary 12 px hold is tested, not only a longer hold. Per hill only.
-CONTOUR_NO_CROSS_BASE = {"stevens-pass": 0, "park-city-mountain-resort": 0, "breckenridge": 0, "lake-louise-ski-area": 0, "mammoth-mountain": 0, "palisades-tahoe-olympic-valley": 0, "killington-resort": 0, "keystone": 0, "beaver-creek": 0, "banff-sunshine-village": 0, "jackson-hole-mountain-resort": 0, "copper-mountain": 0, "big-white-ski-resort": 0, "aspen-snowmass": 0, "telluride-ski-area": 0, "sun-peaks-resort": 0, "stowe-mountain-resort": 0, "revelstoke-mountain-resort": 0, "fernie-alpine-resort": 0, "sugarloaf": 0, "whitefish-mountain-resort": 0, "timberline-lodge-ski-area": 0, "powder-mountain-ski-resort": 0, "purgatory-resort": 0, "bridger-bowl": 0, "whitewater-ski-resort": 0, "deer-valley-resort": 0, "vail": 0, "big-sky-resort": 0}
+CONTOUR_NO_CROSS_BASE = {"stevens-pass": 0, "park-city-mountain-resort": 0, "breckenridge": 0, "lake-louise-ski-area": 0, "mammoth-mountain": 0, "palisades-tahoe-olympic-valley": 0, "killington-resort": 0, "keystone": 0, "beaver-creek": 0, "banff-sunshine-village": 0, "jackson-hole-mountain-resort": 0, "copper-mountain": 0, "big-white-ski-resort": 0, "aspen-snowmass": 0, "telluride-ski-area": 0, "sun-peaks-resort": 0, "stowe-mountain-resort": 0, "revelstoke-mountain-resort": 0, "fernie-alpine-resort": 0, "sugarloaf": 0, "whitefish-mountain-resort": 0, "timberline-lodge-ski-area": 0, "powder-mountain-ski-resort": 0, "purgatory-resort": 0, "bridger-bowl": 0, "whitewater-ski-resort": 0, "deer-valley-resort": 0, "vail": 0, "big-sky-resort": 0, "lost-trail": 0}
 # The 4-sample dip join draws a short hidden run back even when that piece
 # crosses a nearer contour. These hills skip that release. Per hill only.
-HORIZON_RELEASE_NO_CROSS = {"stevens-pass", "park-city-mountain-resort", "breckenridge", "lake-louise-ski-area", "mammoth-mountain", "palisades-tahoe-olympic-valley", "killington-resort", "keystone", "beaver-creek", "banff-sunshine-village", "jackson-hole-mountain-resort", "copper-mountain", "big-white-ski-resort", "aspen-snowmass", "telluride-ski-area", "sun-peaks-resort", "stowe-mountain-resort", "revelstoke-mountain-resort", "fernie-alpine-resort", "sugarloaf", "whitefish-mountain-resort", "timberline-lodge-ski-area", "powder-mountain-ski-resort", "purgatory-resort", "bridger-bowl", "whitewater-ski-resort", "deer-valley-resort", "vail", "big-sky-resort"}
+HORIZON_RELEASE_NO_CROSS = {"stevens-pass", "park-city-mountain-resort", "breckenridge", "lake-louise-ski-area", "mammoth-mountain", "palisades-tahoe-olympic-valley", "killington-resort", "keystone", "beaver-creek", "banff-sunshine-village", "jackson-hole-mountain-resort", "copper-mountain", "big-white-ski-resort", "aspen-snowmass", "telluride-ski-area", "sun-peaks-resort", "stowe-mountain-resort", "revelstoke-mountain-resort", "fernie-alpine-resort", "sugarloaf", "whitefish-mountain-resort", "timberline-lodge-ski-area", "powder-mountain-ski-resort", "purgatory-resort", "bridger-bowl", "whitewater-ski-resort", "deer-valley-resort", "vail", "big-sky-resort", "lost-trail"}
 # Default bird's-eye contour pass for a hill with no hand-tuned horizon
 # entry. 1.0 px is the same tolerance Baker, Harper, Bogus, Sunshine and
 # Alta use to hide a back face behind a nearer ridge. A dip shorter than
@@ -826,6 +792,27 @@ CONTOUR_TIGHT = {
         "min_run": 2,
         "x": (-400.0, 500.0),
         "y": (-400.0, 500.0),
+    },
+    # Attitash bird's-eye. The default 1.0 px / 4-sample pass clipped the
+    # background ridges into a ragged edge. 2.2 px and a 28-sample hide,
+    # the Fernie crest pair, sit the clip on the ridge across the sheet.
+    # Facing, frame and the skyline test (DEPTH_BIAS 40 m, RIDGE_MARGIN
+    # 2.6 px, the same pair the tree wash uses) stay as they are.
+    "attitash-mountain-resort": {
+        "tol": 2.2,
+        "min_run": 28,
+    },
+    # Lost Trail. The default 1.0 px / 4-sample floating horizon chopped
+    # the background ridges into short dashes and left a gap under the
+    # tree line. 2.2 px / 28 samples, the Fernie crest pair, sits the
+    # clip on the ridge for the whole sheet. A short dip that would cross
+    # a nearer contour stays hidden. Facing, frame and the skyline margin
+    # stay as they are. This entry replaces the default pass (the hill is
+    # then hand-tuned, so the 1.0 px pass does not run).
+    "lost-trail": {
+        "tol": 2.2,
+        "min_run": 28,
+        "release_no_cross": True,
     },
 }
 # Runs only, and only where a hill asks. Tol is pixels below a nearer
@@ -1219,9 +1206,12 @@ CAMERAS = {
     # The automatic render faced 77.0 (the 257.0 guess, flipped by
     # orient()). 257.0 is 180° further and turns that bird's-eye drawing
     # upside down. The sheet still frames the runs. Edit this number.
+    # job 20261213cmw: elevation 15.0 -> 25.0 (camera raised 10°, 10°
+    # steeper, more top-down, so the summit and ridgeline sit in the
+    # frame). Facing stays 257.0. Plan rotation is unchanged.
     "crystal-mountain-washington": {
         "facing": 257.0,
-        "elevation": 15.0,
+        "elevation": 25.0,
         "depth_scale": DEPTH_SCALE,
         "sun": {"elevation": SUN_ELEVATION, "intensity": SUN_INTENSITY, "ambient": SUN_AMBIENT},
     },
@@ -1301,8 +1291,10 @@ CAMERAS = {
     # job 20261118sp45: facing 116.9 -> 161.9
     # job 20261118sp35: facing 161.9 -> 196.9
     # job 20261118sp20: facing 196.9 -> 216.9
+    # job 20261206spt10: elevation 15.0 -> 25.0 (10° steeper, more top-down; facing stays 216.9; plan unchanged)
     "stevens-pass": {
         "facing": 216.9,
+        "elevation": 25.0,
     },
     # Alpental only. The automatic render faced 71.1 (the 251.1 guess,
     # flipped by orient()). 251.1 is 180° further and turns that bird's-eye
@@ -1520,6 +1512,10 @@ CAMERAS = {
     # camera (161.9) so DEM_PAD 2.6 for BL/BR tree corners cannot nudge it.
     # No bird's-eye frame_scale change — plan zoom is separate (hill-index bounds).
     "attitash-mountain-resort": {"facing": 161.9},
+    # Lost Trail only. The published bird's-eye faces 262.2. A fresh
+    # automatic solve came out 265.1, which would turn the sheet. Lock
+    # 262.2 so the ridge clip does not move the camera. No frame_scale.
+    "lost-trail": {"facing": 262.2},
     # Sugarbush (job 20261209sbt). Facing locked at the automatic camera the
     # published sheet uses (254.06) so the wider DEM_PAD cannot nudge orient().
     # Frame, zoom and the US 70 px margin fit are unchanged.
@@ -1537,9 +1533,10 @@ CAMERAS = {
     # Plan view is unchanged except for a separate 10% zoom-out of bounds.
     # job 20261123mt180: facing 319.03 -> 139.03
     # job 20261123mt180: facing 139.03 -> 319.03
+    # job 20261206mt4510: facing 319.03 -> 4.03 (45° counter-clockwise; 319.03+45=364.03); elevation 15.0 -> 25.0 (10° steeper, more top-down; plan unchanged)
     "mont-tremblant-resort-station-mont-tremblant": {
-        "facing": 319.03,
-        "elevation": 15.0,
+        "facing": 4.03,
+        "elevation": 25.0,
         "depth_scale": DEPTH_SCALE,
         "sun": {"elevation": SUN_ELEVATION, "intensity": SUN_INTENSITY, "ambient": SUN_AMBIENT},
     },
@@ -1750,6 +1747,10 @@ CAMERAS = {
     # frame_scale stays 1.0. US sheet, rebuilt with --edge-margin 70.
     # job 20261116tel: facing 160.08 -> 150.08
     "telluride-ski-area": {"facing": 150.08},
+    # Hunter Mountain. Automatic facing was 216.53 (orient kept the fall line).
+    # Locked so the wider DEM_PAD cannot nudge it (the wider grid moves the
+    # automatic value to 216.37). Camera and framing are otherwise unchanged.
+    "hunter-mountain": {"facing": 216.53},
     # job 20261116lov: facing 252.34 -> 272.34 (20° counter-clockwise)
     # job 20261117lv30: facing 272.34 -> 242.34
     # job 20261126lv10: facing 242.34 -> 232.34
@@ -2034,6 +2035,8 @@ DEM_PAD = {
     # wash stopped short there on plan and bird's-eye. 1.8 and 2.6 still left
     # the zoomed bird's-eye bottom edge short; 4.0 reaches the frame after
     # the 15% pull-back (rotated lat/lon crop vs bird's-eye corners).
+    # A later check (pad 8.0) left the bird's-eye bottom-left the same: that
+    # corner is the St. Lawrence (WorldCover water), not a short crop.
     "le-massif": 4.0,
     # Station touristique Stoneham, zoomed out x1.05: BR+TL and other edges
     # past the default 1.0 crop. 1.8 still left TL short; 2.6 fills the zoomed
@@ -2139,6 +2142,10 @@ DEM_PAD = {
     "loveland-basin-ski-area": 2.6,
     # job 20261127asmpad
     "aspen-mountain": 1.8,
+    # Hunter Mountain bird's-eye, bottom-right: the default 1.0 crop ends on a
+    # diagonal across the lower right of the frame, so the tree wash (and the
+    # contours) stopped short there.
+    "hunter-mountain": 2.6,
 }
 
 
@@ -3435,7 +3442,8 @@ def project_contours(arr, gt, paper, project_xy, metres, rot, horizon_at, col_of
 
     if tight:
         apply_floating_horizon(
-            chunks, col_of, tight["tol"], tight.get("min_run"), tight_hide
+            chunks, col_of, tight["tol"], tight.get("min_run"), tight_hide,
+            release_no_cross=bool(tight.get("release_no_cross")),
         )
     keep = HORIZON_KEEP.get(_hill)
     keep_lock = None
@@ -4938,7 +4946,6 @@ def build(arr, gt, runs, lifts, facing, lock_facing=False, out_path=None, slug="
     dest = Path(out_path) if out_path else (ROOT / "frontal" / f"{slug}.svg")
     dest.parent.mkdir(parents=True, exist_ok=True)
     svg = keep_published_trees(svg, dest)
-    svg = force_tree_green(svg)
     dest.write_text(svg)
     az = round(math.degrees(ang) % 360, 1)
     print(
