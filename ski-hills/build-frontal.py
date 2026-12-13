@@ -2196,6 +2196,13 @@ DEM_PAD = {
     # diagonal across the lower right of the frame, so the tree wash (and the
     # contours) stopped short there.
     "hunter-mountain": 2.6,
+    # Crystal Mountain, Washington. The bird's-eye tree canvas used to stop
+    # near paper y=-20. Above that, the default 1.0 crop's west edge is the
+    # top-right of the sheet: forest exists in the data but the raster ends,
+    # so a taller wash was bare from about x=960 out to the frame. 2.6 brings
+    # the elevation, forest map and canopy past paper y=-65. Facing and the
+    # 25° camera stay locked. Plan view is unchanged.
+    "crystal-mountain-washington": 2.6,
 }
 
 
