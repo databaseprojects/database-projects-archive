@@ -1066,7 +1066,7 @@
     "northstar-at-tahoe-resort": "20261126nsz10",
     "bromont-montagne-d-experience": "20261127broz12",
     "aspen-highlands": "20261127ahl10cw",
-    "loon-mountain-resort": "20261206lnplfix",
+    "loon-mountain-resort": "20261206lntg",
     "hunter-mountain": "20261206hunterbe",
     "lutsen-mountains": "20261209maps",
     "sugarbush-resort": "20261209sbt",
@@ -1075,7 +1075,8 @@
     "gore-mountain": "20261213gore40",
     "boyne-mountain": "20261213bmst",
     "le-massif": "20261213lm",
-    "attitash-mountain-resort": "20261213ati"
+    "attitash-mountain-resort": "20261213ati",
+    "bear-valley": "20261213bvs"
   };
 
   // Gore Mountain's plan sheet (job 20261213gore40) was turned 40 degrees clockwise.
@@ -1575,7 +1576,8 @@
       hill.slug === "sugarbush-resort" ||
       hill.slug === "gore-mountain" ||
       hill.slug === "boyne-mountain" ||
-      hill.slug === "attitash-mountain-resort"
+      hill.slug === "attitash-mountain-resort" ||
+      hill.slug === "bear-valley"
     ) ? washV : ASSET_V;
     fetch(url.replace(".svg?v=" + washV, ".wash.svg?v=" + washFileV)).then(function (res) {
       if (!res.ok) throw new Error("wash");
