@@ -122,6 +122,12 @@ ZBUF_TOL = {
     # base), stacking into dark bands. Contours only; runs, lifts, camera
     # and frame are unchanged. Not the cancelled ridge clip.
     "snowbird": 12.0,
+    # Attitash peaks. The run-window skyline leaves both faces of the
+    # summits, so farther contours still draw through the peak cutouts.
+    # 12 m, the Sunlight / Snowbird tolerance, hides a contour that sits
+    # behind the nearer face at the same pixel. Runs, lifts and the
+    # camera stay as published. The tree wash is not rebuilt.
+    "attitash-mountain-resort": 12.0,
 }
 ZBUF_N = 2000
 # Each hill has its own tolerance, in pixels. The skyline test leaves
@@ -278,6 +284,14 @@ FLOATING_HORIZON = {
     "vail": 1.0,
     # ridge clip (Stevens Pass no-cross tests), job 20261122bsrc
     "big-sky-resort": 1.0,
+    # Attitash peaks. The sheet-wide 2.2 px / 28-sample crest pass (#797)
+    # redrew the far face across the summits, so contour lines still ran
+    # over the peak cutouts. 1.0 px with the no-cross tests below cuts a
+    # farther contour where a nearer peak crest passes in front of it.
+    # A dip shorter than 4 samples stays drawn unless that piece would
+    # cross a nearer contour. Facing 161.9, the frame, runs and lifts
+    # stay as they are. The skyline test is unchanged (40 m, 2.6 px).
+    "attitash-mountain-resort": 1.0,
 }
 # Consecutive contour samples. A floating-horizon dip shorter than this
 # stays drawn, so a gentle slope does not break into dashes. A longer run
@@ -378,6 +392,10 @@ HORIZON_MIN_RUN = {
     "vail": 4,
     # ridge clip (Stevens Pass no-cross tests), job 20261122bsrc
     "big-sky-resort": 4,
+    # Attitash peaks. Same 4-sample join as the 1 px pass. A short dip
+    # stays hidden when it would cross a nearer contour
+    # (HORIZON_RELEASE_NO_CROSS), so the summit cutout is not drawn back.
+    "attitash-mountain-resort": 4,
 }
 # Screen bands where the floating horizon may hide a sample. y grows
 # downward, x grows to the right. A sample outside the band stays drawn
@@ -690,13 +708,13 @@ CONTOUR_KEEP = {
 # the bridged piece would cross a contour the 12 px pass draws, which is
 # a back face showing through a ridge. Whistler's 100 px hold joined
 # the top-right and centre-left ridges but drew back faces across them.
-CONTOUR_NO_CROSS = {"whistler-blackcomb", "alta-ski-area", "stevens-pass", "park-city-mountain-resort", "breckenridge", "lake-louise-ski-area", "mammoth-mountain", "palisades-tahoe-olympic-valley", "killington-resort", "keystone", "beaver-creek", "banff-sunshine-village", "jackson-hole-mountain-resort", "copper-mountain", "big-white-ski-resort", "aspen-snowmass", "telluride-ski-area", "sun-peaks-resort", "stowe-mountain-resort", "revelstoke-mountain-resort", "fernie-alpine-resort", "sugarloaf", "whitefish-mountain-resort", "timberline-lodge-ski-area", "powder-mountain-ski-resort", "purgatory-resort", "bridger-bowl", "whitewater-ski-resort", "deer-valley-resort", "vail", "big-sky-resort", "lost-trail", "mission-ridge-2", "solitude-mountain-resort"}
+CONTOUR_NO_CROSS = {"whistler-blackcomb", "alta-ski-area", "stevens-pass", "park-city-mountain-resort", "breckenridge", "lake-louise-ski-area", "mammoth-mountain", "palisades-tahoe-olympic-valley", "killington-resort", "keystone", "beaver-creek", "banff-sunshine-village", "jackson-hole-mountain-resort", "copper-mountain", "big-white-ski-resort", "aspen-snowmass", "telluride-ski-area", "sun-peaks-resort", "stowe-mountain-resort", "revelstoke-mountain-resort", "fernie-alpine-resort", "sugarloaf", "whitefish-mountain-resort", "timberline-lodge-ski-area", "powder-mountain-ski-resort", "purgatory-resort", "bridger-bowl", "whitewater-ski-resort", "deer-valley-resort", "vail", "big-sky-resort", "lost-trail", "mission-ridge-2", "attitash-mountain-resort", "solitude-mountain-resort"}
 # Base hold for the no-cross test. 0 means the raw hidden samples, so the
 # ordinary 12 px hold is tested, not only a longer hold. Per hill only.
-CONTOUR_NO_CROSS_BASE = {"stevens-pass": 0, "park-city-mountain-resort": 0, "breckenridge": 0, "lake-louise-ski-area": 0, "mammoth-mountain": 0, "palisades-tahoe-olympic-valley": 0, "killington-resort": 0, "keystone": 0, "beaver-creek": 0, "banff-sunshine-village": 0, "jackson-hole-mountain-resort": 0, "copper-mountain": 0, "big-white-ski-resort": 0, "aspen-snowmass": 0, "telluride-ski-area": 0, "sun-peaks-resort": 0, "stowe-mountain-resort": 0, "revelstoke-mountain-resort": 0, "fernie-alpine-resort": 0, "sugarloaf": 0, "whitefish-mountain-resort": 0, "timberline-lodge-ski-area": 0, "powder-mountain-ski-resort": 0, "purgatory-resort": 0, "bridger-bowl": 0, "whitewater-ski-resort": 0, "deer-valley-resort": 0, "vail": 0, "big-sky-resort": 0, "lost-trail": 0, "mission-ridge-2": 0, "solitude-mountain-resort": 0}
+CONTOUR_NO_CROSS_BASE = {"stevens-pass": 0, "park-city-mountain-resort": 0, "breckenridge": 0, "lake-louise-ski-area": 0, "mammoth-mountain": 0, "palisades-tahoe-olympic-valley": 0, "killington-resort": 0, "keystone": 0, "beaver-creek": 0, "banff-sunshine-village": 0, "jackson-hole-mountain-resort": 0, "copper-mountain": 0, "big-white-ski-resort": 0, "aspen-snowmass": 0, "telluride-ski-area": 0, "sun-peaks-resort": 0, "stowe-mountain-resort": 0, "revelstoke-mountain-resort": 0, "fernie-alpine-resort": 0, "sugarloaf": 0, "whitefish-mountain-resort": 0, "timberline-lodge-ski-area": 0, "powder-mountain-ski-resort": 0, "purgatory-resort": 0, "bridger-bowl": 0, "whitewater-ski-resort": 0, "deer-valley-resort": 0, "vail": 0, "big-sky-resort": 0, "lost-trail": 0, "mission-ridge-2": 0, "attitash-mountain-resort": 0, "solitude-mountain-resort": 0}
 # The 4-sample dip join draws a short hidden run back even when that piece
 # crosses a nearer contour. These hills skip that release. Per hill only.
-HORIZON_RELEASE_NO_CROSS = {"stevens-pass", "park-city-mountain-resort", "breckenridge", "lake-louise-ski-area", "mammoth-mountain", "palisades-tahoe-olympic-valley", "killington-resort", "keystone", "beaver-creek", "banff-sunshine-village", "jackson-hole-mountain-resort", "copper-mountain", "big-white-ski-resort", "aspen-snowmass", "telluride-ski-area", "sun-peaks-resort", "stowe-mountain-resort", "revelstoke-mountain-resort", "fernie-alpine-resort", "sugarloaf", "whitefish-mountain-resort", "timberline-lodge-ski-area", "powder-mountain-ski-resort", "purgatory-resort", "bridger-bowl", "whitewater-ski-resort", "deer-valley-resort", "vail", "big-sky-resort", "lost-trail", "mission-ridge-2", "solitude-mountain-resort"}
+HORIZON_RELEASE_NO_CROSS = {"stevens-pass", "park-city-mountain-resort", "breckenridge", "lake-louise-ski-area", "mammoth-mountain", "palisades-tahoe-olympic-valley", "killington-resort", "keystone", "beaver-creek", "banff-sunshine-village", "jackson-hole-mountain-resort", "copper-mountain", "big-white-ski-resort", "aspen-snowmass", "telluride-ski-area", "sun-peaks-resort", "stowe-mountain-resort", "revelstoke-mountain-resort", "fernie-alpine-resort", "sugarloaf", "whitefish-mountain-resort", "timberline-lodge-ski-area", "powder-mountain-ski-resort", "purgatory-resort", "bridger-bowl", "whitewater-ski-resort", "deer-valley-resort", "vail", "big-sky-resort", "lost-trail", "mission-ridge-2", "attitash-mountain-resort", "solitude-mountain-resort"}
 # Default bird's-eye contour pass for a hill with no hand-tuned horizon
 # entry. 1.0 px is the same tolerance Baker, Harper, Bogus, Sunshine and
 # Alta use to hide a back face behind a nearer ridge. A dip shorter than
@@ -792,15 +810,6 @@ CONTOUR_TIGHT = {
         "min_run": 2,
         "x": (-400.0, 500.0),
         "y": (-400.0, 500.0),
-    },
-    # Attitash bird's-eye. The default 1.0 px / 4-sample pass clipped the
-    # background ridges into a ragged edge. 2.2 px and a 28-sample hide,
-    # the Fernie crest pair, sit the clip on the ridge across the sheet.
-    # Facing, frame and the skyline test (DEPTH_BIAS 40 m, RIDGE_MARGIN
-    # 2.6 px, the same pair the tree wash uses) stay as they are.
-    "attitash-mountain-resort": {
-        "tol": 2.2,
-        "min_run": 28,
     },
     # Lost Trail. The default 1.0 px / 4-sample floating horizon chopped
     # the background ridges into short dashes and left a gap under the
