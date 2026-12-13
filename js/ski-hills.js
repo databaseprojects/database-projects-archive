@@ -1093,7 +1093,8 @@
     "montana-snowbowl": "20261213msbrot30",
     "mission-ridge-2": "20261213mr2seam",
     "mont-sainte-anne": "20261213msaplanfix",
-    "smugglers-notch-resort": "20261213snr"
+    "smugglers-notch-resort": "20261213snr",
+    "jay-peak-resort": "20261213jayplanfix"
   };
 
   // Gore Mountain's plan sheet (job 20261213gore40) was turned 40 degrees clockwise.
@@ -1144,6 +1145,11 @@
     // baked plan frame. Coverage still reaches the 16x16 frame edges. The
     // contour file and the bird's-eye sheet stay on their earlier keys.
     if (id === "mont-sainte-anne") return "mont-sainte-anne-20261213msaplanfix";
+    // Jay Peak's plan wash (job 20261213jayplanfix) is sampled in the baked
+    // plan frame. The contour file and the bird's-eye sheet stay on their
+    // earlier keys. Band opacities stay 0.05/0.07/0.09/0.12 and the fill
+    // stays #336641.
+    if (id === "jay-peak-resort") return "jay-peak-resort-20261213jayplanfix";
     return contourKey(id);
   }
 
