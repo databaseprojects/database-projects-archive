@@ -225,7 +225,7 @@
     md: "20261105g50",
     me: "20261105g50",
     mi: "20261105g50",
-    mt: "20261209maps",
+    mt: "20261213msbw30",
     nh: "20261105g50",
     nj: "20261105g50",
     nm: "20261116t65",
@@ -258,7 +258,7 @@
   US_STATES.forEach(function (id) {
     catalogs["us-" + id] = {
       file: "usa/" + id + ".json?v=" + (US_FILE_VERSION[id] || "20261105g50"),
-      index: R2_BASE + "contours/usa-index.json?v=20261213sat20",
+      index: R2_BASE + "contours/usa-index.json?v=20261213msbw30",
       label: US_STATE_NAMES[id]
     };
   });
@@ -1079,6 +1079,7 @@
     "lost-trail": "20261213ltr",
     "bear-valley": "20261213bvs",
     "crystal-mountain-washington": "20261213cmw",
+    "montana-snowbowl": "20261213msbw30",
     "mont-sainte-anne": "20261213msatilt"
   };
 
@@ -1087,9 +1088,12 @@
   // stay as they were and the switch happens with this file.
   // Crystal Mountain, Washington (job 20261213cmw): plan tree wash and bird's-eye
   // sheet sit under new keys for the same reason.
+  // Montana Snowbowl's plan sheet (job 20261213msbw30) was turned 30 degrees clockwise.
+  // Its contours sit under a new R2 key. Its tree wash is the published sheet.
   var CONTOUR_KEY = {
     "gore-mountain": "gore-mountain-20261213gore40",
-    "crystal-mountain-washington": "crystal-mountain-washington-20261213cmw"
+    "crystal-mountain-washington": "crystal-mountain-washington-20261213cmw",
+    "montana-snowbowl": "montana-snowbowl-20261213msbw30"
   };
 
   // Mont-Sainte-Anne's bird's-eye sheet (job 20261213msatilt) was tilted 10
@@ -1103,6 +1107,11 @@
 
   function contourKey(id) {
     return CONTOUR_KEY[id] || id;
+  }
+
+  function washKey(id) {
+    if (id === "montana-snowbowl") return id;
+    return contourKey(id);
   }
 
   function assetV(slug) {
@@ -1509,7 +1518,7 @@
       else if (!card._washJsonLoading) {
         card._washJsonLoading = true;
         begin();
-        fetch(R2_BASE + "contours/" + contourKey(card.id) + ".wash.json?v=" + assetV(card.id)).then(function (res) {
+        fetch(R2_BASE + "contours/" + washKey(card.id) + ".wash.json?v=" + assetV(card.id)).then(function (res) {
           if (!res.ok) throw new Error("wash");
           return res.json();
         }).then(function (data) {
@@ -1594,7 +1603,8 @@
       hill.slug === "attitash-mountain-resort" ||
       hill.slug === "lost-trail" ||
       hill.slug === "bear-valley" ||
-      hill.slug === "crystal-mountain-washington"
+      hill.slug === "crystal-mountain-washington" ||
+      hill.slug === "montana-snowbowl"
     ) ? washV : ASSET_V;
     var washUrl = url.replace(".svg?v=" + washV, ".wash.svg?v=" + washFileV);
     // Mont-Sainte-Anne's sheet moved to a new key. Its tree wash did not.
@@ -4754,7 +4764,7 @@
   onIdle(function () { ensureBoundaries().catch(function () {}); });
 
 
-  fetch("hill-index.json?v=20261213sat20").then(function (res) {
+  fetch("hill-index.json?v=20261213msbw30").then(function (res) {
     if (!res.ok) throw new Error("index");
     return res.json();
   }).then(function (index) {
