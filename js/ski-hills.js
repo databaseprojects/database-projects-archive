@@ -1078,7 +1078,7 @@
     "attitash-mountain-resort": "20261213atx",
     "lost-trail": "20261213ltse",
     "bear-valley": "20261213bvr",
-    "crystal-mountain-washington": "20261213cmw",
+    "crystal-mountain-washington": "20261213cmwtop",
     "solitude-mountain-resort": "20261213solr",
     "montana-snowbowl": "20261213msbseam",
     "mission-ridge-2": "20261213mr2seam",
@@ -1089,7 +1089,8 @@
   // Its contour and tree-wash files sit under new R2 keys, so the older objects
   // stay as they were and the switch happens with this file.
   // Crystal Mountain, Washington (job 20261213cmw): plan tree wash and bird's-eye
-  // sheet sit under new keys for the same reason.
+  // sheet sit under new keys for the same reason. The bird's-eye wash was
+  // extended above the old canvas edge (job 20261213cmwtop); the plan key stays.
   // Montana Snowbowl's plan sheet (job 20261213msbw30) was turned 30 degrees clockwise.
   // Contours sit under that job's key. The published tree wash was moved with the
   // same turn (job 20261213msbw30b) and sits under its own key.
@@ -1104,7 +1105,7 @@
   // the older objects stay as they were. The wash is the same forest data
   // projected in that camera, with the published band opacities.
   var FRONTAL_KEY = {
-    "crystal-mountain-washington": "crystal-mountain-washington-20261213cmw",
+    "crystal-mountain-washington": "crystal-mountain-washington-20261213cmwtop",
     "mont-sainte-anne": "mont-sainte-anne-20261213msatilt"
   };
 

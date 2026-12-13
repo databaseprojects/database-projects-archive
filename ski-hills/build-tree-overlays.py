@@ -727,7 +727,10 @@ def ensure_canopy(slug, box, wc_path):
     # 60% of it. Each scene fills the cells still empty; stop at 60%.
     mosaic = np.full((wc_h, wc_w), -1.0, np.float32)
     used = []
-    for feat in scenes[:8]:
+    # Eight scenes cover a single tile. A wider crop that straddles two
+    # Sentinel-2 tiles (Crystal Mountain, Washington at DEM_PAD 2.6) still
+    # has empty cells after eight, and the ninth fills them.
+    for feat in scenes[:12]:
         try:
             red_href = feat["assets"]["red"]["href"]
             nir_href = feat["assets"]["nir"]["href"]
@@ -1837,11 +1840,14 @@ def frontal_canvas(slug):
     """Paper window of the bird's-eye wash raster, (x0, y0, x1, y1).
 
     The shared sheet is a 20-unit bleed around 0..1000. Montana Snowbowl's
-    16×16 print reaches about paper y = -60, so that sheet continues to -80,
-    past -65, and the blur stays off the print edge. Other hills are unchanged.
+    16×16 print reaches about paper y = -60, so that sheet continues to -80
+    at the top. Crystal Mountain, Washington uses an 80-unit bleed on every
+    side so its wash can reach about y = -65. Other hills are unchanged.
     """
     if slug == "montana-snowbowl":
         return (-20.0, -80.0, 1020.0, 1020.0)
+    if slug == "crystal-mountain-washington":
+        return (-80.0, -80.0, 1080.0, 1080.0)
     return (-20.0, -20.0, 1020.0, 1020.0)
 
 
@@ -1955,9 +1961,16 @@ def generate_birdseye_tree_wash(slug, runs, lifts, arr, gt, wc_path, conc_path, 
     PX = (p00_x + SX * dpx_dsx).astype(np.float32)
     PY = (p00_y + SY * dpy_dsy).astype(np.float32)
 
-    _cx0, canvas_y0, _cx1, _cy1 = frontal_canvas(slug)
-    py_lo = canvas_y0 if slug == "montana-snowbowl" else -60.0
-    in_frame = valid & (PX >= -60.0) & (PX <= 1060.0) & (PY >= py_lo) & (PY <= 1060.0)
+    # Montana Snowbowl samples up to its taller canvas. Crystal samples to
+    # -90, past that canvas, the same window main already used. Other hills
+    # keep the -60 sample window.
+    if slug == "montana-snowbowl":
+        frame_top = -80.0
+    elif slug == "crystal-mountain-washington":
+        frame_top = -90.0
+    else:
+        frame_top = -60.0
+    in_frame = valid & (PX >= -60.0) & (PX <= 1060.0) & (PY >= frame_top) & (PY <= 1060.0)
     # A quad with trees on only the visible side of a ridge still has to be
     # tested. Gating on the four-corner average dropped that square, and the
     # wash stopped a cell below the skyline.
@@ -1988,7 +2001,7 @@ def generate_birdseye_tree_wash(slug, runs, lifts, arr, gt, wc_path, conc_path, 
 
     # 20 SVG-unit bleed around 0..1000 x 0..1000 so Gaussian blur has zero edge drop-off at 0/1000
     # Placed outside #sh-contour-fade-<slug> so tree overlays have a clean hard edge.
-    # Montana Snowbowl lengthens the top of this window; see frontal_canvas.
+    # Montana Snowbowl and Crystal lengthen this window. See frontal_canvas.
     x0p, y0p, x1p, y1p = frontal_canvas(slug)
     S = 2.0
     CW = int(round((x1p - x0p) * S))
