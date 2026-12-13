@@ -1078,7 +1078,8 @@
     "attitash-mountain-resort": "20261213ati",
     "lost-trail": "20261213ltr",
     "bear-valley": "20261213bvs",
-    "crystal-mountain-washington": "20261213cmw"
+    "crystal-mountain-washington": "20261213cmw",
+    "solitude-mountain-resort": "20261213solr"
   };
 
   // Gore Mountain's plan sheet (job 20261213gore40) was turned 40 degrees clockwise.
