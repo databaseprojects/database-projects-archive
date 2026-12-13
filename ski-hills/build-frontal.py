@@ -793,6 +793,15 @@ CONTOUR_TIGHT = {
         "x": (-400.0, 500.0),
         "y": (-400.0, 500.0),
     },
+    # Attitash bird's-eye. The default 1.0 px / 4-sample pass clipped the
+    # background ridges into a ragged edge. 2.2 px and a 28-sample hide,
+    # the Fernie crest pair, sit the clip on the ridge across the sheet.
+    # Facing, frame and the skyline test (DEPTH_BIAS 40 m, RIDGE_MARGIN
+    # 2.6 px, the same pair the tree wash uses) stay as they are.
+    "attitash-mountain-resort": {
+        "tol": 2.2,
+        "min_run": 28,
+    },
 }
 # Runs only, and only where a hill asks. Tol is pixels below a nearer
 # skyline. A marked stretch shorter than min_run samples stays solid.
