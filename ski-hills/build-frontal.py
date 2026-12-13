@@ -1872,6 +1872,11 @@ CAMERAS = {
     # so the ridge clip cannot move the camera. Elevation, frame and
     # edge-margin fit stay as published. Job 20261213solr.
     "solitude-mountain-resort": {"facing": 207.7},
+    # Montana Snowbowl bird's-eye. Automatic facing was 39.2775 and orient
+    # kept it. 9.2775 is 30° less, which turns the drawing 30° clockwise
+    # on screen. Elevation, frame and the ridge clip stay as published.
+    # Plan view is unchanged. Job 20261213msbrot30.
+    "montana-snowbowl": {"facing": 9.2775},
 }
 
 
