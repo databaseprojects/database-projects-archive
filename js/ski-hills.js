@@ -1079,6 +1079,7 @@
     "lost-trail": "20261213ltr",
     "bear-valley": "20261213bvs",
     "crystal-mountain-washington": "20261213cmw",
+    "solitude-mountain-resort": "20261213solr",
     "montana-snowbowl": "20261213msbw30",
     "mission-ridge-2": "20261213mr2rc",
     "mont-sainte-anne": "20261213msatilt"
