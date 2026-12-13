@@ -8,6 +8,7 @@
     "aspen-highlands": "https://i0rg0r-v3.myshopify.com/products/aspen-highlands",
     "aspen-mountain": "https://i0rg0r-v3.myshopify.com/products/aspen-mountain",
     "aspen-snowmass": "https://i0rg0r-v3.myshopify.com/products/aspen-snowmass",
+    "attitash-mountain-resort": "https://i0rg0r-v3.myshopify.com/products/attitash-mountain-resort",
     "banff-sunshine-village": "https://i0rg0r-v3.myshopify.com/products/banff-sunshine-village",
     "beaver-creek": "https://i0rg0r-v3.myshopify.com/products/beaver-creek",
     "big-sky-resort": "https://i0rg0r-v3.myshopify.com/products/big-sky-resort",
@@ -21,6 +22,7 @@
     "bromont-montagne-d-experience": "https://i0rg0r-v3.myshopify.com/products/bromont-montagne-d-experience",
     "brundage-mountain": "https://i0rg0r-v3.myshopify.com/products/brundage-mountain",
     "burke-mountain-resort": "https://i0rg0r-v3.myshopify.com/products/burke-mountain-resort",
+    "buttermilk": "https://i0rg0r-v3.myshopify.com/products/buttermilk",
     "cannon-mountain": "https://i0rg0r-v3.myshopify.com/products/cannon-mountain",
     "castle-mountain-resort": "https://i0rg0r-v3.myshopify.com/products/castle-mountain-resort",
     "copper-mountain": "https://i0rg0r-v3.myshopify.com/products/copper-mountain",
@@ -29,9 +31,11 @@
     "cypress-mountain": "https://i0rg0r-v3.myshopify.com/products/cypress-mountain",
     "deer-valley-resort": "https://i0rg0r-v3.myshopify.com/products/deer-valley-resort",
     "fernie-alpine-resort": "https://i0rg0r-v3.myshopify.com/products/fernie-alpine-resort",
+    "gore-mountain": "https://i0rg0r-v3.myshopify.com/products/gore-mountain",
     "great-divide-ski-area": "https://i0rg0r-v3.myshopify.com/products/great-divide-ski-area",
     "grouse-mountain": "https://i0rg0r-v3.myshopify.com/products/grouse-mountain",
     "heavenly-mountain-resort": "https://i0rg0r-v3.myshopify.com/products/heavenly-mountain-resort",
+    "holiday-valley": "https://i0rg0r-v3.myshopify.com/products/holiday-valley",
     "hunter-mountain": "https://i0rg0r-v3.myshopify.com/products/hunter-mountain",
     "jackson-hole-mountain-resort": "https://i0rg0r-v3.myshopify.com/products/jackson-hole",
     "keystone": "https://i0rg0r-v3.myshopify.com/products/keystone",
@@ -52,6 +56,7 @@
     "mount-washington-alpine-resort": "https://i0rg0r-v3.myshopify.com/products/mount-washington-alpine-resort",
     "mountain-high": "https://i0rg0r-v3.myshopify.com/products/mountain-high",
     "mt-bachelor": "https://i0rg0r-v3.myshopify.com/products/mt-bachelor",
+    "mt-baker": "https://i0rg0r-v3.myshopify.com/products/mt-baker",
     "mt-hood-meadows-ski-resort": "https://i0rg0r-v3.myshopify.com/products/mt-hood-meadows-ski-resort",
     "mt-norquay": "https://i0rg0r-v3.myshopify.com/products/mt-norquay",
     "nakiska": "https://i0rg0r-v3.myshopify.com/products/nakiska",
@@ -63,17 +68,21 @@
     "park-city-mountain-resort": "https://i0rg0r-v3.myshopify.com/products/park-city-mountain-resort",
     "powder-mountain-ski-resort": "https://i0rg0r-v3.myshopify.com/products/powder-mountain-ski-resort",
     "powderhorn": "https://i0rg0r-v3.myshopify.com/products/powderhorn",
+    "purgatory-resort": "https://i0rg0r-v3.myshopify.com/products/purgatory-resort",
     "red-lodge-mountain": "https://i0rg0r-v3.myshopify.com/products/red-lodge-mountain",
     "red-mountain-resort": "https://i0rg0r-v3.myshopify.com/products/red-mountain",
     "revelstoke-mountain-resort": "https://i0rg0r-v3.myshopify.com/products/revelstoke-mountain-resort",
     "schweitzer-mountain-resort": "https://i0rg0r-v3.myshopify.com/products/schweitzer-mountain-resort",
+    "sierra-at-tahoe-ski-resort": "https://i0rg0r-v3.myshopify.com/products/sierra-at-tahoe-ski-resort",
     "silver-star-mountain-resort": "https://i0rg0r-v3.myshopify.com/products/silver-star-mountain-resort",
     "snowbasin-resort": "https://i0rg0r-v3.myshopify.com/products/snowbasin-resort",
+    "solitude-mountain-resort": "https://i0rg0r-v3.myshopify.com/products/solitude-mountain-resort",
     "spirit-mountain": "https://i0rg0r-v3.myshopify.com/products/spirit-mountain",
     "steamboat-ski-resort": "https://i0rg0r-v3.myshopify.com/products/steamboat-ski-resort",
     "stevens-pass": "https://i0rg0r-v3.myshopify.com/products/stevens-pass",
     "stowe-mountain-resort": "https://i0rg0r-v3.myshopify.com/products/stowe-mountain-resort",
     "stratton-mountain-resort": "https://i0rg0r-v3.myshopify.com/products/stratton-mountain-resort",
+    "sugarbush-resort": "https://i0rg0r-v3.myshopify.com/products/sugarbush-resort",
     "sugarloaf": "https://i0rg0r-v3.myshopify.com/products/sugarloaf",
     "sun-peaks-resort": "https://i0rg0r-v3.myshopify.com/products/sun-peaks-resort",
     "sun-valley-bald-mountain": "https://i0rg0r-v3.myshopify.com/products/sun-valley-bald-mountain",
@@ -85,6 +94,7 @@
     "wachusett-mountain-ski-area": "https://i0rg0r-v3.myshopify.com/products/wachusett-mountain-ski-area",
     "whistler-blackcomb": "https://i0rg0r-v3.myshopify.com/products/whistler-blackcomb",
     "whiteface-mountain-ski-center": "https://i0rg0r-v3.myshopify.com/products/whiteface-mountain-ski-center",
+    "whitefish-mountain-resort": "https://i0rg0r-v3.myshopify.com/products/whitefish-mountain-resort",
     "whitewater-ski-resort": "https://i0rg0r-v3.myshopify.com/products/whitewater-ski-resort",
     "winter-park-resort": "https://i0rg0r-v3.myshopify.com/products/winter-park-resort",
     "wolf-creek-ski-area": "https://i0rg0r-v3.myshopify.com/products/wolf-creek-ski-area"
@@ -1076,23 +1086,29 @@
     "boyne-mountain": "20261213bmfl",
     "le-massif": "20261213lm",
     "attitash-mountain-resort": "20261213atx",
-    "lost-trail": "20261213ltr",
-    "bear-valley": "20261213bvs",
-    "crystal-mountain-washington": "20261213cmw",
+    "lost-trail": "20261213ltse",
+    "bear-valley": "20261213bvr",
+    "crystal-mountain-washington": "20261213cmwtop2",
     "solitude-mountain-resort": "20261213solr",
-    "montana-snowbowl": "20261213msbw30b",
-    "mission-ridge-2": "20261213mr2rc",
-    "mont-sainte-anne": "20261213msawash"
+    "montana-snowbowl": "20261213msbrot30",
+    "mission-ridge-2": "20261213mr2seam",
+    "mont-sainte-anne": "20261213msaplanfix",
+    "smugglers-notch-resort": "20261213snr"
   };
 
   // Gore Mountain's plan sheet (job 20261213gore40) was turned 40 degrees clockwise.
   // Its contour and tree-wash files sit under new R2 keys, so the older objects
   // stay as they were and the switch happens with this file.
   // Crystal Mountain, Washington (job 20261213cmw): plan tree wash and bird's-eye
-  // sheet sit under new keys for the same reason.
+  // sheet sit under new keys for the same reason. The bird's-eye wash was
+  // extended above the old canvas edge (job 20261213cmwtop). A one-pixel
+  // gap at paper y=-19.2 to -19.0 is filled (job 20261213cmwtop2). The plan key stays.
   // Montana Snowbowl's plan sheet (job 20261213msbw30) was turned 30 degrees clockwise.
   // Contours sit under that job's key. The published tree wash was moved with the
   // same turn (job 20261213msbw30b) and sits under its own key.
+  // The bird's-eye (job 20261213msbrot30) is turned 30 degrees clockwise from the
+  // published heading. The sheet and its tree wash sit under that key. The plan
+  // sheet is unchanged. Band opacities stay 0.06/0.09/0.11/0.12 and the fill stays #336641.
   // Boyne Mountain's plan (job 20261213bmfl) adds intermediate contours in the
   // wide gaps, including the flat base that left a blank strip on the 16x16
   // print. The tree wash is the same sheet, copied under the new key.
@@ -1104,12 +1120,18 @@
   };
 
   // Mont-Sainte-Anne's bird's-eye sheet (job 20261213msatilt) was tilted 10
-  // degrees steeper. The sheet and its tree wash sit under new R2 keys, so
-  // the older objects stay as they were. The wash is the same forest data
-  // projected in that camera, with the published band opacities.
+  // degrees steeper. Job 20261213msaseam extends that same tree wash past the
+  // clipped top so the 16x16 frame is covered. The sheet is unchanged and
+  // sits under the new key with the wash, so the older objects stay as they
+  // were. Band opacities stay 0.06/0.09/0.11/0.12 and the fill stays #336641.
+  // Smugglers' Notch bird's-eye (job 20261213snr) clips contours at the peak
+  // crests. The sheet sits under a new key so the older object stays as it
+  // was. The tree wash is the published file and keeps its own key.
   var FRONTAL_KEY = {
-    "crystal-mountain-washington": "crystal-mountain-washington-20261213cmw",
-    "mont-sainte-anne": "mont-sainte-anne-20261213msatilt"
+    "crystal-mountain-washington": "crystal-mountain-washington-20261213cmwtop2",
+    "mont-sainte-anne": "mont-sainte-anne-20261213msaseam",
+    "montana-snowbowl": "montana-snowbowl-20261213msbrot30",
+    "smugglers-notch-resort": "smugglers-notch-resort-20261213snr"
   };
 
   function contourKey(id) {
@@ -1117,7 +1139,11 @@
   }
 
   function washKey(id) {
-    if (id === "montana-snowbowl") return "montana-snowbowl-20261213msbw30b";
+    if (id === "montana-snowbowl") return "montana-snowbowl-20261213msbseam2";
+    // Mont-Sainte-Anne's plan wash (job 20261213msaplanfix) is sampled in the
+    // baked plan frame. Coverage still reaches the 16x16 frame edges. The
+    // contour file and the bird's-eye sheet stay on their earlier keys.
+    if (id === "mont-sainte-anne") return "mont-sainte-anne-20261213msaplanfix";
     return contourKey(id);
   }
 
@@ -1612,9 +1638,20 @@
       hill.slug === "bear-valley" ||
       hill.slug === "crystal-mountain-washington" ||
       hill.slug === "montana-snowbowl" ||
-      hill.slug === "mont-sainte-anne"
+      hill.slug === "mont-sainte-anne" ||
+      hill.slug === "mission-ridge-2" ||
+      hill.slug === "smugglers-notch-resort"
     ) ? washV : ASSET_V;
-    fetch(url.replace(".svg?v=" + washV, ".wash.svg?v=" + washFileV)).then(function (res) {
+    var washUrl = url.replace(".svg?v=" + washV, ".wash.svg?v=" + washFileV);
+    if (hill.slug === "montana-snowbowl") {
+      washUrl = R2_BASE + "frontal/montana-snowbowl-20261213msbrot30.wash.svg?v=" + washFileV;
+    }
+    // Smugglers' Notch wash is unchanged. The frontal sheet uses a new key;
+    // the wash stays on the published object.
+    if (hill.slug === "smugglers-notch-resort") {
+      washUrl = R2_BASE + "frontal/smugglers-notch-resort.wash.svg?v=" + washFileV;
+    }
+    fetch(washUrl).then(function (res) {
       if (!res.ok) throw new Error("wash");
       return res.text();
     }).then(function (frag) {
