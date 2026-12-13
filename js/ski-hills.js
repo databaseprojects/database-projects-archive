@@ -1076,7 +1076,7 @@
     "boyne-mountain": "20261213bmst",
     "le-massif": "20261213lm",
     "attitash-mountain-resort": "20261213atx",
-    "lost-trail": "20261213ltr",
+    "lost-trail": "20261213ltse",
     "bear-valley": "20261213bvr",
     "crystal-mountain-washington": "20261213cmw",
     "solitude-mountain-resort": "20261213solr",
