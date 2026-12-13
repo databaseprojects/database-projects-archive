@@ -1076,7 +1076,8 @@
     "boyne-mountain": "20261213bmst",
     "le-massif": "20261213lm",
     "attitash-mountain-resort": "20261213ati",
-    "lost-trail": "20261213ltr"
+    "lost-trail": "20261213ltr",
+    "bear-valley": "20261213bvs"
   };
 
   // Gore Mountain's plan sheet (job 20261213gore40) was turned 40 degrees clockwise.
@@ -1577,7 +1578,8 @@
       hill.slug === "gore-mountain" ||
       hill.slug === "boyne-mountain" ||
       hill.slug === "attitash-mountain-resort" ||
-      hill.slug === "lost-trail"
+      hill.slug === "lost-trail" ||
+      hill.slug === "bear-valley"
     ) ? washV : ASSET_V;
     fetch(url.replace(".svg?v=" + washV, ".wash.svg?v=" + washFileV)).then(function (res) {
       if (!res.ok) throw new Error("wash");
