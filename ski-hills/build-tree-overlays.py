@@ -495,6 +495,8 @@ TREE_SMOOTH = {
     "brighton-resort": (4, 6.0, 0.65),
     # Boyne Mountain, job 20261213bmst: failed the tree stair check, same smoothing as Grouse.
     "boyne-mountain": (4, 6.0, 0.65),
+    # Bear Valley, job 20261213bvs: failed the tree stair check, same smoothing as Grouse.
+    "bear-valley": (4, 6.0, 0.65),
 
 }
 
