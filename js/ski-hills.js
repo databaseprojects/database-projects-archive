@@ -1073,7 +1073,7 @@
     "mount-snow": "20261209maps",
     "big-bear-ski-resort": "20261209bbpa",
     "gore-mountain": "20261213gore40",
-    "boyne-mountain": "20261213bmst",
+    "boyne-mountain": "20261213bmfl",
     "le-massif": "20261213lm",
     "attitash-mountain-resort": "20261213atx",
     "lost-trail": "20261213ltr",
@@ -1093,10 +1093,14 @@
   // Montana Snowbowl's plan sheet (job 20261213msbw30) was turned 30 degrees clockwise.
   // Contours sit under that job's key. The published tree wash was moved with the
   // same turn (job 20261213msbw30b) and sits under its own key.
+  // Boyne Mountain's plan (job 20261213bmfl) adds intermediate contours in the
+  // wide gaps, including the flat base that left a blank strip on the 16x16
+  // print. The tree wash is the same sheet, copied under the new key.
   var CONTOUR_KEY = {
     "gore-mountain": "gore-mountain-20261213gore40",
     "crystal-mountain-washington": "crystal-mountain-washington-20261213cmw",
-    "montana-snowbowl": "montana-snowbowl-20261213msbw30"
+    "montana-snowbowl": "montana-snowbowl-20261213msbw30",
+    "boyne-mountain": "boyne-mountain-20261213bmfl"
   };
 
   // Mont-Sainte-Anne's bird's-eye sheet (job 20261213msatilt) was tilted 10
