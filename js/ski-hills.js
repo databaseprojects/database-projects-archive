@@ -1079,7 +1079,7 @@
     "lost-trail": "20261213ltr",
     "bear-valley": "20261213bvs",
     "crystal-mountain-washington": "20261213cmw",
-    "montana-snowbowl": "20261213msbw30",
+    "montana-snowbowl": "20261213msbw30b",
     "mission-ridge-2": "20261213mr2rc"
   };
 
@@ -1089,7 +1089,8 @@
   // Crystal Mountain, Washington (job 20261213cmw): plan tree wash and bird's-eye
   // sheet sit under new keys for the same reason.
   // Montana Snowbowl's plan sheet (job 20261213msbw30) was turned 30 degrees clockwise.
-  // Its contours sit under a new R2 key. Its tree wash is the published sheet.
+  // Contours sit under that job's key. The published tree wash was moved with the
+  // same turn (job 20261213msbw30b) and sits under its own key.
   var CONTOUR_KEY = {
     "gore-mountain": "gore-mountain-20261213gore40",
     "crystal-mountain-washington": "crystal-mountain-washington-20261213cmw",
@@ -1105,7 +1106,7 @@
   }
 
   function washKey(id) {
-    if (id === "montana-snowbowl") return id;
+    if (id === "montana-snowbowl") return "montana-snowbowl-20261213msbw30b";
     return contourKey(id);
   }
 
