@@ -876,6 +876,8 @@ PLAN_TURN_DEG = {
     # ground. Not an additional rotation.
     # job 20261209maps: published frame recorded, plan zoomed out 10%
     "sugarbush-resort": 105.94,
+    # job 20261213gore40: 49.998441 -> 90.0 (published plan 40° CW; 49.998441 was the unlisted baked frame in usa/ny.json)
+    "gore-mountain": 90.0,
 }
 
 PLAN_TURN_SCALE = {
