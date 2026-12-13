@@ -1073,6 +1073,7 @@
     "mount-snow": "20261209maps",
     "big-bear-ski-resort": "20261209bbpa",
     "gore-mountain": "20261213gore40",
+    "boyne-mountain": "20261213bmst",
     "le-massif": "20261213lm",
     "attitash-mountain-resort": "20261213ati"
   };
@@ -1573,6 +1574,7 @@
       hill.slug === "big-bear-ski-resort" ||
       hill.slug === "sugarbush-resort" ||
       hill.slug === "gore-mountain" ||
+      hill.slug === "boyne-mountain" ||
       hill.slug === "attitash-mountain-resort"
     ) ? washV : ASSET_V;
     fetch(url.replace(".svg?v=" + washV, ".wash.svg?v=" + washFileV)).then(function (res) {
