@@ -1682,8 +1682,16 @@ CAMERAS = {
     # Mont-Sainte-Anne only. Zoomed out x1.10 from the published sheet
     # (2026-11-05): frame_scale 1/1.10 pulls the sheet back 10% around the
     # centre. Automatic facing stays.
+    # job 20261213msatilt: elevation 15.0 -> 25.0 (10° steeper, more top-down,
+    # so more of the summit shows). Facing locked at the automatic 287.3708
+    # (it prints as 287.4; orient kept it) so the rotation stays. frame_scale
+    # stays 0.909. Strokes stay 2.2 / 1.7.
     "mont-sainte-anne": {
+        "facing": 287.3708,
+        "elevation": 25.0,
         "frame_scale": 0.909,
+        "run_width": 2.2,
+        "lift_width": 1.7,
     },
     # Le Massif only. Zoomed out x1.15 from the published sheet (frame_scale
     # 1/1.15): more terrain visible in the bird's-eye. Facing locked at the
@@ -2065,6 +2073,8 @@ DEM_PAD = {
     # Mont-Sainte-Anne, zoomed out x1.10: the wider sheet reaches past the
     # 1.0 crop at the corners, so contours and the tree wash need the same
     # widen used for Snowbird / Sasquatch.
+    # job 20261213msatilt: 1.8 still reaches every corner and the top edge
+    # after the 10° steeper camera.
     "mont-sainte-anne": 1.8,
     # Le Massif (zoomed out x1.15, frame_scale 0.870). Bottom-left and other
     # frame edges were past the default 1.0 crop, so contours and the tree
