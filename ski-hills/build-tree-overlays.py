@@ -653,6 +653,10 @@ BE_OPACITY_MULTIPLIERS = load_opacity_multipliers(key="be_multipliers")
 
 
 def opacities_for(slug, count, view="plan"):
+    # Published plan bands for this hill. The shared four-band row is lighter.
+    # Geometry stays the solved-frame sample; these steps are the file's.
+    if view == "plan" and slug == "mont-sainte-anne" and count == 4:
+        return (0.05, 0.07, 0.09, 0.12)
     ops = BAND_OPACITY_BY_COUNT.get(count, ())
     factor = OPACITY_MULTIPLIERS.get(slug, 1.0)
     if view == "be":
@@ -727,7 +731,10 @@ def ensure_canopy(slug, box, wc_path):
     # 60% of it. Each scene fills the cells still empty; stop at 60%.
     mosaic = np.full((wc_h, wc_w), -1.0, np.float32)
     used = []
-    for feat in scenes[:8]:
+    # Eight scenes cover a single tile. A wider crop that straddles two
+    # Sentinel-2 tiles (Crystal Mountain, Washington at DEM_PAD 2.6) still
+    # has empty cells after eight, and the ninth fills them.
+    for feat in scenes[:12]:
         try:
             red_href = feat["assets"]["red"]["href"]
             nir_href = feat["assets"]["nir"]["href"]
@@ -1177,12 +1184,18 @@ def ski_apache_plan_frame(hill, geom_data):
 # (not a 48/904 PLAN_TURN refit). The old wash sampled a WorldCover crop
 # whose straight latitude edge drew as a diagonal in that frame. The
 # solved frame keeps the turn and lets a full land-cover raster cross it.
+# Mont-Sainte-Anne: the published plan is a baked similarity, scale
+# 0.272 px/m. From north-positive metres the map is a reflection; after
+# an east-west flip the rotation is about −112°. It is not in
+# PLAN_TURN_DEG. A north-up sample turned the forest against the runs.
+# The solved frame samples the baked sheet. Job 20261213msaplanfix.
 PLAN_MATCHED_FRAME = {
     "grouse-mountain",
     "mount-snow",
     "big-bear-ski-resort",
     "le-massif",
     "crystal-mountain-washington",
+    "mont-sainte-anne",
 }
 
 
@@ -1334,13 +1347,30 @@ def generate_plan_tree_wash(slug, hill, geom_data, wc_path, conc_path, pixel_unm
     x1 = math.ceil(ux_max / 10.0) * 10.0
     y0 = math.floor(uy_min / 10.0) * 10.0
     y1 = math.ceil(uy_max / 10.0) * 10.0
+    # Montana Snowbowl's published wash is the north-up sheet turned with
+    # the plan, clipped on a horizontal near y = 1022. The 16×16 print
+    # continues about 0.6 in below that edge. Extra rows stay on the same
+    # 2 px grid so the interior sample does not move.
+    if slug == "montana-snowbowl":
+        # 80 cleared the 0.6 in band. Another 70 reaches the bottom of the
+        # 1000-unit sheet on the lightbox fit, with room for the blur.
+        y1 += 150.0
+    if slug == "mont-sainte-anne":
+        # The 16×16 frame is about x −184…1059, y −103…1103. The default
+        # window ends near y = 1080, short of that frame. Job 20261213msaseam
+        # covered x −260…1180, y −230…1200. Keep that margin when the wash
+        # is sampled in the solved frame.
+        x0 = min(x0, -260.0)
+        y0 = min(y0, -230.0)
+        x1 = max(x1, 1180.0)
+        y1 = max(y1, 1200.0)
 
     S = 2.0
     W = int(round((x1 - x0) * S))
     H = int(round((y1 - y0) * S))
     # A hill whose stored drawing is far from the 1000px frame would otherwise
     # rasterize a huge grid. Keep the same window and thin the sample.
-    max_cells = 6_000_000
+    max_cells = 9_000_000 if slug in ("montana-snowbowl", "mont-sainte-anne") else 6_000_000
     cells = W * H
     if cells > max_cells and cells > 0:
         S *= (max_cells / cells) ** 0.5
@@ -1825,6 +1855,21 @@ def frontal_wash_markup(bands):
     return "".join(parts)
 
 
+def frontal_canvas(slug):
+    """Paper window of the bird's-eye wash raster, (x0, y0, x1, y1).
+
+    The shared sheet is a 20-unit bleed around 0..1000. Montana Snowbowl's
+    16×16 print reaches about paper y = -60, so that sheet continues to -80
+    at the top. Crystal Mountain, Washington uses an 80-unit bleed on every
+    side so its wash can reach about y = -65. Other hills are unchanged.
+    """
+    if slug == "montana-snowbowl":
+        return (-20.0, -80.0, 1020.0, 1020.0)
+    if slug == "crystal-mountain-washington":
+        return (-80.0, -80.0, 1080.0, 1080.0)
+    return (-20.0, -20.0, 1020.0, 1020.0)
+
+
 def generate_birdseye_tree_wash(slug, runs, lifts, arr, gt, wc_path, conc_path, src_svg_path, out_svg_path, facing_override=None):
     """Generate full-frame Bird's-eye treeWash path d across the entire DEM terrain sheet.
 
@@ -1935,7 +1980,16 @@ def generate_birdseye_tree_wash(slug, runs, lifts, arr, gt, wc_path, conc_path, 
     PX = (p00_x + SX * dpx_dsx).astype(np.float32)
     PY = (p00_y + SY * dpy_dsy).astype(np.float32)
 
-    in_frame = valid & (PX >= -60.0) & (PX <= 1060.0) & (PY >= -60.0) & (PY <= 1060.0)
+    # Montana Snowbowl samples up to its taller canvas. Crystal samples to
+    # -90, past that canvas, the same window main already used. Other hills
+    # keep the -60 sample window.
+    if slug == "montana-snowbowl":
+        frame_top = -80.0
+    elif slug == "crystal-mountain-washington":
+        frame_top = -90.0
+    else:
+        frame_top = -60.0
+    in_frame = valid & (PX >= -60.0) & (PX <= 1060.0) & (PY >= frame_top) & (PY <= 1060.0)
     # A quad with trees on only the visible side of a ridge still has to be
     # tested. Gating on the four-corner average dropped that square, and the
     # wash stopped a cell below the skyline.
@@ -1966,10 +2020,11 @@ def generate_birdseye_tree_wash(slug, runs, lifts, arr, gt, wc_path, conc_path, 
 
     # 20 SVG-unit bleed around 0..1000 x 0..1000 so Gaussian blur has zero edge drop-off at 0/1000
     # Placed outside #sh-contour-fade-<slug> so tree overlays have a clean hard edge.
-    BLEED = 20.0
+    # Montana Snowbowl and Crystal lengthen this window. See frontal_canvas.
+    x0p, y0p, x1p, y1p = frontal_canvas(slug)
     S = 2.0
-    CW = int(round((1000.0 + 2.0 * BLEED) * S))
-    CH = CW
+    CW = int(round((x1p - x0p) * S))
+    CH = int(round((y1p - y0p) * S))
     canvas = Image.new("L", (CW, CH), 0)
     draw = ImageDraw.Draw(canvas)
     conc_canvas = Image.new("L", (CW, CH), 0)
@@ -2058,7 +2113,7 @@ def generate_birdseye_tree_wash(slug, runs, lifts, arr, gt, wc_path, conc_path, 
             cm = sum(cv) / len(cv)
             fill_c = int(round(max(0.0, min(1.0, cm)) * 255.0))
             for ring in rings:
-                quad = [((x + BLEED) * S, (y + BLEED) * S) for x, y in ring]
+                quad = [((x - x0p) * S, (y - y0p) * S) for x, y in ring]
                 draw.polygon(quad, fill=val)
                 draw_c.polygon(quad, fill=fill_c)
 
@@ -2086,7 +2141,7 @@ def generate_birdseye_tree_wash(slug, runs, lifts, arr, gt, wc_path, conc_path, 
         coords = []
         for pair in m_pts.group(1).strip().split():
             x_s, y_s = pair.split(",")
-            coords.append(((float(x_s) + BLEED) * S, (float(y_s) + BLEED) * S))
+            coords.append(((float(x_s) - x0p) * S, (float(y_s) - y0p) * S))
         if len(coords) >= 2:
             half_width = (sw / 2.0 + 2.0) * S
             buffered_geoms.append((LineString(coords).buffer(half_width, cap_style=1, join_style=1), 1))
@@ -2107,7 +2162,7 @@ def generate_birdseye_tree_wash(slug, runs, lifts, arr, gt, wc_path, conc_path, 
     # diagonal instead of a castle wall. Plan washes stay at 0.65.
     bands = band_paths(
         labels,
-        [scale_to_1000, 0.0, 0.0, scale_to_1000, -BLEED, -BLEED],
+        [scale_to_1000, 0.0, 0.0, scale_to_1000, x0p, y0p],
         simplify_tol=TREE_SMOOTH[slug][2] if slug in TREE_SMOOTH else 1.2,
         slug=slug,
         view="be",

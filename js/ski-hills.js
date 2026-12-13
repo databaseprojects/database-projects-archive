@@ -1092,7 +1092,7 @@
     "solitude-mountain-resort": "20261213solr",
     "montana-snowbowl": "20261213msbrot30",
     "mission-ridge-2": "20261213mr2seam",
-    "mont-sainte-anne": "20261213msaseam",
+    "mont-sainte-anne": "20261213msaplanfix",
     "smugglers-notch-resort": "20261213snr"
   };
 
@@ -1136,9 +1136,10 @@
 
   function washKey(id) {
     if (id === "montana-snowbowl") return "montana-snowbowl-20261213msbseam2";
-    // Mont-Sainte-Anne's plan wash (job 20261213msaseam) is extended past the
-    // clipped edge so the 16x16 frame is covered. The contour file stays.
-    if (id === "mont-sainte-anne") return "mont-sainte-anne-20261213msaseam";
+    // Mont-Sainte-Anne's plan wash (job 20261213msaplanfix) is sampled in the
+    // baked plan frame. Coverage still reaches the 16x16 frame edges. The
+    // contour file and the bird's-eye sheet stay on their earlier keys.
+    if (id === "mont-sainte-anne") return "mont-sainte-anne-20261213msaplanfix";
     return contourKey(id);
   }
 
