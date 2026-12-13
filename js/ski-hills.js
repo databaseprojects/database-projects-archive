@@ -1075,7 +1075,7 @@
     "gore-mountain": "20261213gore40",
     "boyne-mountain": "20261213bmst",
     "le-massif": "20261213lm",
-    "attitash-mountain-resort": "20261213ati"
+    "attitash-mountain-resort": "20261213atx"
   };
 
   // Gore Mountain's plan sheet (job 20261213gore40) was turned 40 degrees clockwise.
