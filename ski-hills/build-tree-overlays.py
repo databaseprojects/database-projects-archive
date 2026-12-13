@@ -727,7 +727,10 @@ def ensure_canopy(slug, box, wc_path):
     # 60% of it. Each scene fills the cells still empty; stop at 60%.
     mosaic = np.full((wc_h, wc_w), -1.0, np.float32)
     used = []
-    for feat in scenes[:8]:
+    # Eight scenes cover a single tile. A wider crop that straddles two
+    # Sentinel-2 tiles (Crystal Mountain, Washington at DEM_PAD 2.6) still
+    # has empty cells after eight, and the ninth fills them.
+    for feat in scenes[:12]:
         try:
             red_href = feat["assets"]["red"]["href"]
             nir_href = feat["assets"]["nir"]["href"]
@@ -1935,7 +1938,11 @@ def generate_birdseye_tree_wash(slug, runs, lifts, arr, gt, wc_path, conc_path, 
     PX = (p00_x + SX * dpx_dsx).astype(np.float32)
     PY = (p00_y + SY * dpy_dsy).astype(np.float32)
 
-    in_frame = valid & (PX >= -60.0) & (PX <= 1060.0) & (PY >= -60.0) & (PY <= 1060.0)
+    # Crystal Mountain, Washington needs the wash above the old canvas edge
+    # (paper y about -19) so a 16x16 frame can show forest up to y=-65.
+    # Other hills keep the -60 sample window.
+    frame_top = -90.0 if slug == "crystal-mountain-washington" else -60.0
+    in_frame = valid & (PX >= -60.0) & (PX <= 1060.0) & (PY >= frame_top) & (PY <= 1060.0)
     # A quad with trees on only the visible side of a ridge still has to be
     # tested. Gating on the four-corner average dropped that square, and the
     # wash stopped a cell below the skyline.
@@ -1966,7 +1973,10 @@ def generate_birdseye_tree_wash(slug, runs, lifts, arr, gt, wc_path, conc_path, 
 
     # 20 SVG-unit bleed around 0..1000 x 0..1000 so Gaussian blur has zero edge drop-off at 0/1000
     # Placed outside #sh-contour-fade-<slug> so tree overlays have a clean hard edge.
-    BLEED = 20.0
+    # Same hill: the shared canvas only reaches 20 units outside the sheet,
+    # which is where the published wash was cut off. A taller canvas, this
+    # hill only, lets the same forest mesh draw up to paper y=-80.
+    BLEED = 80.0 if slug == "crystal-mountain-washington" else 20.0
     S = 2.0
     CW = int(round((1000.0 + 2.0 * BLEED) * S))
     CH = CW
