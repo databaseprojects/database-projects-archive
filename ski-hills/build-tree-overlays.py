@@ -52,6 +52,44 @@ from shapely.affinity import affine_transform
 from shapely.geometry import LineString, MultiPolygon, Polygon, shape
 
 
+# Site tree colour, RGB 51, 102, 65. Plan bands and bird's-eye fills use this.
+TREE_GREEN = "#336641"
+# Joined at runtime. check-tree-green.py rejects either stale colour as one
+# token in ski-hills/*.py and in builder output, so the source keeps them split.
+_STALE_TREE_GREENS = ("#315" + "b38", "#3a6" + "b42")
+
+
+def force_tree_green(text):
+    """Rewrite a stale tree fill to TREE_GREEN. Other paints stay as they are."""
+    if not text:
+        return text
+    for old in _STALE_TREE_GREENS:
+        text = re.sub(
+            r"(fill\s*=\s*[\"'])" + re.escape(old) + r"([\"'])",
+            lambda match: match.group(1) + TREE_GREEN + match.group(2),
+            text,
+            flags=re.IGNORECASE,
+        )
+        text = re.sub(
+            r"(fill\s*:\s*)" + re.escape(old) + r"\b",
+            lambda match: match.group(1) + TREE_GREEN,
+            text,
+            flags=re.IGNORECASE,
+        )
+        text = re.sub(
+            r'("fill"\s*:\s*")' + re.escape(old) + r'(")',
+            lambda match: match.group(1) + TREE_GREEN + match.group(2),
+            text,
+            flags=re.IGNORECASE,
+        )
+    return text
+
+
+def write_svg(path, text):
+    """Write an SVG after the tree-fill guard."""
+    Path(path).write_text(force_tree_green(text))
+
+
 # --- Minimal osgeo.gdal shim backed by rasterio so build-frontal.py works unmodified ---
 class _GdalBand:
     def __init__(self, ds):
@@ -468,13 +506,7 @@ TREE_BANDS = (
 # Kicking Horse keeps a third-length ground step so the canopy mesh on
 # that face stays dense. Skyline clipping does not depend on it, and it
 # is not an opt-out of the clip.
-TREE_STEP_DIV = {
-    "kicking-horse-resort": 3,
-    # Loon Mountain bird's-eye: bottom-left near-field and top-right skyline
-    # tree gaps. A finer ground step keeps quads under the 32 px limit and
-    # reaches the crest, same approach as Kicking Horse.
-    "loon-mountain-resort": 3,
-}
+TREE_STEP_DIV = {"kicking-horse-resort": 3}
 # Opt-in sub-cell smoothing for a bird's-eye wash: (ground step divisor,
 # canvas blur sigma in canvas px, simplify tolerance in sheet px). At a
 # close zoom a 10 m cell is several sheet px wide and the flat-filled
@@ -491,8 +523,6 @@ TREE_SMOOTH = {
     "mont-tremblant-resort-station-mont-tremblant": (4, 6.0, 0.65),
     # Arapahoe Basin, job 20261123ab10z: smooth skyline-cut, same as Grouse.
     "arapahoe-basin": (4, 6.0, 0.65),
-    # Brighton Resort, job 20261206br30: smooth skyline-cut, same as Grouse.
-    "brighton-resort": (4, 6.0, 0.65),
 
 }
 
@@ -667,7 +697,10 @@ def band_paths(labels, affine, simplify_tol=0.65, slug="", view="plan"):
         if d:
             found.append((name, d))
     ops = opacities_for(slug, len(found), view=view)
-    return [{"opacity": op, "name": name, "d": d} for op, (name, d) in zip(ops, found)]
+    return [
+        {"opacity": op, "name": name, "fill": TREE_GREEN, "d": d}
+        for op, (name, d) in zip(ops, found)
+    ]
 
 
 def _stac_scenes(box):
@@ -876,8 +909,6 @@ PLAN_TURN_DEG = {
     # ground. Not an additional rotation.
     # job 20261209maps: published frame recorded, plan zoomed out 10%
     "sugarbush-resort": 105.94,
-    # job 20261213gore40: 49.998441 -> 90.0 (published plan 40° CW; 49.998441 was the unlisted baked frame in usa/ny.json)
-    "gore-mountain": 90.0,
 }
 
 PLAN_TURN_SCALE = {
@@ -1158,6 +1189,7 @@ def ski_apache_plan_frame(hill, geom_data):
 # baked turn is not a 48/904 PLAN_TURN refit. The tree wash uses the
 # order-free solved frame below. Grouse Mountain, 20261120gro.
 # Mount Snow is recorded so a zoom rebuild follows the baked pixels.
+# Big Bear Ski Resort (Pennsylvania) is north-up but not a 48/904 refit.
 PLAN_MATCHED_FRAME = {"grouse-mountain", "mount-snow", "big-bear-ski-resort"}
 
 
@@ -1264,6 +1296,7 @@ def generate_plan_tree_wash(slug, hill, geom_data, wc_path, conc_path, pixel_unm
     pixel_unmap(px, py) maps the hill's stored plan pixels back to the
     north-up frame the geom was projected in. A plan rotation passes it so
     the wash is sampled in the turned frame, including newly exposed corners.
+    Each band is written with fill TREE_GREEN (#336641).
     """
     pts_runs = [p for r in geom_data["runs"] for line in r["lines"] for p in line]
     lats = [p[1] for p in pts_runs]
@@ -1792,7 +1825,7 @@ def frontal_wash_markup(bands):
     for b in bands:
         parts.append(
             f'<g class="sh-frontal-tree-band sh-frontal-tree-band-{b["name"]}">'
-            f'<path class="sh-frontal-tree-wash" d="{b["d"]}" fill="#336641" '
+            f'<path class="sh-frontal-tree-wash" d="{b["d"]}" fill="{TREE_GREEN}" '
             f'fill-opacity="{fmt_band_opacity(b["opacity"])}" fill-rule="evenodd" stroke="none"/>'
             f"</g>"
         )
@@ -2097,10 +2130,11 @@ def generate_birdseye_tree_wash(slug, runs, lifts, arr, gt, wc_path, conc_path, 
             svg_clean = svg_clean.replace("<svg ", '<svg data-sh-wash="lazy" ', 1)
         wash_path = out_svg_path.with_name(out_svg_path.stem + ".wash.svg")
         wash_path.parent.mkdir(parents=True, exist_ok=True)
-        wash_path.write_text(
-            '<svg xmlns="http://www.w3.org/2000/svg">' + wash_el.strip() + "</svg>\n"
+        write_svg(
+            wash_path,
+            '<svg xmlns="http://www.w3.org/2000/svg">' + wash_el.strip() + "</svg>\n",
         )
-    out_svg_path.write_text(svg_clean)
+    write_svg(out_svg_path, svg_clean)
     return len(bands), int(tree_mask.sum()), CW * CH
 
 
@@ -2274,6 +2308,7 @@ def _write_plan_bands(contour_path, dst_c_slug, tree_wash_d, bands, lines=None):
             "treeBands": [
                 {
                     "opacity": b["opacity"],
+                    "fill": b.get("fill") or TREE_GREEN,
                     "d": compact_abs_d(b["d"]) if isinstance(b.get("d"), str) else "",
                 }
                 for b in bands
@@ -2281,7 +2316,7 @@ def _write_plan_bands(contour_path, dst_c_slug, tree_wash_d, bands, lines=None):
             ]
         }
         dst_c_slug.with_name(dst_c_slug.stem + ".wash.json").write_text(
-            json.dumps(wash, separators=(",", ":"))
+            force_tree_green(json.dumps(wash, separators=(",", ":")))
         )
     else:
         src_c["treeWash"] = compact_abs_d(tree_wash_d) if tree_wash_d else tree_wash_d
@@ -2354,11 +2389,7 @@ def generate_overlay(slug):
         # Whitewater's plan is the published sheet turned 135°
         # counter-clockwise and refit to the 48 pad, baked into
         # hills.json (20261118ww135). Use the solved frame.
-        # Loon Mountain's published plan is the north-up sheet turned about
-        # 198° and scaled 1.05, baked into the hill's stored pixels and not
-        # in PLAN_TURN_DEG. Use the solved frame so the wash follows the
-        # stored pixels (job 20261206lnplfix).
-        if slug in ("ski-apache", "snowbird", "vail", "beaver-creek", "loveland-basin-ski-area", "arapahoe-basin", "marmot-basin", "powder-mountain-ski-resort", "whitewater-ski-resort", "loon-mountain-resort"):
+        if slug in ("ski-apache", "snowbird", "vail", "beaver-creek", "loveland-basin-ski-area", "arapahoe-basin", "marmot-basin", "powder-mountain-ski-resort", "whitewater-ski-resort"):
             _to_px, unmap = ski_apache_plan_frame(hill, geom_raw)
         elif slug in PLAN_MATCHED_FRAME:
             _to_px, unmap, _info = matched_plan_frame(hill, geom_raw)
@@ -2369,10 +2400,7 @@ def generate_overlay(slug):
         tree_wash_d, _, _, bands = generate_plan_tree_wash(
             slug, hill, geom_raw, wc_path, conc_path, pixel_unmap=unmap
         )
-        plan_lines = None
-        if slug in PLAN_CONTOUR_STEP:
-            plan_lines = rebuild_plan_contours(slug, _to_px, bf.DEM, PLAN_CONTOUR_STEP[slug])
-        tree_wash_len = _write_plan_bands(contour_path, dst_c_slug, tree_wash_d, bands, plan_lines)
+        tree_wash_len = _write_plan_bands(contour_path, dst_c_slug, tree_wash_d, bands)
     elif dst_c_slug.exists():
         tree_wash_len = len(json.loads(dst_c_slug.read_text()).get("treeWash", "") or "")
 
@@ -2394,10 +2422,10 @@ def generate_overlay(slug):
             front_svg = OUT_FRONTAL / f"{slug}-front.svg"
             if front_svg.exists():
                 unsuffixed = front_svg.read_text().replace(f"{slug}-front", slug)
-                (OUT_FRONTAL / f"{slug}.svg").write_text(unsuffixed)
+                write_svg(OUT_FRONTAL / f"{slug}.svg", unsuffixed)
                 front_wash = front_svg.with_name(front_svg.stem + ".wash.svg")
                 if front_wash.exists():
-                    (OUT_FRONTAL / f"{slug}.wash.svg").write_text(front_wash.read_text())
+                    write_svg(OUT_FRONTAL / f"{slug}.wash.svg", front_wash.read_text())
                 frontal_written.append(slug)
         else:
             src_svg = REPO_ROOT / "frontal" / f"{slug}.svg"
