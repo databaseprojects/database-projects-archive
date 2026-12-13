@@ -1081,7 +1081,7 @@
     "crystal-mountain-washington": "20261213cmw",
     "solitude-mountain-resort": "20261213solr",
     "montana-snowbowl": "20261213msbw30b",
-    "mission-ridge-2": "20261213mr2rc",
+    "mission-ridge-2": "20261213mr2seam",
     "mont-sainte-anne": "20261213msawash"
   };
 
@@ -1608,7 +1608,8 @@
       hill.slug === "bear-valley" ||
       hill.slug === "crystal-mountain-washington" ||
       hill.slug === "montana-snowbowl" ||
-      hill.slug === "mont-sainte-anne"
+      hill.slug === "mont-sainte-anne" ||
+      hill.slug === "mission-ridge-2"
     ) ? washV : ASSET_V;
     fetch(url.replace(".svg?v=" + washV, ".wash.svg?v=" + washFileV)).then(function (res) {
       if (!res.ok) throw new Error("wash");
