@@ -1974,6 +1974,10 @@ def load_geom():
 # bird's-eye is not. Fernie's top-right, Marmot's top-left, and White Pass's
 # top edge need 1.8 to reach the frame, up to the edge fade.
 DEM_PAD = {
+    # Mission Ridge, Washington. The bird's-eye tree wash stopped on the
+    # canvas at paper y = -20. A wider crop reaches the forest behind that
+    # edge. Facing stays locked, so the pad does not move the camera.
+    "mission-ridge-2": 2.4,
     # Mont Tremblant, bird's-eye turned 180°: 2.6 fills edge trees after the turn
     # (same as Hallis / Mount Washington top-right).
     "mont-tremblant-resort-station-mont-tremblant": 2.6,
