@@ -1077,7 +1077,7 @@
     "le-massif": "20261213lm",
     "attitash-mountain-resort": "20261213atx",
     "lost-trail": "20261213ltr",
-    "bear-valley": "20261213bvs",
+    "bear-valley": "20261213bvr",
     "crystal-mountain-washington": "20261213cmw",
     "solitude-mountain-resort": "20261213solr",
     "montana-snowbowl": "20261213msbw30b",
