@@ -1083,7 +1083,7 @@
     "mount-snow": "20261209maps",
     "big-bear-ski-resort": "20261209bbpa",
     "gore-mountain": "20261213gore40",
-    "boyne-mountain": "20261213bmst",
+    "boyne-mountain": "20261213bmfl",
     "le-massif": "20261213lm",
     "attitash-mountain-resort": "20261213atx",
     "lost-trail": "20261213ltse",
@@ -1110,10 +1110,14 @@
   // The bird's-eye (job 20261213msbrot30) is turned 30 degrees clockwise from the
   // published heading. The sheet and its tree wash sit under that key. The plan
   // sheet is unchanged. Band opacities stay 0.06/0.09/0.11/0.12 and the fill stays #336641.
+  // Boyne Mountain's plan (job 20261213bmfl) adds intermediate contours in the
+  // wide gaps, including the flat base that left a blank strip on the 16x16
+  // print. The tree wash is the same sheet, copied under the new key.
   var CONTOUR_KEY = {
     "gore-mountain": "gore-mountain-20261213gore40",
     "crystal-mountain-washington": "crystal-mountain-washington-20261213cmw",
-    "montana-snowbowl": "montana-snowbowl-20261213msbw30"
+    "montana-snowbowl": "montana-snowbowl-20261213msbw30",
+    "boyne-mountain": "boyne-mountain-20261213bmfl"
   };
 
   // Mont-Sainte-Anne's bird's-eye sheet (job 20261213msatilt) was tilted 10
