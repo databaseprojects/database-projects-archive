@@ -1890,6 +1890,8 @@ def frontal_canvas(slug):
     side so its wash can reach about y = -65. Other hills are unchanged.
     """
     if slug == "montana-snowbowl":
+        # Facing stays 9.2775 in build-frontal CAMERAS (30° clockwise).
+        # The wash is sampled in that camera (job 20261213msbrot30b).
         return (-20.0, -80.0, 1020.0, 1020.0)
     if slug == "crystal-mountain-washington":
         return (-80.0, -80.0, 1080.0, 1080.0)

@@ -1882,7 +1882,10 @@ CAMERAS = {
     # Montana Snowbowl bird's-eye. Automatic facing was 39.2775 and orient
     # kept it. 9.2775 is 30° less, which turns the drawing 30° clockwise
     # on screen. Elevation, frame and the ridge clip stay as published.
-    # Plan view is unchanged. Job 20261213msbrot30.
+    # Plan view is unchanged. This entry is the locked camera for the sheet
+    # and for the tree wash. A rebuild samples the trees here so they move
+    # with the terrain. Do not turn an older wash on its own.
+    # Jobs 20261213msbrot30 (sheet) and 20261213msbrot30b (wash).
     "montana-snowbowl": {"facing": 9.2775},
     # Smugglers' Notch bird's-eye. Automatic facing was 148.6953 (it
     # prints as 148.7) and orient kept it. 123.6953 is 25° less, which
