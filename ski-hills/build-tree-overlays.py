@@ -909,6 +909,12 @@ PLAN_TURN_DEG = {
     # ground. Not an additional rotation.
     # job 20261209maps: published frame recorded, plan zoomed out 10%
     "sugarbush-resort": 105.94,
+    # Sierra-at-Tahoe. The published plan was the unlisted -128.65° frame
+    # (plan_turn reproduces the stored pixels; it is the negated bird's-eye
+    # facing). -148.65 is 20° further counter-clockwise. Negative is
+    # counter-clockwise in this frame. The 5% bounds zoom stays.
+    # job 20261213sat20: -128.65 -> -148.65
+    "sierra-at-tahoe-ski-resort": -148.65,
 }
 
 PLAN_TURN_SCALE = {
@@ -2223,6 +2229,8 @@ PLAN_CONTOUR_STEP = {
     "sugarbush-resort": 50,
     "mount-snow": 20,
     "big-bear-ski-resort": 20,
+    # job 20261213sat20: plan turned 20° counter-clockwise, same 20 m interval.
+    "sierra-at-tahoe-ski-resort": 20,
 }
 
 
