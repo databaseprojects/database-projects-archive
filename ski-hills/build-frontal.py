@@ -128,6 +128,12 @@ ZBUF_TOL = {
     # behind the nearer face at the same pixel. Runs, lifts and the
     # camera stay as published. The tree wash is not rebuilt.
     "attitash-mountain-resort": 12.0,
+    # Smugglers' Notch peaks. The run-window skyline leaves both faces of
+    # the summits, so farther contours still draw through the peak cutouts.
+    # 12 m, the same tolerance as Attitash, Sunlight and Snowbird, hides a
+    # contour that sits behind the nearer face at the same pixel. Runs,
+    # lifts and the camera stay as published. The tree wash is not rebuilt.
+    "smugglers-notch-resort": 12.0,
 }
 ZBUF_N = 2000
 # Each hill has its own tolerance, in pixels. The skyline test leaves
@@ -292,6 +298,14 @@ FLOATING_HORIZON = {
     # cross a nearer contour. Facing 161.9, the frame, runs and lifts
     # stay as they are. The skyline test is unchanged (40 m, 2.6 px).
     "attitash-mountain-resort": 1.0,
+    # Smugglers' Notch peaks. The sheet already uses the default 1 px /
+    # 4-sample pass, but without the no-cross tests a farther contour is
+    # drawn back across the summit cutouts. 1.0 px, kept explicitly, cuts
+    # that contour where a nearer peak crest passes in front of it. A dip
+    # shorter than 4 samples stays drawn unless that piece would cross a
+    # nearer contour. Facing, elevation, the frame, runs and lifts stay
+    # as they are. The skyline test is unchanged (40 m, 2.6 px).
+    "smugglers-notch-resort": 1.0,
 }
 # Consecutive contour samples. A floating-horizon dip shorter than this
 # stays drawn, so a gentle slope does not break into dashes. A longer run
@@ -396,6 +410,10 @@ HORIZON_MIN_RUN = {
     # stays hidden when it would cross a nearer contour
     # (HORIZON_RELEASE_NO_CROSS), so the summit cutout is not drawn back.
     "attitash-mountain-resort": 4,
+    # Smugglers' Notch peaks. Same 4-sample join as the 1 px pass. A short
+    # dip stays hidden when it would cross a nearer contour
+    # (HORIZON_RELEASE_NO_CROSS), so the summit cutout is not drawn back.
+    "smugglers-notch-resort": 4,
 }
 # Screen bands where the floating horizon may hide a sample. y grows
 # downward, x grows to the right. A sample outside the band stays drawn
@@ -708,13 +726,13 @@ CONTOUR_KEEP = {
 # the bridged piece would cross a contour the 12 px pass draws, which is
 # a back face showing through a ridge. Whistler's 100 px hold joined
 # the top-right and centre-left ridges but drew back faces across them.
-CONTOUR_NO_CROSS = {"whistler-blackcomb", "alta-ski-area", "stevens-pass", "park-city-mountain-resort", "breckenridge", "lake-louise-ski-area", "mammoth-mountain", "palisades-tahoe-olympic-valley", "killington-resort", "keystone", "beaver-creek", "banff-sunshine-village", "jackson-hole-mountain-resort", "copper-mountain", "big-white-ski-resort", "aspen-snowmass", "telluride-ski-area", "sun-peaks-resort", "stowe-mountain-resort", "revelstoke-mountain-resort", "fernie-alpine-resort", "sugarloaf", "whitefish-mountain-resort", "timberline-lodge-ski-area", "powder-mountain-ski-resort", "purgatory-resort", "bridger-bowl", "whitewater-ski-resort", "deer-valley-resort", "vail", "big-sky-resort", "lost-trail", "mission-ridge-2", "attitash-mountain-resort", "solitude-mountain-resort"}
+CONTOUR_NO_CROSS = {"whistler-blackcomb", "alta-ski-area", "stevens-pass", "park-city-mountain-resort", "breckenridge", "lake-louise-ski-area", "mammoth-mountain", "palisades-tahoe-olympic-valley", "killington-resort", "keystone", "beaver-creek", "banff-sunshine-village", "jackson-hole-mountain-resort", "copper-mountain", "big-white-ski-resort", "aspen-snowmass", "telluride-ski-area", "sun-peaks-resort", "stowe-mountain-resort", "revelstoke-mountain-resort", "fernie-alpine-resort", "sugarloaf", "whitefish-mountain-resort", "timberline-lodge-ski-area", "powder-mountain-ski-resort", "purgatory-resort", "bridger-bowl", "whitewater-ski-resort", "deer-valley-resort", "vail", "big-sky-resort", "lost-trail", "mission-ridge-2", "attitash-mountain-resort", "solitude-mountain-resort", "smugglers-notch-resort"}
 # Base hold for the no-cross test. 0 means the raw hidden samples, so the
 # ordinary 12 px hold is tested, not only a longer hold. Per hill only.
-CONTOUR_NO_CROSS_BASE = {"stevens-pass": 0, "park-city-mountain-resort": 0, "breckenridge": 0, "lake-louise-ski-area": 0, "mammoth-mountain": 0, "palisades-tahoe-olympic-valley": 0, "killington-resort": 0, "keystone": 0, "beaver-creek": 0, "banff-sunshine-village": 0, "jackson-hole-mountain-resort": 0, "copper-mountain": 0, "big-white-ski-resort": 0, "aspen-snowmass": 0, "telluride-ski-area": 0, "sun-peaks-resort": 0, "stowe-mountain-resort": 0, "revelstoke-mountain-resort": 0, "fernie-alpine-resort": 0, "sugarloaf": 0, "whitefish-mountain-resort": 0, "timberline-lodge-ski-area": 0, "powder-mountain-ski-resort": 0, "purgatory-resort": 0, "bridger-bowl": 0, "whitewater-ski-resort": 0, "deer-valley-resort": 0, "vail": 0, "big-sky-resort": 0, "lost-trail": 0, "mission-ridge-2": 0, "attitash-mountain-resort": 0, "solitude-mountain-resort": 0}
+CONTOUR_NO_CROSS_BASE = {"stevens-pass": 0, "park-city-mountain-resort": 0, "breckenridge": 0, "lake-louise-ski-area": 0, "mammoth-mountain": 0, "palisades-tahoe-olympic-valley": 0, "killington-resort": 0, "keystone": 0, "beaver-creek": 0, "banff-sunshine-village": 0, "jackson-hole-mountain-resort": 0, "copper-mountain": 0, "big-white-ski-resort": 0, "aspen-snowmass": 0, "telluride-ski-area": 0, "sun-peaks-resort": 0, "stowe-mountain-resort": 0, "revelstoke-mountain-resort": 0, "fernie-alpine-resort": 0, "sugarloaf": 0, "whitefish-mountain-resort": 0, "timberline-lodge-ski-area": 0, "powder-mountain-ski-resort": 0, "purgatory-resort": 0, "bridger-bowl": 0, "whitewater-ski-resort": 0, "deer-valley-resort": 0, "vail": 0, "big-sky-resort": 0, "lost-trail": 0, "mission-ridge-2": 0, "attitash-mountain-resort": 0, "solitude-mountain-resort": 0, "smugglers-notch-resort": 0}
 # The 4-sample dip join draws a short hidden run back even when that piece
 # crosses a nearer contour. These hills skip that release. Per hill only.
-HORIZON_RELEASE_NO_CROSS = {"stevens-pass", "park-city-mountain-resort", "breckenridge", "lake-louise-ski-area", "mammoth-mountain", "palisades-tahoe-olympic-valley", "killington-resort", "keystone", "beaver-creek", "banff-sunshine-village", "jackson-hole-mountain-resort", "copper-mountain", "big-white-ski-resort", "aspen-snowmass", "telluride-ski-area", "sun-peaks-resort", "stowe-mountain-resort", "revelstoke-mountain-resort", "fernie-alpine-resort", "sugarloaf", "whitefish-mountain-resort", "timberline-lodge-ski-area", "powder-mountain-ski-resort", "purgatory-resort", "bridger-bowl", "whitewater-ski-resort", "deer-valley-resort", "vail", "big-sky-resort", "lost-trail", "mission-ridge-2", "attitash-mountain-resort", "solitude-mountain-resort"}
+HORIZON_RELEASE_NO_CROSS = {"stevens-pass", "park-city-mountain-resort", "breckenridge", "lake-louise-ski-area", "mammoth-mountain", "palisades-tahoe-olympic-valley", "killington-resort", "keystone", "beaver-creek", "banff-sunshine-village", "jackson-hole-mountain-resort", "copper-mountain", "big-white-ski-resort", "aspen-snowmass", "telluride-ski-area", "sun-peaks-resort", "stowe-mountain-resort", "revelstoke-mountain-resort", "fernie-alpine-resort", "sugarloaf", "whitefish-mountain-resort", "timberline-lodge-ski-area", "powder-mountain-ski-resort", "purgatory-resort", "bridger-bowl", "whitewater-ski-resort", "deer-valley-resort", "vail", "big-sky-resort", "lost-trail", "mission-ridge-2", "attitash-mountain-resort", "solitude-mountain-resort", "smugglers-notch-resort"}
 # Default bird's-eye contour pass for a hill with no hand-tuned horizon
 # entry. 1.0 px is the same tolerance Baker, Harper, Bogus, Sunshine and
 # Alta use to hide a back face behind a nearer ridge. A dip shorter than
@@ -2196,6 +2214,13 @@ DEM_PAD = {
     # diagonal across the lower right of the frame, so the tree wash (and the
     # contours) stopped short there.
     "hunter-mountain": 2.6,
+    # Crystal Mountain, Washington. The bird's-eye tree canvas used to stop
+    # near paper y=-20. Above that, the default 1.0 crop's west edge is the
+    # top-right of the sheet: forest exists in the data but the raster ends,
+    # so a taller wash was bare from about x=960 out to the frame. 2.6 brings
+    # the elevation, forest map and canopy past paper y=-65. Facing and the
+    # 25° camera stay locked. Plan view is unchanged.
+    "crystal-mountain-washington": 2.6,
 }
 
 
