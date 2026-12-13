@@ -1088,7 +1088,7 @@
     "bear-valley": "20261213bvr",
     "crystal-mountain-washington": "20261213cmwtop2",
     "solitude-mountain-resort": "20261213solr",
-    "montana-snowbowl": "20261213msbseam",
+    "montana-snowbowl": "20261213msbseam2",
     "mission-ridge-2": "20261213mr2seam",
     "mont-sainte-anne": "20261213msaseam"
   };
@@ -1124,7 +1124,7 @@
   }
 
   function washKey(id) {
-    if (id === "montana-snowbowl") return "montana-snowbowl-20261213msbseam";
+    if (id === "montana-snowbowl") return "montana-snowbowl-20261213msbseam2";
     // Mont-Sainte-Anne's plan wash (job 20261213msaseam) is extended past the
     // clipped edge so the 16x16 frame is covered. The contour file stays.
     if (id === "mont-sainte-anne") return "mont-sainte-anne-20261213msaseam";
@@ -1627,7 +1627,7 @@
     ) ? washV : ASSET_V;
     var washUrl = url.replace(".svg?v=" + washV, ".wash.svg?v=" + washFileV);
     if (hill.slug === "montana-snowbowl") {
-      washUrl = R2_BASE + "frontal/montana-snowbowl-20261213msbseam.wash.svg?v=" + washFileV;
+      washUrl = R2_BASE + "frontal/montana-snowbowl-20261213msbseam2.wash.svg?v=" + washFileV;
     }
     fetch(washUrl).then(function (res) {
       if (!res.ok) throw new Error("wash");
