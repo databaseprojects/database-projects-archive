@@ -1172,7 +1172,17 @@ def ski_apache_plan_frame(hill, geom_data):
 # baked into the catalogue pixels and not listed in PLAN_TURN_DEG. A
 # north-up sample put the St. Lawrence in the right-hand corner, so that
 # corner drew with no trees. The solved frame samples the turned sheet.
-PLAN_MATCHED_FRAME = {"grouse-mountain", "mount-snow", "big-bear-ski-resort", "le-massif"}
+# Crystal Mountain, Washington: the published plan is a baked 103.0° turn
+# (not a 48/904 PLAN_TURN refit). The old wash sampled a WorldCover crop
+# whose straight latitude edge drew as a diagonal in that frame. The
+# solved frame keeps the turn and lets a full land-cover raster cross it.
+PLAN_MATCHED_FRAME = {
+    "grouse-mountain",
+    "mount-snow",
+    "big-bear-ski-resort",
+    "le-massif",
+    "crystal-mountain-washington",
+}
 
 
 def matched_plan_frame(hill, geom_data, tol=1.0):

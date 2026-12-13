@@ -1077,14 +1077,22 @@
     "le-massif": "20261213lm",
     "attitash-mountain-resort": "20261213ati",
     "lost-trail": "20261213ltr",
-    "bear-valley": "20261213bvs"
+    "bear-valley": "20261213bvs",
+    "crystal-mountain-washington": "20261213cmw"
   };
 
   // Gore Mountain's plan sheet (job 20261213gore40) was turned 40 degrees clockwise.
   // Its contour and tree-wash files sit under new R2 keys, so the older objects
   // stay as they were and the switch happens with this file.
+  // Crystal Mountain, Washington (job 20261213cmw): plan tree wash and bird's-eye
+  // sheet sit under new keys for the same reason.
   var CONTOUR_KEY = {
-    "gore-mountain": "gore-mountain-20261213gore40"
+    "gore-mountain": "gore-mountain-20261213gore40",
+    "crystal-mountain-washington": "crystal-mountain-washington-20261213cmw"
+  };
+
+  var FRONTAL_KEY = {
+    "crystal-mountain-washington": "crystal-mountain-washington-20261213cmw"
   };
 
   function contourKey(id) {
@@ -1097,7 +1105,7 @@
 
   function frontalUrl(hill) {
     var side = stackWanted(hill) ? sideName(hill) : "";
-    var file = side ? hill.slug + "-" + side : hill.slug;
+    var file = side ? hill.slug + "-" + side : ((FRONTAL_KEY && FRONTAL_KEY[hill.slug]) || hill.slug);
     var v = (hill && FRONTAL_V[hill.slug]) || ASSET_V;
     return R2_BASE + "frontal/" + file + ".svg?v=" + v;
   }
@@ -1579,7 +1587,8 @@
       hill.slug === "boyne-mountain" ||
       hill.slug === "attitash-mountain-resort" ||
       hill.slug === "lost-trail" ||
-      hill.slug === "bear-valley"
+      hill.slug === "bear-valley" ||
+      hill.slug === "crystal-mountain-washington"
     ) ? washV : ASSET_V;
     fetch(url.replace(".svg?v=" + washV, ".wash.svg?v=" + washFileV)).then(function (res) {
       if (!res.ok) throw new Error("wash");
