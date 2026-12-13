@@ -1079,7 +1079,8 @@
     "lost-trail": "20261213ltr",
     "bear-valley": "20261213bvs",
     "crystal-mountain-washington": "20261213cmw",
-    "montana-snowbowl": "20261213msbw30"
+    "montana-snowbowl": "20261213msbw30",
+    "mission-ridge-2": "20261213mr2rc"
   };
 
   // Gore Mountain's plan sheet (job 20261213gore40) was turned 40 degrees clockwise.
