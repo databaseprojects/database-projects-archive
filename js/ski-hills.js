@@ -1072,7 +1072,8 @@
     "sugarbush-resort": "20261209sbt",
     "mount-snow": "20261209maps",
     "big-bear-ski-resort": "20261209bbpa",
-    "gore-mountain": "20261213gore40"
+    "gore-mountain": "20261213gore40",
+    "le-massif": "20261213lm"
   };
 
   // Gore Mountain's plan sheet (job 20261213gore40) was turned 40 degrees clockwise.

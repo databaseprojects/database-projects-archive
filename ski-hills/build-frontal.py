@@ -2007,6 +2007,8 @@ DEM_PAD = {
     # wash stopped short there on plan and bird's-eye. 1.8 and 2.6 still left
     # the zoomed bird's-eye bottom edge short; 4.0 reaches the frame after
     # the 15% pull-back (rotated lat/lon crop vs bird's-eye corners).
+    # A later check (pad 8.0) left the bird's-eye bottom-left the same: that
+    # corner is the St. Lawrence (WorldCover water), not a short crop.
     "le-massif": 4.0,
     # Station touristique Stoneham, zoomed out x1.05: BR+TL and other edges
     # past the default 1.0 crop. 1.8 still left TL short; 2.6 fills the zoomed

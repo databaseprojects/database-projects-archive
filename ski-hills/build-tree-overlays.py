@@ -1164,7 +1164,11 @@ def ski_apache_plan_frame(hill, geom_data):
 # baked turn is not a 48/904 PLAN_TURN refit. The tree wash uses the
 # order-free solved frame below. Grouse Mountain, 20261120gro.
 # Mount Snow is recorded so a zoom rebuild follows the baked pixels.
-PLAN_MATCHED_FRAME = {"grouse-mountain", "mount-snow", "big-bear-ski-resort"}
+# Le Massif's published plan is the negated bird's-eye facing (-264.4),
+# baked into the catalogue pixels and not listed in PLAN_TURN_DEG. A
+# north-up sample put the St. Lawrence in the right-hand corner, so that
+# corner drew with no trees. The solved frame samples the turned sheet.
+PLAN_MATCHED_FRAME = {"grouse-mountain", "mount-snow", "big-bear-ski-resort", "le-massif"}
 
 
 def matched_plan_frame(hill, geom_data, tol=1.0):
