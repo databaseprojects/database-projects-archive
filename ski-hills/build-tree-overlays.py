@@ -888,6 +888,9 @@ PLAN_TURN_DEG = {
     "sierra-at-tahoe-ski-resort": -148.65,
     # job 20261213gore40: 49.998441 -> 90.0 (published plan 40° CW; 49.998441 was the unlisted baked frame in usa/ny.json)
     "gore-mountain": 90.0,
+    # job 20261213msbw30: -42.620375 -> -12.62 (published plan 30° CW; -42.620375 was the unlisted baked frame in usa/mt.json).
+    # Clockwise increases this angle.
+    "montana-snowbowl": -12.62,
 }
 
 PLAN_TURN_SCALE = {
