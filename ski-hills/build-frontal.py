@@ -1206,9 +1206,12 @@ CAMERAS = {
     # The automatic render faced 77.0 (the 257.0 guess, flipped by
     # orient()). 257.0 is 180° further and turns that bird's-eye drawing
     # upside down. The sheet still frames the runs. Edit this number.
+    # job 20261213cmw: elevation 15.0 -> 25.0 (camera raised 10°, 10°
+    # steeper, more top-down, so the summit and ridgeline sit in the
+    # frame). Facing stays 257.0. Plan rotation is unchanged.
     "crystal-mountain-washington": {
         "facing": 257.0,
-        "elevation": 15.0,
+        "elevation": 25.0,
         "depth_scale": DEPTH_SCALE,
         "sun": {"elevation": SUN_ELEVATION, "intensity": SUN_INTENSITY, "ambient": SUN_AMBIENT},
     },
