@@ -1090,7 +1090,7 @@
     "bear-valley": "20261213bvr",
     "crystal-mountain-washington": "20261213cmwtop2",
     "solitude-mountain-resort": "20261213solr",
-    "montana-snowbowl": "20261213msbseam2",
+    "montana-snowbowl": "20261213msbrot30",
     "mission-ridge-2": "20261213mr2seam",
     "mont-sainte-anne": "20261213msaseam"
   };
@@ -1105,6 +1105,9 @@
   // Montana Snowbowl's plan sheet (job 20261213msbw30) was turned 30 degrees clockwise.
   // Contours sit under that job's key. The published tree wash was moved with the
   // same turn (job 20261213msbw30b) and sits under its own key.
+  // The bird's-eye (job 20261213msbrot30) is turned 30 degrees clockwise from the
+  // published heading. The sheet and its tree wash sit under that key. The plan
+  // sheet is unchanged. Band opacities stay 0.06/0.09/0.11/0.12 and the fill stays #336641.
   var CONTOUR_KEY = {
     "gore-mountain": "gore-mountain-20261213gore40",
     "crystal-mountain-washington": "crystal-mountain-washington-20261213cmw",
@@ -1118,7 +1121,8 @@
   // were. Band opacities stay 0.06/0.09/0.11/0.12 and the fill stays #336641.
   var FRONTAL_KEY = {
     "crystal-mountain-washington": "crystal-mountain-washington-20261213cmwtop2",
-    "mont-sainte-anne": "mont-sainte-anne-20261213msaseam"
+    "mont-sainte-anne": "mont-sainte-anne-20261213msaseam",
+    "montana-snowbowl": "montana-snowbowl-20261213msbrot30"
   };
 
   function contourKey(id) {
@@ -1629,7 +1633,7 @@
     ) ? washV : ASSET_V;
     var washUrl = url.replace(".svg?v=" + washV, ".wash.svg?v=" + washFileV);
     if (hill.slug === "montana-snowbowl") {
-      washUrl = R2_BASE + "frontal/montana-snowbowl-20261213msbseam2.wash.svg?v=" + washFileV;
+      washUrl = R2_BASE + "frontal/montana-snowbowl-20261213msbrot30.wash.svg?v=" + washFileV;
     }
     fetch(washUrl).then(function (res) {
       if (!res.ok) throw new Error("wash");
