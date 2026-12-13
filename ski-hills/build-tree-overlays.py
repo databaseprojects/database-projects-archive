@@ -882,6 +882,8 @@ PLAN_TURN_DEG = {
     # counter-clockwise in this frame. The 5% bounds zoom stays.
     # job 20261213sat20: -128.65 -> -148.65
     "sierra-at-tahoe-ski-resort": -148.65,
+    # job 20261213gore40: 49.998441 -> 90.0 (published plan 40° CW; 49.998441 was the unlisted baked frame in usa/ny.json)
+    "gore-mountain": 90.0,
 }
 
 PLAN_TURN_SCALE = {

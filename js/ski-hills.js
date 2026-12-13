@@ -229,7 +229,7 @@
     nh: "20261105g50",
     nj: "20261105g50",
     nm: "20261116t65",
-    ny: "20261105g50",
+    ny: "20261213gore40",
     or: "20261105g50",
     pa: "20261105g50",
     vt: "20261123kp10",
@@ -1071,8 +1071,20 @@
     "lutsen-mountains": "20261209maps",
     "sugarbush-resort": "20261209sbt",
     "mount-snow": "20261209maps",
-    "big-bear-ski-resort": "20261209bbpa"
+    "big-bear-ski-resort": "20261209bbpa",
+    "gore-mountain": "20261213gore40"
   };
+
+  // Gore Mountain's plan sheet (job 20261213gore40) was turned 40 degrees clockwise.
+  // Its contour and tree-wash files sit under new R2 keys, so the older objects
+  // stay as they were and the switch happens with this file.
+  var CONTOUR_KEY = {
+    "gore-mountain": "gore-mountain-20261213gore40"
+  };
+
+  function contourKey(id) {
+    return CONTOUR_KEY[id] || id;
+  }
 
   function assetV(slug) {
     return (slug && FRONTAL_V[slug]) || ASSET_V;
@@ -1279,7 +1291,7 @@
       return;
     }
     card._contourState = "loading";
-    fetch(R2_BASE + "contours/" + card.id + ".json?v=" + assetV(card.id)).then(function (res) {
+    fetch(R2_BASE + "contours/" + contourKey(card.id) + ".json?v=" + assetV(card.id)).then(function (res) {
       if (!res.ok) throw new Error("contour");
       return res.json();
     }).then(function (data) {
@@ -1478,7 +1490,7 @@
       else if (!card._washJsonLoading) {
         card._washJsonLoading = true;
         begin();
-        fetch(R2_BASE + "contours/" + card.id + ".wash.json?v=" + assetV(card.id)).then(function (res) {
+        fetch(R2_BASE + "contours/" + contourKey(card.id) + ".wash.json?v=" + assetV(card.id)).then(function (res) {
           if (!res.ok) throw new Error("wash");
           return res.json();
         }).then(function (data) {
@@ -1557,7 +1569,8 @@
       hill.slug === "lutsen-mountains" ||
       hill.slug === "mount-snow" ||
       hill.slug === "big-bear-ski-resort" ||
-      hill.slug === "sugarbush-resort"
+      hill.slug === "sugarbush-resort" ||
+      hill.slug === "gore-mountain"
     ) ? washV : ASSET_V;
     fetch(url.replace(".svg?v=" + washV, ".wash.svg?v=" + washFileV)).then(function (res) {
       if (!res.ok) throw new Error("wash");
