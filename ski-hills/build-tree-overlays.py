@@ -1339,7 +1339,9 @@ def generate_plan_tree_wash(slug, hill, geom_data, wc_path, conc_path, pixel_unm
     # continues about 0.6 in below that edge. Extra rows stay on the same
     # 2 px grid so the interior sample does not move.
     if slug == "montana-snowbowl":
-        y1 += 80.0
+        # 80 cleared the 0.6 in band. Another 70 reaches the bottom of the
+        # 1000-unit sheet on the lightbox fit, with room for the blur.
+        y1 += 150.0
 
     S = 2.0
     W = int(round((x1 - x0) * S))
