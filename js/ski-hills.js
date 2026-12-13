@@ -218,7 +218,7 @@
   };
   var US_FILE_VERSION = {
 
-    ca: "20261126nsz10",
+    ca: "20261213sat20",
     co: "20261127asmpad",
     id: "20261105g50",
     ma: "20261105g50",
@@ -258,7 +258,7 @@
   US_STATES.forEach(function (id) {
     catalogs["us-" + id] = {
       file: "usa/" + id + ".json?v=" + (US_FILE_VERSION[id] || "20261105g50"),
-      index: R2_BASE + "contours/usa-index.json?v=20261213gore40",
+      index: R2_BASE + "contours/usa-index.json?v=20261213sat20",
       label: US_STATE_NAMES[id]
     };
   });
@@ -1019,7 +1019,7 @@
     "snow-valley-mountain-resort": "20261116b1",
     "mount-cain-alpine-park": "20261116b1",
     "sasquatch-mountain-resort": "20261116sq",
-    "sierra-at-tahoe-ski-resort": "20261116b1",
+    "sierra-at-tahoe-ski-resort": "20261213sat20",
     "nipika": "20261116sky",
     "snowbird": "20261130sbz",
     "stevens-pass": "20261206spt10",
@@ -4723,7 +4723,7 @@
   onIdle(function () { ensureBoundaries().catch(function () {}); });
 
 
-  fetch("hill-index.json?v=20261213gore40").then(function (res) {
+  fetch("hill-index.json?v=20261213sat20").then(function (res) {
     if (!res.ok) throw new Error("index");
     return res.json();
   }).then(function (index) {
