@@ -225,7 +225,7 @@
     md: "20261105g50",
     me: "20261105g50",
     mi: "20261105g50",
-    mt: "20261209maps",
+    mt: "20261213msbw30",
     nh: "20261105g50",
     nj: "20261105g50",
     nm: "20261116t65",
@@ -258,7 +258,7 @@
   US_STATES.forEach(function (id) {
     catalogs["us-" + id] = {
       file: "usa/" + id + ".json?v=" + (US_FILE_VERSION[id] || "20261105g50"),
-      index: R2_BASE + "contours/usa-index.json?v=20261213sat20",
+      index: R2_BASE + "contours/usa-index.json?v=20261213msbw30",
       label: US_STATE_NAMES[id]
     };
   });
@@ -1075,20 +1075,46 @@
     "gore-mountain": "20261213gore40",
     "boyne-mountain": "20261213bmst",
     "le-massif": "20261213lm",
-    "attitash-mountain-resort": "20261213ati",
+    "attitash-mountain-resort": "20261213atx",
     "lost-trail": "20261213ltr",
-    "bear-valley": "20261213bvr"
+    "bear-valley": "20261213bvr",
+    "crystal-mountain-washington": "20261213cmw",
+    "solitude-mountain-resort": "20261213solr",
+    "montana-snowbowl": "20261213msbw30b",
+    "mission-ridge-2": "20261213mr2rc",
+    "mont-sainte-anne": "20261213msatilt"
   };
 
   // Gore Mountain's plan sheet (job 20261213gore40) was turned 40 degrees clockwise.
   // Its contour and tree-wash files sit under new R2 keys, so the older objects
   // stay as they were and the switch happens with this file.
+  // Crystal Mountain, Washington (job 20261213cmw): plan tree wash and bird's-eye
+  // sheet sit under new keys for the same reason.
+  // Montana Snowbowl's plan sheet (job 20261213msbw30) was turned 30 degrees clockwise.
+  // Contours sit under that job's key. The published tree wash was moved with the
+  // same turn (job 20261213msbw30b) and sits under its own key.
   var CONTOUR_KEY = {
-    "gore-mountain": "gore-mountain-20261213gore40"
+    "gore-mountain": "gore-mountain-20261213gore40",
+    "crystal-mountain-washington": "crystal-mountain-washington-20261213cmw",
+    "montana-snowbowl": "montana-snowbowl-20261213msbw30"
+  };
+
+  // Mont-Sainte-Anne's bird's-eye sheet (job 20261213msatilt) was tilted 10
+  // degrees steeper. The sheet sits under a new R2 key, so the older object
+  // stays as it was. The tree wash is not rebuilt and still loads from the
+  // original key.
+  var FRONTAL_KEY = {
+    "crystal-mountain-washington": "crystal-mountain-washington-20261213cmw",
+    "mont-sainte-anne": "mont-sainte-anne-20261213msatilt"
   };
 
   function contourKey(id) {
     return CONTOUR_KEY[id] || id;
+  }
+
+  function washKey(id) {
+    if (id === "montana-snowbowl") return "montana-snowbowl-20261213msbw30b";
+    return contourKey(id);
   }
 
   function assetV(slug) {
@@ -1097,7 +1123,7 @@
 
   function frontalUrl(hill) {
     var side = stackWanted(hill) ? sideName(hill) : "";
-    var file = side ? hill.slug + "-" + side : hill.slug;
+    var file = side ? hill.slug + "-" + side : ((FRONTAL_KEY && FRONTAL_KEY[hill.slug]) || hill.slug);
     var v = (hill && FRONTAL_V[hill.slug]) || ASSET_V;
     return R2_BASE + "frontal/" + file + ".svg?v=" + v;
   }
@@ -1495,7 +1521,7 @@
       else if (!card._washJsonLoading) {
         card._washJsonLoading = true;
         begin();
-        fetch(R2_BASE + "contours/" + contourKey(card.id) + ".wash.json?v=" + assetV(card.id)).then(function (res) {
+        fetch(R2_BASE + "contours/" + washKey(card.id) + ".wash.json?v=" + assetV(card.id)).then(function (res) {
           if (!res.ok) throw new Error("wash");
           return res.json();
         }).then(function (data) {
@@ -1579,9 +1605,19 @@
       hill.slug === "boyne-mountain" ||
       hill.slug === "attitash-mountain-resort" ||
       hill.slug === "lost-trail" ||
-      hill.slug === "bear-valley"
+      hill.slug === "bear-valley" ||
+      hill.slug === "crystal-mountain-washington" ||
+      hill.slug === "montana-snowbowl"
     ) ? washV : ASSET_V;
-    fetch(url.replace(".svg?v=" + washV, ".wash.svg?v=" + washFileV)).then(function (res) {
+    var washUrl = url.replace(".svg?v=" + washV, ".wash.svg?v=" + washFileV);
+    // Mont-Sainte-Anne's sheet moved to a new key. Its tree wash did not.
+    if (hill.slug === "mont-sainte-anne") {
+      washUrl = washUrl.replace(
+        "frontal/" + FRONTAL_KEY[hill.slug] + ".wash.svg",
+        "frontal/" + hill.slug + ".wash.svg"
+      );
+    }
+    fetch(washUrl).then(function (res) {
       if (!res.ok) throw new Error("wash");
       return res.text();
     }).then(function (frag) {
@@ -4731,7 +4767,7 @@
   onIdle(function () { ensureBoundaries().catch(function () {}); });
 
 
-  fetch("hill-index.json?v=20261213sat20").then(function (res) {
+  fetch("hill-index.json?v=20261213msbw30").then(function (res) {
     if (!res.ok) throw new Error("index");
     return res.json();
   }).then(function (index) {
