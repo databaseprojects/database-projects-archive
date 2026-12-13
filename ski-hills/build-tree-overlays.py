@@ -653,6 +653,10 @@ BE_OPACITY_MULTIPLIERS = load_opacity_multipliers(key="be_multipliers")
 
 
 def opacities_for(slug, count, view="plan"):
+    # Published plan bands for this hill. The shared four-band row is lighter.
+    # Geometry stays the solved-frame sample; these steps are the file's.
+    if view == "plan" and slug == "mont-sainte-anne" and count == 4:
+        return (0.05, 0.07, 0.09, 0.12)
     ops = BAND_OPACITY_BY_COUNT.get(count, ())
     factor = OPACITY_MULTIPLIERS.get(slug, 1.0)
     if view == "be":
@@ -1180,12 +1184,18 @@ def ski_apache_plan_frame(hill, geom_data):
 # (not a 48/904 PLAN_TURN refit). The old wash sampled a WorldCover crop
 # whose straight latitude edge drew as a diagonal in that frame. The
 # solved frame keeps the turn and lets a full land-cover raster cross it.
+# Mont-Sainte-Anne: the published plan is a baked similarity, scale
+# 0.272 px/m. From north-positive metres the map is a reflection; after
+# an east-west flip the rotation is about −112°. It is not in
+# PLAN_TURN_DEG. A north-up sample turned the forest against the runs.
+# The solved frame samples the baked sheet. Job 20261213msaplanfix.
 PLAN_MATCHED_FRAME = {
     "grouse-mountain",
     "mount-snow",
     "big-bear-ski-resort",
     "le-massif",
     "crystal-mountain-washington",
+    "mont-sainte-anne",
 }
 
 
@@ -1345,13 +1355,22 @@ def generate_plan_tree_wash(slug, hill, geom_data, wc_path, conc_path, pixel_unm
         # 80 cleared the 0.6 in band. Another 70 reaches the bottom of the
         # 1000-unit sheet on the lightbox fit, with room for the blur.
         y1 += 150.0
+    if slug == "mont-sainte-anne":
+        # The 16×16 frame is about x −184…1059, y −103…1103. The default
+        # window ends near y = 1080, short of that frame. Job 20261213msaseam
+        # covered x −260…1180, y −230…1200. Keep that margin when the wash
+        # is sampled in the solved frame.
+        x0 = min(x0, -260.0)
+        y0 = min(y0, -230.0)
+        x1 = max(x1, 1180.0)
+        y1 = max(y1, 1200.0)
 
     S = 2.0
     W = int(round((x1 - x0) * S))
     H = int(round((y1 - y0) * S))
     # A hill whose stored drawing is far from the 1000px frame would otherwise
     # rasterize a huge grid. Keep the same window and thin the sample.
-    max_cells = 9_000_000 if slug == "montana-snowbowl" else 6_000_000
+    max_cells = 9_000_000 if slug in ("montana-snowbowl", "mont-sainte-anne") else 6_000_000
     cells = W * H
     if cells > max_cells and cells > 0:
         S *= (max_cells / cells) ** 0.5
