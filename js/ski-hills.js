@@ -1082,7 +1082,7 @@
     "solitude-mountain-resort": "20261213solr",
     "montana-snowbowl": "20261213msbw30",
     "mission-ridge-2": "20261213mr2rc",
-    "mont-sainte-anne": "20261213msatilt"
+    "mont-sainte-anne": "20261213msawash"
   };
 
   // Gore Mountain's plan sheet (job 20261213gore40) was turned 40 degrees clockwise.
@@ -1099,9 +1099,9 @@
   };
 
   // Mont-Sainte-Anne's bird's-eye sheet (job 20261213msatilt) was tilted 10
-  // degrees steeper. The sheet sits under a new R2 key, so the older object
-  // stays as it was. The tree wash is not rebuilt and still loads from the
-  // original key.
+  // degrees steeper. The sheet and its tree wash sit under new R2 keys, so
+  // the older objects stay as they were. The wash is the same forest data
+  // projected in that camera, with the published band opacities.
   var FRONTAL_KEY = {
     "crystal-mountain-washington": "crystal-mountain-washington-20261213cmw",
     "mont-sainte-anne": "mont-sainte-anne-20261213msatilt"
@@ -1606,17 +1606,10 @@
       hill.slug === "lost-trail" ||
       hill.slug === "bear-valley" ||
       hill.slug === "crystal-mountain-washington" ||
-      hill.slug === "montana-snowbowl"
+      hill.slug === "montana-snowbowl" ||
+      hill.slug === "mont-sainte-anne"
     ) ? washV : ASSET_V;
-    var washUrl = url.replace(".svg?v=" + washV, ".wash.svg?v=" + washFileV);
-    // Mont-Sainte-Anne's sheet moved to a new key. Its tree wash did not.
-    if (hill.slug === "mont-sainte-anne") {
-      washUrl = washUrl.replace(
-        "frontal/" + FRONTAL_KEY[hill.slug] + ".wash.svg",
-        "frontal/" + hill.slug + ".wash.svg"
-      );
-    }
-    fetch(washUrl).then(function (res) {
+    fetch(url.replace(".svg?v=" + washV, ".wash.svg?v=" + washFileV)).then(function (res) {
       if (!res.ok) throw new Error("wash");
       return res.text();
     }).then(function (frag) {
