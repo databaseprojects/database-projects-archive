@@ -1080,7 +1080,7 @@
     "bear-valley": "20261213bvr",
     "crystal-mountain-washington": "20261213cmw",
     "solitude-mountain-resort": "20261213solr",
-    "montana-snowbowl": "20261213msbw30b",
+    "montana-snowbowl": "20261213msbseam",
     "mission-ridge-2": "20261213mr2seam",
     "mont-sainte-anne": "20261213msawash"
   };
@@ -1113,7 +1113,7 @@
   }
 
   function washKey(id) {
-    if (id === "montana-snowbowl") return "montana-snowbowl-20261213msbw30b";
+    if (id === "montana-snowbowl") return "montana-snowbowl-20261213msbseam";
     return contourKey(id);
   }
 
@@ -1611,7 +1611,11 @@
       hill.slug === "mont-sainte-anne" ||
       hill.slug === "mission-ridge-2"
     ) ? washV : ASSET_V;
-    fetch(url.replace(".svg?v=" + washV, ".wash.svg?v=" + washFileV)).then(function (res) {
+    var washUrl = url.replace(".svg?v=" + washV, ".wash.svg?v=" + washFileV);
+    if (hill.slug === "montana-snowbowl") {
+      washUrl = R2_BASE + "frontal/montana-snowbowl-20261213msbseam.wash.svg?v=" + washFileV;
+    }
+    fetch(washUrl).then(function (res) {
       if (!res.ok) throw new Error("wash");
       return res.text();
     }).then(function (frag) {

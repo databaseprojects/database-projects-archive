@@ -1334,13 +1334,19 @@ def generate_plan_tree_wash(slug, hill, geom_data, wc_path, conc_path, pixel_unm
     x1 = math.ceil(ux_max / 10.0) * 10.0
     y0 = math.floor(uy_min / 10.0) * 10.0
     y1 = math.ceil(uy_max / 10.0) * 10.0
+    # Montana Snowbowl's published wash is the north-up sheet turned with
+    # the plan, clipped on a horizontal near y = 1022. The 16×16 print
+    # continues about 0.6 in below that edge. Extra rows stay on the same
+    # 2 px grid so the interior sample does not move.
+    if slug == "montana-snowbowl":
+        y1 += 80.0
 
     S = 2.0
     W = int(round((x1 - x0) * S))
     H = int(round((y1 - y0) * S))
     # A hill whose stored drawing is far from the 1000px frame would otherwise
     # rasterize a huge grid. Keep the same window and thin the sample.
-    max_cells = 6_000_000
+    max_cells = 9_000_000 if slug == "montana-snowbowl" else 6_000_000
     cells = W * H
     if cells > max_cells and cells > 0:
         S *= (max_cells / cells) ** 0.5
@@ -1825,6 +1831,18 @@ def frontal_wash_markup(bands):
     return "".join(parts)
 
 
+def frontal_canvas(slug):
+    """Paper window of the bird's-eye wash raster, (x0, y0, x1, y1).
+
+    The shared sheet is a 20-unit bleed around 0..1000. Montana Snowbowl's
+    16×16 print reaches about paper y = -60, so that sheet continues to -80,
+    past -65, and the blur stays off the print edge. Other hills are unchanged.
+    """
+    if slug == "montana-snowbowl":
+        return (-20.0, -80.0, 1020.0, 1020.0)
+    return (-20.0, -20.0, 1020.0, 1020.0)
+
+
 def generate_birdseye_tree_wash(slug, runs, lifts, arr, gt, wc_path, conc_path, src_svg_path, out_svg_path, facing_override=None):
     """Generate full-frame Bird's-eye treeWash path d across the entire DEM terrain sheet.
 
@@ -1935,7 +1953,9 @@ def generate_birdseye_tree_wash(slug, runs, lifts, arr, gt, wc_path, conc_path, 
     PX = (p00_x + SX * dpx_dsx).astype(np.float32)
     PY = (p00_y + SY * dpy_dsy).astype(np.float32)
 
-    in_frame = valid & (PX >= -60.0) & (PX <= 1060.0) & (PY >= -60.0) & (PY <= 1060.0)
+    _cx0, canvas_y0, _cx1, _cy1 = frontal_canvas(slug)
+    py_lo = canvas_y0 if slug == "montana-snowbowl" else -60.0
+    in_frame = valid & (PX >= -60.0) & (PX <= 1060.0) & (PY >= py_lo) & (PY <= 1060.0)
     # A quad with trees on only the visible side of a ridge still has to be
     # tested. Gating on the four-corner average dropped that square, and the
     # wash stopped a cell below the skyline.
@@ -1966,10 +1986,11 @@ def generate_birdseye_tree_wash(slug, runs, lifts, arr, gt, wc_path, conc_path, 
 
     # 20 SVG-unit bleed around 0..1000 x 0..1000 so Gaussian blur has zero edge drop-off at 0/1000
     # Placed outside #sh-contour-fade-<slug> so tree overlays have a clean hard edge.
-    BLEED = 20.0
+    # Montana Snowbowl lengthens the top of this window; see frontal_canvas.
+    x0p, y0p, x1p, y1p = frontal_canvas(slug)
     S = 2.0
-    CW = int(round((1000.0 + 2.0 * BLEED) * S))
-    CH = CW
+    CW = int(round((x1p - x0p) * S))
+    CH = int(round((y1p - y0p) * S))
     canvas = Image.new("L", (CW, CH), 0)
     draw = ImageDraw.Draw(canvas)
     conc_canvas = Image.new("L", (CW, CH), 0)
@@ -2058,7 +2079,7 @@ def generate_birdseye_tree_wash(slug, runs, lifts, arr, gt, wc_path, conc_path, 
             cm = sum(cv) / len(cv)
             fill_c = int(round(max(0.0, min(1.0, cm)) * 255.0))
             for ring in rings:
-                quad = [((x + BLEED) * S, (y + BLEED) * S) for x, y in ring]
+                quad = [((x - x0p) * S, (y - y0p) * S) for x, y in ring]
                 draw.polygon(quad, fill=val)
                 draw_c.polygon(quad, fill=fill_c)
 
@@ -2086,7 +2107,7 @@ def generate_birdseye_tree_wash(slug, runs, lifts, arr, gt, wc_path, conc_path, 
         coords = []
         for pair in m_pts.group(1).strip().split():
             x_s, y_s = pair.split(",")
-            coords.append(((float(x_s) + BLEED) * S, (float(y_s) + BLEED) * S))
+            coords.append(((float(x_s) - x0p) * S, (float(y_s) - y0p) * S))
         if len(coords) >= 2:
             half_width = (sw / 2.0 + 2.0) * S
             buffered_geoms.append((LineString(coords).buffer(half_width, cap_style=1, join_style=1), 1))
@@ -2107,7 +2128,7 @@ def generate_birdseye_tree_wash(slug, runs, lifts, arr, gt, wc_path, conc_path, 
     # diagonal instead of a castle wall. Plan washes stay at 0.65.
     bands = band_paths(
         labels,
-        [scale_to_1000, 0.0, 0.0, scale_to_1000, -BLEED, -BLEED],
+        [scale_to_1000, 0.0, 0.0, scale_to_1000, x0p, y0p],
         simplify_tol=TREE_SMOOTH[slug][2] if slug in TREE_SMOOTH else 1.2,
         slug=slug,
         view="be",
