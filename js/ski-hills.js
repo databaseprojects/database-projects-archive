@@ -1077,7 +1077,7 @@
     "le-massif": "20261213lm",
     "attitash-mountain-resort": "20261213ati",
     "lost-trail": "20261213ltr",
-    "bear-valley": "20261213bvs"
+    "bear-valley": "20261213bvr"
   };
 
   // Gore Mountain's plan sheet (job 20261213gore40) was turned 40 degrees clockwise.
