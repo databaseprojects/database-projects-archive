@@ -1090,7 +1090,7 @@
     "solitude-mountain-resort": "20261213solr",
     "montana-snowbowl": "20261213msbseam",
     "mission-ridge-2": "20261213mr2seam",
-    "mont-sainte-anne": "20261213msawash"
+    "mont-sainte-anne": "20261213msaseam"
   };
 
   // Gore Mountain's plan sheet (job 20261213gore40) was turned 40 degrees clockwise.
@@ -1109,12 +1109,14 @@
   };
 
   // Mont-Sainte-Anne's bird's-eye sheet (job 20261213msatilt) was tilted 10
-  // degrees steeper. The sheet and its tree wash sit under new R2 keys, so
-  // the older objects stay as they were. The wash is the same forest data
-  // projected in that camera, with the published band opacities.
+  // degrees steeper. Job 20261213msaseam extends that same tree wash past the
+  // clipped top so the 16x16 frame is covered. The sheet is unchanged and
+  // sits under the new key with the wash, so the older objects stay as they
+  // were. The plan wash keeps 0.05/0.07/0.09/0.12 and the bird's-eye wash
+  // keeps 0.06/0.09/0.11/0.12. The fill stays #336641.
   var FRONTAL_KEY = {
     "crystal-mountain-washington": "crystal-mountain-washington-20261213cmwtop",
-    "mont-sainte-anne": "mont-sainte-anne-20261213msatilt"
+    "mont-sainte-anne": "mont-sainte-anne-20261213msaseam"
   };
 
   function contourKey(id) {
@@ -1123,6 +1125,10 @@
 
   function washKey(id) {
     if (id === "montana-snowbowl") return "montana-snowbowl-20261213msbseam";
+    // Mont-Sainte-Anne's plan wash (job 20261213msaseam) is extended past the
+    // clipped edge so the 16x16 frame is covered. The contour file stays.
+    // Plan bands stay 0.05/0.07/0.09/0.12.
+    if (id === "mont-sainte-anne") return "mont-sainte-anne-20261213msaseam";
     return contourKey(id);
   }
 
