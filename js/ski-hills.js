@@ -10,6 +10,7 @@
     "aspen-snowmass": "https://i0rg0r-v3.myshopify.com/products/aspen-snowmass",
     "attitash-mountain-resort": "https://i0rg0r-v3.myshopify.com/products/attitash-mountain-resort",
     "banff-sunshine-village": "https://i0rg0r-v3.myshopify.com/products/banff-sunshine-village",
+    "bear-valley": "https://i0rg0r-v3.myshopify.com/products/bear-valley",
     "beaver-creek": "https://i0rg0r-v3.myshopify.com/products/beaver-creek",
     "big-sky-resort": "https://i0rg0r-v3.myshopify.com/products/big-sky-resort",
     "big-white-ski-resort": "https://i0rg0r-v3.myshopify.com/products/big-white-ski-resort",
@@ -23,11 +24,13 @@
     "brundage-mountain": "https://i0rg0r-v3.myshopify.com/products/brundage-mountain",
     "burke-mountain-resort": "https://i0rg0r-v3.myshopify.com/products/burke-mountain-resort",
     "buttermilk": "https://i0rg0r-v3.myshopify.com/products/buttermilk",
+    "camelback-mountain-resort": "https://i0rg0r-v3.myshopify.com/products/camelback-mountain-resort",
     "cannon-mountain": "https://i0rg0r-v3.myshopify.com/products/cannon-mountain",
     "castle-mountain-resort": "https://i0rg0r-v3.myshopify.com/products/castle-mountain-resort",
     "copper-mountain": "https://i0rg0r-v3.myshopify.com/products/copper-mountain",
     "cranmore-mountain-resort": "https://i0rg0r-v3.myshopify.com/products/cranmore-mountain-resort",
     "crested-butte-mountain-resort": "https://i0rg0r-v3.myshopify.com/products/crested-butte-mountain-resort",
+    "crystal-mountain-washington": "https://i0rg0r-v3.myshopify.com/products/crystal-mountain-washington",
     "cypress-mountain": "https://i0rg0r-v3.myshopify.com/products/cypress-mountain",
     "deer-valley-resort": "https://i0rg0r-v3.myshopify.com/products/deer-valley-resort",
     "fernie-alpine-resort": "https://i0rg0r-v3.myshopify.com/products/fernie-alpine-resort",
@@ -45,9 +48,11 @@
     "kirkwood-mountain-resort": "https://i0rg0r-v3.myshopify.com/products/kirkwood-mountain-resort",
     "lake-louise-ski-area": "https://i0rg0r-v3.myshopify.com/products/lake-louise",
     "loon-mountain-resort": "https://i0rg0r-v3.myshopify.com/products/loon-mountain-resort",
+    "lost-trail": "https://i0rg0r-v3.myshopify.com/products/lost-trail",
     "loveland-basin-ski-area": "https://i0rg0r-v3.myshopify.com/products/loveland-basin-ski-area",
     "mammoth-mountain": "https://i0rg0r-v3.myshopify.com/products/mammoth-mountain",
     "marmot-basin": "https://i0rg0r-v3.myshopify.com/products/marmot-basin",
+    "mission-ridge-2": "https://i0rg0r-v3.myshopify.com/products/mission-ridge-2",
     "monarch-mountain": "https://i0rg0r-v3.myshopify.com/products/monarch-mountain",
     "mont-tremblant-resort-station-mont-tremblant": "https://i0rg0r-v3.myshopify.com/products/mont-tremblant-resort-station-mont-tremblant",
     "mount-rose-ski-tahoe": "https://i0rg0r-v3.myshopify.com/products/mount-rose-ski-tahoe",
@@ -1078,12 +1083,12 @@
     "aspen-highlands": "20261127ahl10cw",
     "loon-mountain-resort": "20261206lntg",
     "hunter-mountain": "20261206hunterbe",
-    "lutsen-mountains": "20261209maps",
+    "lutsen-mountains": "20261213lutilt10",
     "sugarbush-resort": "20261209sbt",
     "mount-snow": "20261209maps",
     "big-bear-ski-resort": "20261209bbpa",
     "gore-mountain": "20261213gore40",
-    "boyne-mountain": "20261213bmst",
+    "boyne-mountain": "20261213bmwash",
     "le-massif": "20261213lm",
     "attitash-mountain-resort": "20261213atx",
     "lost-trail": "20261213ltse",
@@ -1093,7 +1098,8 @@
     "montana-snowbowl": "20261213msbrot30",
     "mission-ridge-2": "20261213mr2seam",
     "mont-sainte-anne": "20261213msaplanfix",
-    "smugglers-notch-resort": "20261213smugrot25"
+    "smugglers-notch-resort": "20261213smugrot25",
+    "jay-peak-resort": "20261213jayplanfix"
   };
 
   // Gore Mountain's plan sheet (job 20261213gore40) was turned 40 degrees clockwise.
@@ -1109,6 +1115,10 @@
   // The bird's-eye (job 20261213msbrot30) is turned 30 degrees clockwise from the
   // published heading. The sheet and its tree wash sit under that key. The plan
   // sheet is unchanged. Band opacities stay 0.06/0.09/0.11/0.12 and the fill stays #336641.
+  // Boyne Mountain's plan (job 20261213bmfl) adds intermediate contours in the
+  // wide gaps, including the flat base that left a blank strip on the 16x16
+  // print. The tree wash stays on the published key (job 20261213bmwash), so
+  // the existing sheet is not copied or rebaked.
   // Smugglers' Notch plan and bird's-eye (job 20261213smugrot25) are each turned
   // 25 degrees clockwise. The plan contours and plan wash share one key. The
   // bird's-eye sheet and its wash share another. The tree paths move with the
@@ -1117,6 +1127,7 @@
     "gore-mountain": "gore-mountain-20261213gore40",
     "crystal-mountain-washington": "crystal-mountain-washington-20261213cmw",
     "montana-snowbowl": "montana-snowbowl-20261213msbw30",
+    "boyne-mountain": "boyne-mountain-20261213bmfl",
     "smugglers-notch-resort": "smugglers-notch-resort-20261213smugrot25"
   };
 
@@ -1129,11 +1140,18 @@
   // crests. Job 20261213smugrot25 turns that clipped sheet 25 degrees
   // clockwise. The sheet and the tree wash sit under the new key, so the
   // older objects stay as they were. The 12 m crest clip stays.
+  // Lutsen Mountains' bird's-eye (job 20261213lutilt10) is tilted 10 degrees
+  // higher (elevation 15 to 25, pitch 75 to 65). Facing stays 294.1 and
+  // frame_scale stays 1.0. The sheet and its tree wash were regenerated
+  // with that camera and sit under the new key, so the older objects stay
+  // as they were. The plan sheet is unchanged. Band opacities stay
+  // 0.03/0.05/0.08/0.11 and the fill stays #336641.
   var FRONTAL_KEY = {
     "crystal-mountain-washington": "crystal-mountain-washington-20261213cmwtop2",
     "mont-sainte-anne": "mont-sainte-anne-20261213msaseam",
     "montana-snowbowl": "montana-snowbowl-20261213msbrot30",
-    "smugglers-notch-resort": "smugglers-notch-resort-20261213smugrot25"
+    "smugglers-notch-resort": "smugglers-notch-resort-20261213smugrot25",
+    "lutsen-mountains": "lutsen-mountains-20261213lutilt10"
   };
 
   function contourKey(id) {
@@ -1141,11 +1159,17 @@
   }
 
   function washKey(id) {
+    if (id === "boyne-mountain") return "boyne-mountain";
     if (id === "montana-snowbowl") return "montana-snowbowl-20261213msbseam2";
     // Mont-Sainte-Anne's plan wash (job 20261213msaplanfix) is sampled in the
     // baked plan frame. Coverage still reaches the 16x16 frame edges. The
     // contour file and the bird's-eye sheet stay on their earlier keys.
     if (id === "mont-sainte-anne") return "mont-sainte-anne-20261213msaplanfix";
+    // Jay Peak's plan wash (job 20261213jayplanfix) is sampled in the baked
+    // plan frame. The contour file and the bird's-eye sheet stay on their
+    // earlier keys. Band opacities stay 0.05/0.07/0.09/0.12 and the fill
+    // stays #336641.
+    if (id === "jay-peak-resort") return "jay-peak-resort-20261213jayplanfix";
     return contourKey(id);
   }
 

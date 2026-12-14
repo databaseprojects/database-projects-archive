@@ -1724,8 +1724,14 @@ CAMERAS = {
     # nudge orient() (2026-11-05).
     # job 20261209maps: facing 269.1 -> 294.1 (25° counter-clockwise on screen).
     # Plan is a separate 15° clockwise turn. Strokes stay 2.2 / 1.7.
+    # job 20261213lutilt10: elevation 15.0 -> 25.0 (10° higher, more top-down;
+    # pitch 75 -> 65). Facing stays 294.1. frame_scale stays 1.0. The US
+    # sheet is refit with edge margin 70: margin scale 0.969, vcenter -16.8.
+    # The plan view is not rebuilt. Strokes stay 2.2 / 1.7.
     "lutsen-mountains": {
         "facing": 294.1,
+        "elevation": 25.0,
+        "frame_scale": 1.0,
         "run_width": 2.2,
         "lift_width": 1.7,
     },
@@ -2129,6 +2135,8 @@ DEM_PAD = {
     # Mont-Sainte-Anne / Snowbird / Sasquatch (2026-11-05).
     # job 20261209maps: 1.8 -> 2.6 after another 25° counter-clockwise
     # bird's-eye turn and a 15° clockwise plan turn.
+    # job 20261213lutilt10: 2.6 still reaches the frame after the 10° higher
+    # camera. The plan view is not rebuilt.
     "lutsen-mountains": 2.6,
     # job 20261209maps: plan and bird's-eye both turned 22° counter-clockwise.
     "whitefish-mountain-resort": 2.6,

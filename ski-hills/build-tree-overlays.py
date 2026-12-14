@@ -474,6 +474,10 @@ TREE_STEP_DIV = {
     # tree gaps. A finer ground step keeps quads under the 32 px limit and
     # reaches the crest, same approach as Kicking Horse.
     "loon-mountain-resort": 3,
+    # Lutsen Mountains, job 20261213lutilt10. The tilted camera's default
+    # step left mesh-column stairs on the skyline. A finer step only.
+    # Colour, opacities and the blur stay as they are.
+    "lutsen-mountains": 4,
 }
 # Opt-in sub-cell smoothing for a bird's-eye wash: (ground step divisor,
 # canvas blur sigma in canvas px, simplify tolerance in sheet px). At a
@@ -656,6 +660,10 @@ def opacities_for(slug, count, view="plan"):
     # Published plan bands for this hill. The shared four-band row is lighter.
     # Geometry stays the solved-frame sample; these steps are the file's.
     if view == "plan" and slug == "mont-sainte-anne" and count == 4:
+        return (0.05, 0.07, 0.09, 0.12)
+    # Jay Peak's published plan bands. The shared four-band row is lighter.
+    # Geometry is the solved-frame sample; these steps stay as they are.
+    if view == "plan" and slug == "jay-peak-resort" and count == 4:
         return (0.05, 0.07, 0.09, 0.12)
     ops = BAND_OPACITY_BY_COUNT.get(count, ())
     factor = OPACITY_MULTIPLIERS.get(slug, 1.0)
@@ -1189,6 +1197,10 @@ def ski_apache_plan_frame(hill, geom_data):
 # an east-west flip the rotation is about −112°. It is not in
 # PLAN_TURN_DEG. A north-up sample turned the forest against the runs.
 # The solved frame samples the baked sheet. Job 20261213msaplanfix.
+# Jay Peak Resort: the published plan is a baked similarity, scale
+# about 0.270 px/m, rotation about 117.9°. It is not in PLAN_TURN_DEG.
+# A north-up sample turned the forest against the runs. The solved
+# frame samples the baked sheet. Job 20261213jayplanfix.
 # Smugglers' Notch: the published plan is a baked similarity, −148.75°
 # at 0.229 px/m. It is not a 48/904 PLAN_TURN refit and it is not in
 # PLAN_TURN_DEG. A north-up sample would turn the forest against the
@@ -1202,6 +1214,7 @@ PLAN_MATCHED_FRAME = {
     "le-massif",
     "crystal-mountain-washington",
     "mont-sainte-anne",
+    "jay-peak-resort",
     "smugglers-notch-resort",
 }
 
