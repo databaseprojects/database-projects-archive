@@ -1099,7 +1099,7 @@
     "montana-snowbowl": "20261213msbrot30",
     "mission-ridge-2": "20261213mr2seam",
     "mont-sainte-anne": "20261213msaplanfix",
-    "smugglers-notch-resort": "20261213smugrot25",
+    "smugglers-notch-resort": "20261214smugsouth",
     "jay-peak-resort": "20261213jayplanfix"
   };
 
@@ -1121,15 +1121,19 @@
   // print. The tree wash stays on the published key (job 20261213bmwash), so
   // the existing sheet is not copied or rebaked.
   // Smugglers' Notch plan and bird's-eye (job 20261213smugrot25) are each turned
-  // 25 degrees clockwise. The plan contours and plan wash share one key. The
-  // bird's-eye sheet and its wash share another. The tree paths move with the
-  // terrain. Band opacities stay as published and the fill stays #336641.
+  // 25 degrees clockwise. The bird's-eye sheet and its wash share one key.
+  // Job 20261214smugsouth extends the plan contour window 25 units past the
+  // south edge, about 0.33 in on the 16×16 print, so the lines continue
+  // through the blank band above the caption. Vertices inside the previous
+  // window are unchanged. The plan wash stays on the turned sheet. The tree
+  // paths are not rebuilt. Band opacities stay as published and the fill
+  // stays #336641.
   var CONTOUR_KEY = {
     "gore-mountain": "gore-mountain-20261213gore40",
     "crystal-mountain-washington": "crystal-mountain-washington-20261213cmw",
     "montana-snowbowl": "montana-snowbowl-20261213msbw30",
     "boyne-mountain": "boyne-mountain-20261213bmfl",
-    "smugglers-notch-resort": "smugglers-notch-resort-20261213smugrot25"
+    "smugglers-notch-resort": "smugglers-notch-resort-20261214smugsouth"
   };
 
   // Mont-Sainte-Anne's bird's-eye sheet (job 20261213msatilt) was tilted 10
@@ -1176,6 +1180,9 @@
     // earlier keys. Band opacities stay 0.03/0.05/0.08/0.11 and the fill
     // stays #336641.
     if (id === "snowbird") return "snowbird-20261214sbtree";
+    // Smugglers' Notch plan contours (job 20261214smugsouth) extend past the
+    // south edge. The plan wash stays on the turned sheet.
+    if (id === "smugglers-notch-resort") return "smugglers-notch-resort-20261213smugrot25";
     return contourKey(id);
   }
 

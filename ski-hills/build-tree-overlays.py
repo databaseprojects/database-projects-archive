@@ -2302,6 +2302,16 @@ PLAN_CONTOUR_STEP = {
     "smugglers-notch-resort": 50,
 }
 
+# Extra downward reach of the plan contour window, in stored plan units
+# (+y, the south edge of the plan art). The tree wash window is not
+# changed. Smugglers' Notch: 25 units continues the lines about 0.33 in
+# further down on the 16×16 print, through the blank band above the
+# caption. Vertices already inside the previous window stay as published.
+# Job 20261214smugsouth.
+PLAN_CONTOUR_SOUTH = {
+    "smugglers-notch-resort": 25.0,
+}
+
 
 def plan_card_window(slug):
     """Unshifted plan window the card and the lightbox draw, plus 25 units."""
@@ -2327,6 +2337,7 @@ def rebuild_plan_contours(slug, to_px, dem_path, step):
     import contourpy
 
     x0, y0, x1, y1 = plan_card_window(slug)
+    y1 += PLAN_CONTOUR_SOUTH.get(slug, 0.0)
     with rasterio.open(dem_path) as ds:
         arr = ds.read(1).astype(np.float64)
         tf = ds.transform
