@@ -1019,6 +1019,10 @@
 
 
   var ASSET_V = "20261116bvc";
+  // Bird's-eye contour sheets only. Plan contours, washes and every other
+  // asset stay on FRONTAL_V or ASSET_V. This follows the clipped sheets
+  // uploaded from main 3939c67.
+  var FRONTAL_SHEET_V = "20261214clip";
   // Mt. Bachelor frontal only. Upper-left contours were restored.
   var FRONTAL_V = {
     "mt-bachelor": "20261110bach",
@@ -1204,8 +1208,7 @@
   function frontalUrl(hill) {
     var side = stackWanted(hill) ? sideName(hill) : "";
     var file = side ? hill.slug + "-" + side : ((FRONTAL_KEY && FRONTAL_KEY[hill.slug]) || hill.slug);
-    var v = (hill && FRONTAL_V[hill.slug]) || ASSET_V;
-    return R2_BASE + "frontal/" + file + ".svg?v=" + v;
+    return R2_BASE + "frontal/" + file + ".svg?v=" + FRONTAL_SHEET_V;
   }
 
   function frontalArt(hill) {
@@ -1692,7 +1695,7 @@
       hill.slug === "mission-ridge-2" ||
       hill.slug === "smugglers-notch-resort"
     ) ? washV : ASSET_V;
-    var washUrl = url.replace(".svg?v=" + washV, ".wash.svg?v=" + washFileV);
+    var washUrl = url.replace(".svg?v=" + FRONTAL_SHEET_V, ".wash.svg?v=" + washFileV);
     if (hill.slug === "montana-snowbowl") {
       washUrl = R2_BASE + "frontal/montana-snowbowl-20261213msbrot30.wash.svg?v=" + washFileV;
     }
