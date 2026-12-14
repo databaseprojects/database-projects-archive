@@ -21,6 +21,10 @@ CONTOUR_CLIP_MARGIN = 4.0
 # Only the written stroke is clipped to CONTOUR_CLIP_MARGIN.
 CONTOUR_FAR_CULL = 220.0
 
+# Douglas-Peucker tolerance, in sheet units. Endpoints stay put, so a
+# stroke that was clipped to the frame margin still meets that edge.
+CONTOUR_SIMPLIFY_TOLERANCE = 0.1
+
 
 def clip_bounds(margin=None):
     pad = CONTOUR_CLIP_MARGIN if margin is None else float(margin)
@@ -167,3 +171,67 @@ def inside_index_ok(points, pieces, margin=None):
     want_set = set(want)
     interior = [src for src in collapsed if src in want_set]
     return interior == want
+
+
+def _farthest(xs, ys, i, j):
+    """Index and squared distance of the vertex farthest from segment i-j."""
+    if j <= i + 1:
+        return -1, 0.0
+    x0 = xs[i]
+    y0 = ys[i]
+    dx = xs[j] - x0
+    dy = ys[j] - y0
+    seg_x = xs[i + 1 : j]
+    seg_y = ys[i + 1 : j]
+    denom = dx * dx + dy * dy
+    if denom == 0.0:
+        dist2 = (seg_x - x0) ** 2 + (seg_y - y0) ** 2
+    else:
+        t = ((seg_x - x0) * dx + (seg_y - y0) * dy) / denom
+        if t.min() < 0.0 or t.max() > 1.0:
+            t = t.clip(0.0, 1.0)
+        dist2 = (seg_x - (x0 + t * dx)) ** 2 + (seg_y - (y0 + t * dy)) ** 2
+    k = int(dist2.argmax())
+    return i + 1 + k, float(dist2[k])
+
+
+def simplify_indices(xs, ys, tolerance=None):
+    """Douglas-Peucker. The first and last index are always kept.
+
+    `xs` and `ys` are sequences of sheet coordinates. A vertex is dropped
+    when it lies within `tolerance` of the kept segment.
+    """
+    import numpy as np
+
+    tol = CONTOUR_SIMPLIFY_TOLERANCE if tolerance is None else float(tolerance)
+    xs = np.asarray(xs, dtype=np.float64)
+    ys = np.asarray(ys, dtype=np.float64)
+    n = int(xs.shape[0])
+    if n <= 2:
+        return list(range(n))
+    tol2 = tol * tol
+    keep = np.zeros(n, dtype=bool)
+    keep[0] = True
+    keep[n - 1] = True
+    stack = [(0, n - 1)]
+    while stack:
+        i, j = stack.pop()
+        idx, dist2 = _farthest(xs, ys, i, j)
+        if idx < 0 or dist2 <= tol2:
+            continue
+        keep[idx] = True
+        stack.append((i, idx))
+        stack.append((idx, j))
+    return [i for i in range(n) if keep[i]]
+
+
+def simplify_polyline(points, tolerance=None):
+    """Sheet-unit polyline. Endpoints are unchanged."""
+    if len(points) < 3:
+        return list(points)
+    xs = [float(p[0]) for p in points]
+    ys = [float(p[1]) for p in points]
+    idx = simplify_indices(xs, ys, tolerance)
+    if len(idx) == len(points):
+        return list(points)
+    return [points[i] for i in idx]

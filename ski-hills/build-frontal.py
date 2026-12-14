@@ -58,7 +58,7 @@ if str(ROOT) not in sys.path:
 from lean_paths import compact_points
 from build_paths import BUILD_INPUTS, locate_input
 from plan_lifts import lifts_from_plan
-from clip_contours import clip_contour_polylines, off_sheet
+from clip_contours import clip_contour_polylines, off_sheet, simplify_polyline
 
 
 def _input(name):
@@ -5019,6 +5019,9 @@ def build(arr, gt, runs, lifts, facing, lock_facing=False, out_path=None, slug="
         # intersection where a stroke crosses the edge. Occlusion above used
         # the wider band; only the stored line is cut.
         for clipped in clip_contour_polylines(line):
+            # 0.1 sheet units. Endpoints stay, including the frame-edge
+            # intersection, so the stroke still meets the border.
+            clipped = simplify_polyline(clipped)
             d = compact_points(clipped, close=False)
             if not d:
                 continue

@@ -19,13 +19,14 @@ import os
 import re
 import sys
 from concurrent.futures import ProcessPoolExecutor
+from decimal import Decimal
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from clip_contours import clip_vertices, inside_index_ok
+from clip_contours import clip_vertices, inside_index_ok, simplify_indices
 
 FRONTAL = ROOT / "frontal"
 TAG_RE = re.compile(
@@ -34,8 +35,8 @@ TAG_RE = re.compile(
 POINTS_RE = re.compile(r'\bpoints="([^"]*)"')
 D_RE = re.compile(r'\bd="([^"]*)"')
 PAIR_RE = re.compile(r"([-+]?(?:\d+\.\d+|\d+))\,([-+]?(?:\d+\.\d+|\d+))")
-PATH_HEAD_RE = re.compile(r"\s*([-+]?\d+)\s*,\s*([-+]?\d+)")
-PATH_NUM_RE = re.compile(r"[-+]?\d+")
+PATH_HEAD_RE = re.compile(r"\s*([-+]?(?:\d+\.\d+|\d+))\s*,\s*([-+]?(?:\d+\.\d+|\d+))")
+PATH_NUM_RE = re.compile(r"[-+]?(?:\d+\.\d+|\d+)")
 LETTERS_RE = re.compile(r"[A-Za-z]")
 
 
@@ -48,6 +49,13 @@ def _fmt_paper(v):
 
 
 def _fmt_tenth(v):
+    if isinstance(v, Decimal):
+        s = format(v, "f")
+        if "." in s:
+            s = s.rstrip("0").rstrip(".")
+        if s in ("-0", ""):
+            return "0"
+        return s
     nearest = round(v)
     if abs(v - nearest) < 1e-6:
         return str(int(nearest))
@@ -67,29 +75,46 @@ def _parse_polyline(points):
     return parsed
 
 
+def _simplify_tokens(parsed):
+    """Drop contour samples within 0.1 of the kept segments. End tokens stay."""
+    if len(parsed) < 3:
+        return [tok for _x, _y, tok in parsed]
+    idx = simplify_indices(
+        [p[0] for p in parsed],
+        [p[1] for p in parsed],
+    )
+    return [parsed[i][2] for i in idx]
+
+
 def _polyline_replacement(tag, points):
     parsed = _parse_polyline(points)
     if len(parsed) < 2:
         return tag, 0, 0, None
-    outside = 0
+    outside = False
     for x, y, _tok in parsed:
         if x < -4.0 or x > 1004.0 or y < -4.0 or y > 1004.0:
-            outside += 1
+            outside = True
             break
-    if outside == 0:
-        return tag, len(parsed), len(parsed), None
+    if not outside:
+        tokens = _simplify_tokens(parsed)
+        if len(tokens) == len(parsed):
+            return tag, len(parsed), len(parsed), None
+        m = POINTS_RE.search(tag)
+        new = tag[: m.start(1)] + " ".join(tokens) + tag[m.end(1) :]
+        return new, len(parsed), len(tokens), None
     pieces = clip_vertices([(x, y) for x, y, _tok in parsed])
     if not inside_index_ok(parsed, pieces):
         return tag, len(parsed), len(parsed), "inside point dropped"
     rendered = []
     kept = 0
     for piece in pieces:
-        tokens = []
+        rows = []
         for x, y, src in piece:
             if src is not None:
-                tokens.append(parsed[src][2])
+                rows.append((x, y, parsed[src][2]))
             else:
-                tokens.append(_fmt_paper(x) + "," + _fmt_paper(y))
+                rows.append((x, y, _fmt_paper(x) + "," + _fmt_paper(y)))
+        tokens = _simplify_tokens(rows)
         if len(tokens) >= 2:
             rendered.append(" ".join(tokens))
             kept += len(tokens)
@@ -112,9 +137,9 @@ def _decode_tenths(d):
         head = PATH_HEAD_RE.match(body)
         if not head:
             raise ValueError("bad path move")
-        x = int(head.group(1))
-        y = int(head.group(2))
-        pts = [(x / 10.0, y / 10.0, x, y)]
+        x = Decimal(head.group(1))
+        y = Decimal(head.group(2))
+        pts = [(float(x) / 10.0, float(y) / 10.0, x, y)]
         rest = body[head.end() :]
         rel_at = rest.find("l")
         if rel_at >= 0:
@@ -122,9 +147,9 @@ def _decode_tenths(d):
             if len(nums) % 2:
                 raise ValueError("odd path length")
             for i in range(0, len(nums), 2):
-                x += int(nums[i])
-                y += int(nums[i + 1])
-                pts.append((x / 10.0, y / 10.0, x, y))
+                x += Decimal(nums[i])
+                y += Decimal(nums[i + 1])
+                pts.append((float(x) / 10.0, float(y) / 10.0, x, y))
         if len(pts) >= 2:
             subs.append(pts)
     return subs
@@ -134,8 +159,8 @@ def _encode_piece(piece, tenth_pts):
     coords = []
     for x, y, src in piece:
         if src is not None:
-            ix = float(tenth_pts[src][2])
-            iy = float(tenth_pts[src][3])
+            ix = tenth_pts[src][2]
+            iy = tenth_pts[src][3]
         else:
             ix = x * 10.0
             iy = y * 10.0
@@ -164,30 +189,51 @@ def _path_replacement(tag, d):
     if not subs:
         return tag, 0, 0, None
     total = sum(len(sub) for sub in subs)
-    needs = False
-    for sub in subs:
-        for x, y, _ix, _iy in sub:
-            if x < -4.0 or x > 1004.0 or y < -4.0 or y > 1004.0:
-                needs = True
-                break
-        if needs:
-            break
-    if not needs:
-        return tag, total, total, None
+
+    def _pieces_for(sub):
+        paper = [(x, y) for x, y, _ix, _iy in sub]
+        outside = any(x < -4.0 or x > 1004.0 or y < -4.0 or y > 1004.0 for x, y, _a, _b in sub)
+        if not outside:
+            idx = simplify_indices([p[0] for p in paper], [p[1] for p in paper]) if len(paper) >= 3 else range(len(paper))
+            return [[(sub[i][0], sub[i][1], i) for i in idx]], None
+        pieces = clip_vertices(paper)
+        if not inside_index_ok(paper, pieces):
+            return None, "inside point dropped"
+        out = []
+        for piece in pieces:
+            rows = []
+            for x, y, src in piece:
+                if src is not None:
+                    rows.append((x, y, src))
+                else:
+                    rows.append((x, y, None))
+            if len(rows) >= 3:
+                idx = simplify_indices([r[0] for r in rows], [r[1] for r in rows])
+                rows = [rows[i] for i in idx]
+            simplified = []
+            for x, y, src in rows:
+                if src is None:
+                    simplified.append((x, y, None))
+                else:
+                    simplified.append((sub[src][0], sub[src][1], src))
+            out.append(simplified)
+        return out, None
+
     encoded = []
     kept = 0
     for sub in subs:
-        paper = [(x, y) for x, y, _ix, _iy in sub]
-        pieces = clip_vertices(paper)
-        if not inside_index_ok(paper, pieces):
-            return tag, total, total, "inside point dropped"
+        pieces, err = _pieces_for(sub)
+        if err:
+            return tag, total, total, err
         for piece in pieces:
             text = _encode_piece(piece, sub)
             if text:
                 encoded.append(text)
-                kept += text.count(" ") + 1  # rough; replaced below
+                kept += text.count(",")
     if not encoded:
         return "", total, 0, None
+    if len(encoded) == 1 and encoded[0] == d:
+        return tag, total, total, None
     # Count vertices from the encoded commands rather than the rough guess.
     kept = 0
     for text in encoded:
