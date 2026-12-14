@@ -1078,7 +1078,7 @@
     "aspen-highlands": "20261127ahl10cw",
     "loon-mountain-resort": "20261206lntg",
     "hunter-mountain": "20261206hunterbe",
-    "lutsen-mountains": "20261209maps",
+    "lutsen-mountains": "20261213lutilt10",
     "sugarbush-resort": "20261209sbt",
     "mount-snow": "20261209maps",
     "big-bear-ski-resort": "20261209bbpa",
@@ -1127,11 +1127,18 @@
   // Smugglers' Notch bird's-eye (job 20261213snr) clips contours at the peak
   // crests. The sheet sits under a new key so the older object stays as it
   // was. The tree wash is the published file and keeps its own key.
+  // Lutsen Mountains' bird's-eye (job 20261213lutilt10) is tilted 10 degrees
+  // higher (elevation 15 to 25, pitch 75 to 65). Facing stays 294.1 and
+  // frame_scale stays 1.0. The sheet and its tree wash were regenerated
+  // with that camera and sit under the new key, so the older objects stay
+  // as they were. The plan sheet is unchanged. Band opacities stay
+  // 0.03/0.05/0.08/0.11 and the fill stays #336641.
   var FRONTAL_KEY = {
     "crystal-mountain-washington": "crystal-mountain-washington-20261213cmwtop2",
     "mont-sainte-anne": "mont-sainte-anne-20261213msaseam",
     "montana-snowbowl": "montana-snowbowl-20261213msbrot30",
-    "smugglers-notch-resort": "smugglers-notch-resort-20261213snr"
+    "smugglers-notch-resort": "smugglers-notch-resort-20261213snr",
+    "lutsen-mountains": "lutsen-mountains-20261213lutilt10"
   };
 
   function contourKey(id) {

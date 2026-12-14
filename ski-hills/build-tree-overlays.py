@@ -474,6 +474,10 @@ TREE_STEP_DIV = {
     # tree gaps. A finer ground step keeps quads under the 32 px limit and
     # reaches the crest, same approach as Kicking Horse.
     "loon-mountain-resort": 3,
+    # Lutsen Mountains, job 20261213lutilt10. The tilted camera's default
+    # step left mesh-column stairs on the skyline. A finer step only.
+    # Colour, opacities and the blur stay as they are.
+    "lutsen-mountains": 4,
 }
 # Opt-in sub-cell smoothing for a bird's-eye wash: (ground step divisor,
 # canvas blur sigma in canvas px, simplify tolerance in sheet px). At a
