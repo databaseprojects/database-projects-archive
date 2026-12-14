@@ -1189,6 +1189,12 @@ def ski_apache_plan_frame(hill, geom_data):
 # an east-west flip the rotation is about −112°. It is not in
 # PLAN_TURN_DEG. A north-up sample turned the forest against the runs.
 # The solved frame samples the baked sheet. Job 20261213msaplanfix.
+# Smugglers' Notch: the published plan is a baked similarity, −148.75°
+# at 0.229 px/m. It is not a 48/904 PLAN_TURN refit and it is not in
+# PLAN_TURN_DEG. A north-up sample would turn the forest against the
+# runs. Job 20261213smugrot25 turns that frame 25° clockwise. The solved
+# frame of the turned sheet is −123.751° at 0.256 px/m. A later wash
+# samples that frame, so it stays with the runs.
 PLAN_MATCHED_FRAME = {
     "grouse-mountain",
     "mount-snow",
@@ -1196,6 +1202,7 @@ PLAN_MATCHED_FRAME = {
     "le-massif",
     "crystal-mountain-washington",
     "mont-sainte-anne",
+    "smugglers-notch-resort",
 }
 
 
@@ -2271,6 +2278,9 @@ PLAN_CONTOUR_STEP = {
     "big-bear-ski-resort": 20,
     # job 20261213sat20: plan turned 20° counter-clockwise, same 20 m interval.
     "sierra-at-tahoe-ski-resort": 20,
+    # job 20261213smugrot25: plan turned 25° clockwise in the baked frame.
+    # Same 50 m interval. The frame is PLAN_MATCHED_FRAME, not PLAN_TURN_DEG.
+    "smugglers-notch-resort": 50,
 }
 
 
