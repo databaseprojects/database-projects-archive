@@ -1207,6 +1207,11 @@ def ski_apache_plan_frame(hill, geom_data):
 # runs. Job 20261213smugrot25 turns that frame 25° clockwise. The solved
 # frame of the turned sheet is −123.751° at 0.256 px/m. A later wash
 # samples that frame, so it stays with the runs.
+# Snowbird: the published plan is a baked similarity, −170° at 0.217 px/m.
+# It is not a 48/904 PLAN_TURN refit and it is not in PLAN_TURN_DEG.
+# The point-for-point solver no longer fits: the current run set has
+# extra lines. The order-free solved frame matches all 205 stored lines
+# (median 0.07 px) and samples that baked sheet. Job 20261214sbtree.
 PLAN_MATCHED_FRAME = {
     "grouse-mountain",
     "mount-snow",
@@ -1216,6 +1221,7 @@ PLAN_MATCHED_FRAME = {
     "mont-sainte-anne",
     "jay-peak-resort",
     "smugglers-notch-resort",
+    "snowbird",
 }
 
 
@@ -2441,9 +2447,7 @@ def generate_overlay(slug):
     if not FRONTAL_ONLY and contour_path.exists():
         geom_raw = json.loads(geom_path.read_text())
         # Ski Apache's stored turn is not its bird's-eye facing, so it
-        # uses the solved frame. Snowbird's plan is the previous drawing
-        # turned 50° counter-clockwise and refit, which is also not a
-        # single north-up angle. Vail's plan is the published 102.8-matched
+        # uses the solved frame. Vail's plan is the published 102.8-matched
         # sheet turned another 15° clockwise and refit into the area above
         # the banner, which is also not a 48/904 PLAN_TURN_DEG frame.
         # Other turned plans use PLAN_TURN_DEG.
@@ -2474,7 +2478,7 @@ def generate_overlay(slug):
         # 198° and scaled 1.05, baked into the hill's stored pixels and not
         # in PLAN_TURN_DEG. Use the solved frame so the wash follows the
         # stored pixels (job 20261206lnplfix).
-        if slug in ("ski-apache", "snowbird", "vail", "beaver-creek", "loveland-basin-ski-area", "arapahoe-basin", "marmot-basin", "powder-mountain-ski-resort", "whitewater-ski-resort", "loon-mountain-resort"):
+        if slug in ("ski-apache", "vail", "beaver-creek", "loveland-basin-ski-area", "arapahoe-basin", "marmot-basin", "powder-mountain-ski-resort", "whitewater-ski-resort", "loon-mountain-resort"):
             _to_px, unmap = ski_apache_plan_frame(hill, geom_raw)
         elif slug in PLAN_MATCHED_FRAME:
             _to_px, unmap, _info = matched_plan_frame(hill, geom_raw)
