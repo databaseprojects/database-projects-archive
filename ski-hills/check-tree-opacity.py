@@ -415,7 +415,13 @@ def factor_for(path, multipliers, be_multipliers):
 
 
 def allowed_steps(found, path, table, multipliers, base_found, be_multipliers=None):
-    """Accept the canonical row, or a per-slug multiplier applied to it or to the base bake."""
+    """Accept the canonical row, or a per-slug multiplier applied to it or to the base bake.
+
+    A file whose baked steps still match the merge base was not rebaked.
+    Contour edits on that sheet do not change the tree picture.
+    """
+    if base_found and steps_match(found, base_found):
+        return True
     row = table.get(len(found))
     factor = factor_for(path, multipliers, be_multipliers)
     options = []

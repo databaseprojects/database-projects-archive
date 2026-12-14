@@ -58,6 +58,7 @@ if str(ROOT) not in sys.path:
 from lean_paths import compact_points
 from build_paths import BUILD_INPUTS, locate_input
 from plan_lifts import lifts_from_plan
+from clip_contours import clip_contour_polylines, off_sheet, simplify_polyline
 
 
 def _input(name):
@@ -3466,7 +3467,12 @@ def project_contours(arr, gt, paper, project_xy, metres, rot, horizon_at, col_of
         for lon, lat in line:
             xr, yr = rot(*metres(lon, lat))
             px, py = paper(*project_xy(xr, yr, elev))
-            if px < -220 or px > 1220 or py < -220 or py > 1220:
+            # Far cull only. Points between the frame and this band still
+            # feed occlusion, so a short run near the edge is not dropped.
+            # The stroke written to the sheet is clipped to the frame plus a
+            # few units (clip_contour_polylines), with the crossing left on
+            # the edge so the line still meets the border.
+            if off_sheet(px, py):
                 flush()
                 continue
             crest, cdepth = horizon_at(yr)
@@ -5009,16 +5015,23 @@ def build(arr, gt, runs, lifts, facing, lock_facing=False, out_path=None, slug="
         # Farther up the hill is paler. The near face is a little darker.
         t = (yr - front) / span_d
         opacity = 0.50 - t * 0.26
-        d = compact_points(line, close=False)
-        if not d:
-            continue
-        # Join, cap, and dash come from .sh-frontal-contour. Opacity and
-        # width stay on the element because each line fades on its own.
-        contour_xml.append(
-            f'<path class="sh-frontal-contour" d="{d}" transform="scale(.1)" '
-            f'fill="none" stroke="#1a1a1a" stroke-opacity="{opacity:.3f}" '
-            f'stroke-width="{CONTOUR_W}"/>'
-        )
+        # Same clip the page already hides: frame plus a few units, with an
+        # intersection where a stroke crosses the edge. Occlusion above used
+        # the wider band; only the stored line is cut.
+        for clipped in clip_contour_polylines(line):
+            # 0.1 sheet units. Endpoints stay, including the frame-edge
+            # intersection, so the stroke still meets the border.
+            clipped = simplify_polyline(clipped)
+            d = compact_points(clipped, close=False)
+            if not d:
+                continue
+            # Join, cap, and dash come from .sh-frontal-contour. Opacity and
+            # width stay on the element because each line fades on its own.
+            contour_xml.append(
+                f'<path class="sh-frontal-contour" d="{d}" transform="scale(.1)" '
+                f'fill="none" stroke="#1a1a1a" stroke-opacity="{opacity:.3f}" '
+                f'stroke-width="{CONTOUR_W}"/>'
+            )
     svg = (
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">\n'
         '<g class="sh-frontal-art">\n'
