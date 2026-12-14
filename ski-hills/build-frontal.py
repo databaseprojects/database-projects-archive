@@ -1883,6 +1883,13 @@ CAMERAS = {
     # on screen. Elevation, frame and the ridge clip stay as published.
     # Plan view is unchanged. Job 20261213msbrot30.
     "montana-snowbowl": {"facing": 9.2775},
+    # Smugglers' Notch bird's-eye. Automatic facing was 148.6953 (it
+    # prints as 148.7) and orient kept it. 123.6953 is 25° less, which
+    # turns the drawing 25° clockwise on screen. Elevation stays 15.
+    # The 12 m depth buffer and the 1 px no-cross ridge clip stay.
+    # The plan is turned by the same amount in its own frame.
+    # Job 20261213smugrot25.
+    "smugglers-notch-resort": {"facing": 123.6953},
 }
 
 
