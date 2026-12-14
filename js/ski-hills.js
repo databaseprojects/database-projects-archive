@@ -1083,7 +1083,7 @@
     "mount-snow": "20261209maps",
     "big-bear-ski-resort": "20261209bbpa",
     "gore-mountain": "20261213gore40",
-    "boyne-mountain": "20261213bmfl",
+    "boyne-mountain": "20261213bmwash",
     "le-massif": "20261213lm",
     "attitash-mountain-resort": "20261213atx",
     "lost-trail": "20261213ltse",
@@ -1093,7 +1093,8 @@
     "montana-snowbowl": "20261213msbrot30",
     "mission-ridge-2": "20261213mr2seam",
     "mont-sainte-anne": "20261213msaplanfix",
-    "smugglers-notch-resort": "20261213snr"
+    "smugglers-notch-resort": "20261213snr",
+    "jay-peak-resort": "20261213jayplanfix"
   };
 
   // Gore Mountain's plan sheet (job 20261213gore40) was turned 40 degrees clockwise.
@@ -1111,7 +1112,8 @@
   // sheet is unchanged. Band opacities stay 0.06/0.09/0.11/0.12 and the fill stays #336641.
   // Boyne Mountain's plan (job 20261213bmfl) adds intermediate contours in the
   // wide gaps, including the flat base that left a blank strip on the 16x16
-  // print. The tree wash is the same sheet, copied under the new key.
+  // print. The tree wash stays on the published key (job 20261213bmwash), so
+  // the existing sheet is not copied or rebaked.
   var CONTOUR_KEY = {
     "gore-mountain": "gore-mountain-20261213gore40",
     "crystal-mountain-washington": "crystal-mountain-washington-20261213cmw",
@@ -1146,11 +1148,17 @@
   }
 
   function washKey(id) {
+    if (id === "boyne-mountain") return "boyne-mountain";
     if (id === "montana-snowbowl") return "montana-snowbowl-20261213msbseam2";
     // Mont-Sainte-Anne's plan wash (job 20261213msaplanfix) is sampled in the
     // baked plan frame. Coverage still reaches the 16x16 frame edges. The
     // contour file and the bird's-eye sheet stay on their earlier keys.
     if (id === "mont-sainte-anne") return "mont-sainte-anne-20261213msaplanfix";
+    // Jay Peak's plan wash (job 20261213jayplanfix) is sampled in the baked
+    // plan frame. The contour file and the bird's-eye sheet stay on their
+    // earlier keys. Band opacities stay 0.05/0.07/0.09/0.12 and the fill
+    // stays #336641.
+    if (id === "jay-peak-resort") return "jay-peak-resort-20261213jayplanfix";
     return contourKey(id);
   }
 

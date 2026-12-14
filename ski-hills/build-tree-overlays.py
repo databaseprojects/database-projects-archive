@@ -661,6 +661,10 @@ def opacities_for(slug, count, view="plan"):
     # Geometry stays the solved-frame sample; these steps are the file's.
     if view == "plan" and slug == "mont-sainte-anne" and count == 4:
         return (0.05, 0.07, 0.09, 0.12)
+    # Jay Peak's published plan bands. The shared four-band row is lighter.
+    # Geometry is the solved-frame sample; these steps stay as they are.
+    if view == "plan" and slug == "jay-peak-resort" and count == 4:
+        return (0.05, 0.07, 0.09, 0.12)
     ops = BAND_OPACITY_BY_COUNT.get(count, ())
     factor = OPACITY_MULTIPLIERS.get(slug, 1.0)
     if view == "be":
@@ -1193,6 +1197,10 @@ def ski_apache_plan_frame(hill, geom_data):
 # an east-west flip the rotation is about −112°. It is not in
 # PLAN_TURN_DEG. A north-up sample turned the forest against the runs.
 # The solved frame samples the baked sheet. Job 20261213msaplanfix.
+# Jay Peak Resort: the published plan is a baked similarity, scale
+# about 0.270 px/m, rotation about 117.9°. It is not in PLAN_TURN_DEG.
+# A north-up sample turned the forest against the runs. The solved
+# frame samples the baked sheet. Job 20261213jayplanfix.
 PLAN_MATCHED_FRAME = {
     "grouse-mountain",
     "mount-snow",
@@ -1200,6 +1208,7 @@ PLAN_MATCHED_FRAME = {
     "le-massif",
     "crystal-mountain-washington",
     "mont-sainte-anne",
+    "jay-peak-resort",
 }
 
 
