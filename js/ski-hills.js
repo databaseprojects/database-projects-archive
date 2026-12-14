@@ -1171,6 +1171,11 @@
     // earlier keys. Band opacities stay 0.05/0.07/0.09/0.12 and the fill
     // stays #336641.
     if (id === "jay-peak-resort") return "jay-peak-resort-20261213jayplanfix";
+    // Snowbird's plan wash (job 20261214sbtree) is sampled in the baked
+    // plan frame. The contour file and the bird's-eye sheet stay on their
+    // earlier keys. Band opacities stay 0.03/0.05/0.08/0.11 and the fill
+    // stays #336641.
+    if (id === "snowbird") return "snowbird-20261214sbtree";
     return contourKey(id);
   }
 
@@ -1678,6 +1683,12 @@
     // same object as the contours and runs.
     if (hill.slug === "smugglers-notch-resort") {
       washUrl = R2_BASE + "frontal/smugglers-notch-resort-20261213smugrot25.wash.svg?v=" + washFileV;
+    }
+    // Snowbird's bird's-eye wash moves with the published camera. The sheet
+    // stays on its earlier key. Band opacities stay 0.03/0.05/0.08/0.11 and
+    // the fill stays #336641.
+    if (hill.slug === "snowbird") {
+      washUrl = R2_BASE + "frontal/snowbird-20261214sbtree.wash.svg?v=" + washFileV;
     }
     fetch(washUrl).then(function (res) {
       if (!res.ok) throw new Error("wash");
@@ -4399,6 +4410,7 @@
     "snow-valley-ski-club": 1,
     "snow-valley-ski-resort": 1,
     "snowbasin-resort": 1,
+    "snowbird": 1,
     "snowhaven": 1,
     "snowshoe-mountain": 1,
     "snowy-range": 1,
