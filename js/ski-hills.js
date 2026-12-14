@@ -54,6 +54,7 @@
     "marmot-basin": "https://i0rg0r-v3.myshopify.com/products/marmot-basin",
     "mission-ridge-2": "https://i0rg0r-v3.myshopify.com/products/mission-ridge-2",
     "monarch-mountain": "https://i0rg0r-v3.myshopify.com/products/monarch-mountain",
+    "mont-sainte-anne": "https://i0rg0r-v3.myshopify.com/products/mont-sainte-anne",
     "mont-tremblant-resort-station-mont-tremblant": "https://i0rg0r-v3.myshopify.com/products/mont-tremblant-resort-station-mont-tremblant",
     "mount-rose-ski-tahoe": "https://i0rg0r-v3.myshopify.com/products/mount-rose-ski-tahoe",
     "mount-snow": "https://i0rg0r-v3.myshopify.com/products/mount-snow",
