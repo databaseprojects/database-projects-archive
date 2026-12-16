@@ -1128,9 +1128,11 @@
   // Montana Snowbowl's plan sheet (job 20261213msbw30) was turned 30 degrees clockwise.
   // Contours sit under that job's key. The published tree wash was moved with the
   // same turn (job 20261213msbw30b) and sits under its own key.
-  // The bird's-eye (job 20261213msbrot30) is turned 30 degrees clockwise from the
-  // published heading. The sheet and its tree wash sit under that key. The plan
-  // sheet is unchanged. Band opacities stay 0.06/0.09/0.11/0.12 and the fill stays #336641.
+  // The bird's-eye sheet (job 20261213msbrot30) is turned 30 degrees clockwise
+  // from the published heading and sits under that key. The plan sheet is
+  // unchanged. The bird's-eye tree wash (job 20261213msbrot30b) is sampled at
+  // facing 9.2775, the same camera as the sheet, so the trees move with the
+  // terrain. Band opacities stay 0.06/0.09/0.11/0.12 and the fill stays #336641.
   // Boyne Mountain's plan (job 20261213bmfl) adds intermediate contours in the
   // wide gaps, including the flat base that left a blank strip on the 16x16
   // print. The tree wash stays on the published key (job 20261213bmwash), so
@@ -1697,7 +1699,8 @@
     ) ? washV : ASSET_V;
     var washUrl = url.replace(".svg?v=" + FRONTAL_SHEET_V, ".wash.svg?v=" + washFileV);
     if (hill.slug === "montana-snowbowl") {
-      washUrl = R2_BASE + "frontal/montana-snowbowl-20261213msbrot30.wash.svg?v=" + washFileV;
+      // Sampled in the locked bird's-eye camera. Not a turn of the previous wash.
+      washUrl = R2_BASE + "frontal/montana-snowbowl-20261213msbrot30b.wash.svg?v=" + washFileV;
     }
     // Smugglers' Notch bird's-eye wash moves with the turned sheet. The
     // frontal key already names that file; this keeps the wash on the
