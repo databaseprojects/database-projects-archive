@@ -34,15 +34,6 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-
-# Bear Valley's front wash was restored to the pre-smoothing sheet.
-# Only the fill was corrected to #336641. The baked opacities are that
-# earlier bake. The page still paints from the CSS steps, so this is
-# not a failure. The unsuffixed file is the same front sheet.
-OPACITY_EXEMPT = {
-    "ski-hills/frontal/bear-valley-front.wash.svg",
-    "ski-hills/frontal/bear-valley.wash.svg",
-}
 TABLE_PATH = Path(__file__).resolve().parent / "tree-opacity.json"
 CSS_PATH = REPO / "css" / "ski-hills.css"
 JS_PATH = REPO / "js" / "ski-hills.js"
@@ -520,7 +511,6 @@ def describe(found, path, table, multipliers, base_found, be_multipliers=None):
 def scan(table, multipliers, changed, base_ref, be_multipliers=None):
     warnings = []
     errors = []
-    exempted = []
     checked = 0
     matching = 0
     for path in iter_tree_files():
@@ -535,13 +525,11 @@ def scan(table, multipliers, changed, base_ref, be_multipliers=None):
             matching += 1
             continue
         detail = describe(found, path, table, multipliers, base_found, be_multipliers)
-        if rel in OPACITY_EXEMPT:
-            exempted.append((rel, detail))
-        elif rel in changed:
+        if rel in changed:
             errors.append((rel, detail))
         else:
             warnings.append((rel, detail))
-    return checked, matching, warnings, errors, exempted
+    return checked, matching, warnings, errors
 
 
 def main():
@@ -565,21 +553,13 @@ def main():
     problems = check_generated(table, multipliers, be_multipliers) + check_builder()
     base = args.base or default_base()
     changed = git_changed(base)
-    checked, matching, warnings, errors, exempted = scan(table, multipliers, changed, base, be_multipliers)
+    checked, matching, warnings, errors = scan(table, multipliers, changed, base, be_multipliers)
 
     print(f"base: {base}")
     print(f"tree files with bands: {checked}")
     print(f"matching table: {matching}")
     print(f"stale unchanged: {len(warnings)}")
-    print(f"opacity exempt: {len(exempted)}")
     print(f"stale changed: {len(errors)}")
-    if exempted:
-        print(
-            "Bear Valley's front wash is exempt: the restored sheet keeps its "
-            "earlier baked opacities, and only the fill was corrected to #336641."
-        )
-        for rel, detail in exempted:
-            print(f"exempt: {rel} {detail}")
     for message in problems:
         print(f"::error::{message}")
         print(f"error: {message}")
