@@ -1,4 +1,6 @@
-/* Pool Party. To-scale swimmers, walkers, and floaties on the Swimming Pools page. */
+/* Pool Party. To-scale walkers and colourful round floaties on the Swimming Pools page.
+   Rings stay inside the water by a clearance of their outer radius plus a small buffer.
+   Scroll coordinates stay locked to the page. */
 (function () {
   var btn = document.getElementById("sp-party");
   var canvas = null;
@@ -12,25 +14,32 @@
   var poolByKey = {};
   var prevFrames = {};
   var occupied = {};
+  var interiorCache = {};
   var wanted = false;
   var canvasWin = { top: 0, left: 0, w: 0, h: 0 };
   var layoutStamp = "";
+  var nextActorId = 1;
 
   var SUITS = ["#e85d4c", "#2a6fdb", "#f2c14e", "#1f8a70", "#d94f8c", "#f4f1ea", "#3d4c6b", "#ef7b45"];
   var SKIN = ["#f1c7a4", "#d9a074", "#8d5a3c", "#5c3a28", "#c68654", "#e8b894"];
-  var FLOATS = ["flamingo", "duck", "donut", "lounger"];
+  var RINGS = [
+    { name: "coral", kind: "solid", colours: ["#ff6f91"] },
+    { name: "sunny", kind: "solid", colours: ["#ffe14a"] },
+    { name: "tangerine", kind: "solid", colours: ["#ff8c32"] },
+    { name: "mint", kind: "solid", colours: ["#6dce9a"] },
+    { name: "lime", kind: "solid", colours: ["#b6e04a"] },
+    { name: "lavender", kind: "solid", colours: ["#c9b0f2"] },
+    { name: "red-white", kind: "stripe", colours: ["#e53935", "#ffffff"] },
+    { name: "pastel-stripe", kind: "stripe", colours: ["#f7b6d2", "#fff4f8"] },
+    { name: "citrus-stripe", kind: "stripe", colours: ["#ffb703", "#fff6d8"] }
+  ];
 
   var BODY_M = 1.72;
   var HEAD_M = 0.19;
   var SHOULDER_M = 0.435;
-  var WAIST_M = 0.30;
-  var HIP_M = 0.34;
-  var ARM_LEN_M = 0.65;
   var ARM_W_M = 0.085;
-  var LEG_LEN_M = 0.85;
-  var LEG_W_M = 0.12;
-  var MAX_WALKERS = 4;
-  var MIN_WALKERS = 3;
+  var OUTER_R_M = 0.62;
+  var INNER_R_M = 0.33;
   var CANVAS_MAX_CSS = 3600;
 
   function page() {
@@ -39,7 +48,7 @@
 
   function setBtn(on) {
     if (!btn) return;
-    btn.classList.toggle("sp-on", on);
+    btn.classList.toggle("sp-icon-on", on);
     btn.setAttribute("aria-pressed", on ? "true" : "false");
   }
 
@@ -112,23 +121,104 @@
     return best;
   }
 
-  function randomInPoly(poly, bounds) {
-    for (var n = 0; n < 28; n++) {
-      var x = bounds.minX + Math.random() * (bounds.maxX - bounds.minX);
-      var y = bounds.minY + Math.random() * (bounds.maxY - bounds.minY);
-      if (pointInPoly(x, y, poly)) return { x: x, y: y };
+  function edgeInfo(poly, x, y) {
+    var edge = nearestEdge(poly, x, y);
+    if (!edge) return null;
+    var dist = Math.hypot(edge.x - x, edge.y - y);
+    var nx = edge.nx;
+    var ny = edge.ny;
+    var eps = 0.6;
+    var posIn = pointInPoly(edge.x + nx * eps, edge.y + ny * eps, poly);
+    var negIn = pointInPoly(edge.x - nx * eps, edge.y - ny * eps, poly);
+    if (!posIn && negIn) {
+      nx = -nx;
+      ny = -ny;
+    } else if (posIn === negIn) {
+      var c = centroid(poly);
+      var toward = (c.x - edge.x) * nx + (c.y - edge.y) * ny;
+      if (toward < 0) {
+        nx = -nx;
+        ny = -ny;
+      }
     }
-    return centroid(poly);
+    return {
+      x: edge.x,
+      y: edge.y,
+      nx: nx,
+      ny: ny,
+      dist: dist,
+      inside: pointInPoly(x, y, poly)
+    };
   }
 
-  function insetPoint(poly, pt, amount) {
-    var c = centroid(poly);
-    var dx = c.x - pt.x;
-    var dy = c.y - pt.y;
-    var len = Math.hypot(dx, dy) || 1;
-    var next = { x: pt.x + dx / len * amount, y: pt.y + dy / len * amount };
-    if (pointInPoly(next.x, next.y, poly)) return next;
-    return c;
+  function poolInterior(pool) {
+    var key = pool.id + ":" + pool.rect.width.toFixed(2) + "x" + pool.rect.height.toFixed(2);
+    if (interiorCache[key]) return interiorCache[key];
+    var poly = pool.framePoly;
+    var b = pool.frameBounds;
+    var best = null;
+    var bestD = -1;
+    var cols = 16;
+    var rows = 16;
+    var ix, iy, x, y, info;
+    for (iy = 0; iy <= rows; iy++) {
+      for (ix = 0; ix <= cols; ix++) {
+        x = b.minX + (b.maxX - b.minX) * (ix / cols);
+        y = b.minY + (b.maxY - b.minY) * (iy / rows);
+        if (!pointInPoly(x, y, poly)) continue;
+        info = edgeInfo(poly, x, y);
+        if (info && info.dist > bestD) {
+          bestD = info.dist;
+          best = { x: x, y: y };
+        }
+      }
+    }
+    if (!best) {
+      var c = centroid(poly);
+      best = pointInPoly(c.x, c.y, poly) ? c : { x: poly[0][0], y: poly[0][1] };
+      info = edgeInfo(poly, best.x, best.y);
+      bestD = info ? info.dist : 0;
+    }
+    var step = Math.max(b.maxX - b.minX, b.maxY - b.minY) / 28;
+    var n;
+    for (n = 0; n < 10; n++) {
+      var moved = false;
+      var dirs = [[step, 0], [-step, 0], [0, step], [0, -step], [step, step], [step, -step], [-step, step], [-step, -step]];
+      for (var d = 0; d < dirs.length; d++) {
+        x = best.x + dirs[d][0];
+        y = best.y + dirs[d][1];
+        if (!pointInPoly(x, y, poly)) continue;
+        info = edgeInfo(poly, x, y);
+        if (info && info.dist > bestD) {
+          bestD = info.dist;
+          best = { x: x, y: y };
+          moved = true;
+        }
+      }
+      if (!moved) step *= 0.55;
+    }
+    var result = { pole: best, maxDist: Math.max(0, bestD) };
+    interiorCache[key] = result;
+    return result;
+  }
+
+  function fitRing(actor, pool, field) {
+    field = field || poolInterior(pool);
+    var want = pool.pxPerM * OUTER_R_M;
+    var buffer = Math.max(1.15, pool.pxPerM * 0.06);
+    var radius = want;
+    if (field.maxDist < want + buffer) {
+      radius = field.maxDist - buffer;
+      if (radius < pool.pxPerM * 0.2) radius = Math.max(0.6, field.maxDist * 0.72);
+    }
+    if (radius > field.maxDist * 0.92) radius = field.maxDist * 0.92;
+    if (!(radius > 0.4)) radius = Math.max(0.4, field.maxDist * 0.5);
+    actor.radiusPx = radius;
+    var clearance = radius + buffer;
+    if (clearance > field.maxDist) clearance = field.maxDist;
+    actor.clearance = Math.max(0, clearance);
+    actor.narrow = (field.maxDist - actor.clearance) < Math.max(1.5, pool.pxPerM * 0.2);
+    return field;
   }
 
   function frameOf(tile) {
@@ -254,6 +344,7 @@
 
   function makePerson(kind, poolId) {
     return {
+      id: nextActorId++,
       kind: kind,
       space: poolId ? "pool" : "stage",
       lx: 0,
@@ -269,24 +360,52 @@
       target: null,
       wait: rand(0.6, 2.4),
       phase: rand(0, Math.PI * 2),
-      floatKind: pick(FLOATS),
-      diveT: 0,
+      ring: pick(RINGS),
+      motion: Math.random() < 0.46 ? "orbit" : "figure",
+      omega: rand(0.16, 0.32),
+      spin: rand(0.1, 0.28) * (Math.random() < 0.5 ? -1 : 1),
+      enterT: 0,
       bob: rand(0, Math.PI * 2),
+      driftT: rand(0, Math.PI * 2),
+      floatAge: 0,
       walkMps: rand(0.9, 1.2),
-      swimMps: rand(0.4, 0.7),
-      floatMps: rand(0.025, 0.055),
-      stroke: Math.random() < 0.62 ? "free" : "breast",
-      heightM: rand(1.70, 1.75)
+      floatMps: rand(0.03, 0.055),
+      heightM: rand(1.7, 1.75),
+      radiusPx: 0,
+      clearance: 0,
+      narrow: false
     };
   }
 
+  function randomSafe(pool, clearance) {
+    var b = pool.frameBounds;
+    var poly = pool.framePoly;
+    for (var n = 0; n < 28; n++) {
+      var x = b.minX + Math.random() * (b.maxX - b.minX);
+      var y = b.minY + Math.random() * (b.maxY - b.minY);
+      if (!pointInPoly(x, y, poly)) continue;
+      var info = edgeInfo(poly, x, y);
+      if (info && info.inside && info.dist >= clearance) return { x: x, y: y };
+    }
+    return null;
+  }
+
   function placeInPool(actor, pool) {
-    var pt = randomInPoly(pool.framePoly, pool.frameBounds);
+    var field = fitRing(actor, pool);
+    var pt = field.pole;
+    if (!actor.narrow) {
+      var safe = randomSafe(pool, actor.clearance);
+      if (safe) pt = safe;
+    }
     actor.space = "pool";
     actor.poolId = pool.id;
     actor.lx = pt.x;
     actor.ly = pt.y;
+    actor.vx = 0;
+    actor.vy = 0;
     actor.target = null;
+    actor.driftT = rand(0, Math.PI * 2);
+    actor.floatAge = 0;
   }
 
   function visibleStageBox() {
@@ -319,10 +438,20 @@
     return { x: (box.left + box.right) / 2, y: (box.top + box.bottom) / 2 };
   }
 
+  function walkerGoal() {
+    var box = visibleStageBox();
+    var w = Math.max(0, box.right - box.left);
+    var h = Math.max(0, box.bottom - box.top);
+    var n = Math.round((w * h) / 42000);
+    if (n < 10) n = 10;
+    if (n > 20) n = 20;
+    return n;
+  }
+
   function spawnWalkers() {
-    var need = MIN_WALKERS + ((Math.random() * (MAX_WALKERS - MIN_WALKERS + 1)) | 0);
+    var need = walkerGoal();
     var guard = 0;
-    while (walkerCount() < need && guard < 12) {
+    while (walkerCount() < need && guard < 28) {
       guard++;
       var spot = drySpot();
       if (!spot) break;
@@ -338,12 +467,11 @@
     if (occupied[pool.id] != null) return;
     var n = 0;
     var roll = Math.random();
-    if (roll < 0.10) n = 1;
-    else if (roll < 0.13) n = 2;
+    if (roll < 0.08) n = 2;
+    else if (roll < 0.36) n = 1;
     occupied[pool.id] = n;
     for (var k = 0; k < n; k++) {
-      var kind = Math.random() < 0.42 ? "float" : "swim";
-      var a = makePerson(kind, pool.id);
+      var a = makePerson("float", pool.id);
       placeInPool(a, pool);
       actors.push(a);
     }
@@ -355,19 +483,23 @@
     occupied = {};
     if (!poolCache.length) return;
     poolCache.forEach(occupyPool);
-    var taken = 0;
-    poolCache.forEach(function (p) { if (occupied[p.id]) taken++; });
     var onScreen = poolCache.filter(function (p) {
       return p.rect.bottom > 0 && p.rect.top < window.innerHeight && p.rect.right > 0 && p.rect.left < window.innerWidth;
     });
-    var onScreenTaken = 0;
-    onScreen.forEach(function (p) { if (occupied[p.id]) onScreenTaken++; });
-    if (!onScreenTaken && onScreen.length) {
-      var pickPool = onScreen[(Math.random() * onScreen.length) | 0];
+    var have = 0;
+    onScreen.forEach(function (p) { if (occupied[p.id]) have++; });
+    var want = Math.min(6, onScreen.length);
+    var guard = 0;
+    while (have < want && guard < 16) {
+      guard++;
+      var open = onScreen.filter(function (p) { return !occupied[p.id]; });
+      if (!open.length) break;
+      var pickPool = open[(Math.random() * open.length) | 0];
       occupied[pickPool.id] = 1;
-      var starter = makePerson(Math.random() < 0.42 ? "float" : "swim", pickPool.id);
+      var starter = makePerson("float", pickPool.id);
       placeInPool(starter, pickPool);
       actors.push(starter);
+      have++;
     }
     spawnWalkers();
   }
@@ -384,15 +516,22 @@
 
   function recycleWalkers() {
     var box = visibleStageBox();
-    var far = Math.max(window.innerHeight * 2.2, 1400);
-    if (walkerCount() > 8) {
+    var goal = walkerGoal();
+    var far = Math.max(window.innerHeight * 1.8, 1100);
+    if (walkerCount() > goal + 8) {
+      var dropped = 0;
       actors = actors.filter(function (a) {
         if (a.kind !== "walk") return true;
-        return !(a.gy < box.top - far || a.gy > box.bottom + far);
+        var outside = a.gy < box.top - far || a.gy > box.bottom + far;
+        if (outside && dropped < walkerCount() - goal) {
+          dropped++;
+          return false;
+        }
+        return true;
       });
     }
     var guard = 0;
-    while (visibleWalkerCount() < MIN_WALKERS && walkerCount() < 8 && guard < 8) {
+    while (visibleWalkerCount() < goal && walkerCount() < goal + 6 && guard < 24) {
       guard++;
       var spot = drySpot();
       if (!spot) break;
@@ -416,15 +555,18 @@
     });
   }
 
-  function keepInWater(actor, pool) {
-    if (pointInPoly(actor.lx, actor.ly, pool.framePoly)) return;
-    var edge = nearestEdge(pool.framePoly, actor.lx, actor.ly);
-    if (!edge) return;
-    var back = insetPoint(pool.framePoly, edge, Math.max(1.2, pool.pxPerM * 0.35));
-    actor.lx = back.x;
-    actor.ly = back.y;
-    actor.ang += Math.PI * 0.7;
-    actor.target = randomInPoly(pool.framePoly, pool.frameBounds);
+  function releaseWalker(actor) {
+    var pool = actor.poolId ? poolById(actor.poolId) : null;
+    if (pool) {
+      actor.gx = pool.stageLeft + actor.lx;
+      actor.gy = pool.stageTop + actor.ly;
+    }
+    actor.kind = "walk";
+    actor.space = "stage";
+    actor.poolId = null;
+    actor.vx = 0;
+    actor.vy = 0;
+    actor.target = null;
   }
 
   function medianScale() {
@@ -462,12 +604,15 @@
       if (actor.target.dive) {
         var divePool = poolById(actor.target.dive);
         if (divePool && peopleInPool(divePool.id) < 2) {
-          actor.kind = "dive";
+          actor.kind = "enter";
           actor.space = "pool";
           actor.poolId = divePool.id;
           actor.lx = actor.gx - divePool.stageLeft;
           actor.ly = actor.gy - divePool.stageTop;
-          actor.diveT = 0;
+          actor.vx = 0;
+          actor.vy = 0;
+          actor.enterT = 0;
+          actor.floatAge = 0;
           actor.ang = Math.atan2(ty, tx);
           actor.target = null;
           addRipple(actor.lx, actor.ly, divePool.id, 1);
@@ -490,137 +635,209 @@
     actor.phase += dt * actor.walkMps * 5.4;
   }
 
-  function stepDive(actor, dt) {
-    var pool = poolById(actor.poolId);
-    if (!pool) {
-      actor.kind = "walk";
-      actor.space = "stage";
-      actor.poolId = null;
-      actor.target = null;
-      return;
+  function springTo(actor, tx, ty, dt, omega, cap) {
+    if (!isFinite(actor.lx) || !isFinite(actor.ly) || !isFinite(tx) || !isFinite(ty)) return;
+    var ax = (tx - actor.lx) * omega * omega - 2 * omega * actor.vx;
+    var ay = (ty - actor.ly) * omega * omega - 2 * omega * actor.vy;
+    if (!isFinite(ax) || !isFinite(ay)) return;
+    actor.vx += ax * dt;
+    actor.vy += ay * dt;
+    var sp = Math.hypot(actor.vx, actor.vy);
+    if (cap > 0 && sp > cap) {
+      actor.vx *= cap / sp;
+      actor.vy *= cap / sp;
     }
-    actor.diveT += dt * 1.15;
-    var dest = insetPoint(pool.framePoly, { x: actor.lx, y: actor.ly }, pool.pxPerM * 0.9);
-    actor.lx += (dest.x - actor.lx) * Math.min(1, dt * 2.4);
-    actor.ly += (dest.y - actor.ly) * Math.min(1, dt * 2.4);
-    if (actor.diveT >= 1) {
-      actor.kind = Math.random() < 0.38 ? "float" : "swim";
-      actor.target = randomInPoly(pool.framePoly, pool.frameBounds);
-      addRipple(actor.lx, actor.ly, pool.id, 0.7);
+    actor.lx += actor.vx * dt;
+    actor.ly += actor.vy * dt;
+  }
+
+  function containSoft(actor, pool, dt) {
+    var field = poolInterior(pool);
+    if (!isFinite(actor.lx) || !isFinite(actor.ly)) {
+      actor.lx = field.pole.x;
+      actor.ly = field.pole.y;
+      actor.vx = 0;
+      actor.vy = 0;
+      return edgeInfo(pool.framePoly, actor.lx, actor.ly);
+    }
+    var info = edgeInfo(pool.framePoly, actor.lx, actor.ly);
+    if (!info) return info;
+    var limit = actor.clearance || 0;
+    var gap = info.inside ? info.dist : -info.dist;
+    if (!info.inside && info.dist > Math.max(8, (actor.radiusPx || 4) * 1.4)) {
+      var dx = field.pole.x - actor.lx;
+      var dy = field.pole.y - actor.ly;
+      var len = Math.hypot(dx, dy) || 1;
+      var step = Math.min(len, Math.max(1.5, pool.pxPerM * 0.18));
+      actor.lx += dx / len * step;
+      actor.ly += dy / len * step;
+      var outward = actor.vx * dx + actor.vy * dy;
+      if (outward < 0) {
+        actor.vx -= dx / len * outward / len;
+        actor.vy -= dy / len * outward / len;
+      }
+      return edgeInfo(pool.framePoly, actor.lx, actor.ly);
+    }
+    if (gap >= limit) return info;
+    var inwardSpeed = actor.vx * info.nx + actor.vy * info.ny;
+    if (inwardSpeed < 0) {
+      actor.vx -= info.nx * inwardSpeed;
+      actor.vy -= info.ny * inwardSpeed;
+    }
+    var maxPush = Math.max(1.2, pool.pxPerM * 0.12);
+    var push = Math.min(limit - gap, maxPush);
+    var gain = 1 - Math.exp(-Math.max(0.016, dt) * 5);
+    actor.lx += info.nx * push * Math.max(gain, 0.35);
+    actor.ly += info.ny * push * Math.max(gain, 0.35);
+    info = edgeInfo(pool.framePoly, actor.lx, actor.ly);
+    if (!info) return info;
+    gap = info.inside ? info.dist : -info.dist;
+    if (gap < limit) {
+      var rest = Math.min(limit - gap, maxPush);
+      actor.lx += info.nx * rest;
+      actor.ly += info.ny * rest;
+    }
+    return info;
+  }
+
+  function separateFloats(actor, pool, dt) {
+    if (actor.narrow) return;
+    for (var i = 0; i < actors.length; i++) {
+      var other = actors[i];
+      if (other === actor || other.poolId !== actor.poolId || other.kind === "walk") continue;
+      var dx = actor.lx - other.lx;
+      var dy = actor.ly - other.ly;
+      var dist = Math.hypot(dx, dy) || 0.001;
+      var minD = (actor.radiusPx || 4) + (other.radiusPx || 4) + Math.max(1.2, pool.pxPerM * 0.04);
+      if (dist >= minD) continue;
+      var push = (minD - dist) * (1 - Math.exp(-dt * 2)) * 0.5;
+      var nx = dx / dist;
+      var ny = dy / dist;
+      actor.lx += nx * push;
+      actor.ly += ny * push;
+      var away = actor.vx * nx + actor.vy * ny;
+      if (away < 0) {
+        actor.vx -= nx * away;
+        actor.vy -= ny * away;
+      }
     }
   }
 
-  function stepSwim(actor, dt) {
+  function driftTarget(actor, field, pool) {
+    var reach = Math.max(0, field.maxDist - actor.clearance);
+    var ax = reach * (actor.motion === "orbit" ? 0.82 : 0.86);
+    var ay = reach * (actor.motion === "orbit" ? 0.72 : 0.58);
+    var t = actor.driftT;
+    var tx;
+    var ty;
+    if (actor.motion === "orbit") {
+      tx = field.pole.x + Math.cos(t) * ax;
+      ty = field.pole.y + Math.sin(t) * ay;
+    } else {
+      tx = field.pole.x + Math.sin(t) * ax;
+      ty = field.pole.y + Math.sin(t * 2) * ay * 0.5;
+    }
+    var info = edgeInfo(pool.framePoly, tx, ty);
+    var i;
+    for (i = 0; i < 6 && (!info || !info.inside || info.dist < actor.clearance); i++) {
+      tx = field.pole.x + (tx - field.pole.x) * 0.62;
+      ty = field.pole.y + (ty - field.pole.y) * 0.62;
+      info = edgeInfo(pool.framePoly, tx, ty);
+    }
+    if (!info || !info.inside || info.dist < actor.clearance) {
+      tx = field.pole.x;
+      ty = field.pole.y;
+    }
+    return { x: tx, y: ty };
+  }
+
+  function stepEnter(actor, dt) {
     var pool = poolById(actor.poolId);
     if (!pool) {
-      var api = page();
-      var tile = api && actor.poolId ? api.tileById(actor.poolId) : null;
-      var frame = frameOf(tile);
-      var sr = stageRect();
-      if (frame) {
-        var r = frame.getBoundingClientRect();
-        actor.gx = r.left - sr.left + actor.lx;
-        actor.gy = r.top - sr.top + actor.ly;
-      }
+      releaseWalker(actor);
+      return;
+    }
+    var field = fitRing(actor, pool);
+    if (!actor.target) actor.target = { x: field.pole.x, y: field.pole.y };
+    actor.enterT += dt;
+    var cap = pool.pxPerM * 0.55;
+    springTo(actor, actor.target.x, actor.target.y, dt, 2.6, cap);
+    containSoft(actor, pool, dt);
+    var dist = Math.hypot(actor.target.x - actor.lx, actor.target.y - actor.ly);
+    if (dist < Math.max(1.2, pool.pxPerM * 0.08) || actor.enterT > 1.5) {
+      actor.kind = "float";
+      actor.vx *= 0.15;
+      actor.vy *= 0.15;
+      actor.target = null;
+      actor.floatAge = 0;
+      addRipple(actor.lx, actor.ly, pool.id, 0.65);
+    }
+  }
+
+  function stepLeave(actor, dt) {
+    var pool = poolById(actor.poolId);
+    if (!pool || !actor.target) {
+      releaseWalker(actor);
+      return;
+    }
+    var cap = pool.pxPerM * 0.42;
+    springTo(actor, actor.target.x, actor.target.y, dt, 2.3, cap);
+    var dist = Math.hypot(actor.target.x - actor.lx, actor.target.y - actor.ly);
+    if (dist < Math.max(1.4, pool.pxPerM * 0.1)) {
+      var c = centroid(pool.framePoly);
+      var dx = actor.target.x - c.x;
+      var dy = actor.target.y - c.y;
+      var len = Math.hypot(dx, dy) || 1;
+      var out = Math.max(4, pool.pxPerM * 0.55);
+      var rippleX = actor.target.x;
+      var rippleY = actor.target.y;
+      actor.gx = pool.stageLeft + actor.target.x + dx / len * out;
+      actor.gy = pool.stageTop + actor.target.y + dy / len * out;
       actor.kind = "walk";
       actor.space = "stage";
       actor.poolId = null;
-      actor.target = null;
-      return;
+      actor.vx = 0;
+      actor.vy = 0;
+      actor.ang = Math.atan2(dy, dx);
+      actor.target = drySpot();
+      addRipple(rippleX, rippleY, pool.id, 0.45);
     }
-    if (!actor.target || Math.hypot(actor.target.x - actor.lx, actor.target.y - actor.ly) < Math.max(1.6, pool.pxPerM * 0.12)) {
-      actor.target = randomInPoly(pool.framePoly, pool.frameBounds);
-      if (Math.random() < 0.035) {
-        actor.kind = "climb";
-        actor.target = nearestEdge(pool.framePoly, actor.lx, actor.ly);
-        return;
-      }
-    }
-    var tx = actor.target.x - actor.lx;
-    var ty = actor.target.y - actor.ly;
-    var dist = Math.hypot(tx, ty) || 1;
-    var speed = pool.pxPerM * actor.swimMps;
-    actor.ang = Math.atan2(ty, tx);
-    actor.lx += tx / dist * speed * dt;
-    actor.ly += ty / dist * speed * dt;
-    actor.phase += dt * (actor.stroke === "breast" ? 2.4 : 3.1);
-    keepInWater(actor, pool);
-    if (Math.random() < dt * 0.55) addRipple(actor.lx, actor.ly, pool.id, 0.22);
   }
 
   function stepFloat(actor, dt) {
     var pool = poolById(actor.poolId);
     if (!pool) {
-      var api = page();
-      var tile = api && actor.poolId ? api.tileById(actor.poolId) : null;
-      var frame = frameOf(tile);
-      var sr = stageRect();
-      if (frame) {
-        var r = frame.getBoundingClientRect();
-        actor.gx = r.left - sr.left + actor.lx;
-        actor.gy = r.top - sr.top + actor.ly;
+      releaseWalker(actor);
+      return;
+    }
+    var field = fitRing(actor, pool);
+    actor.bob += dt * 0.65;
+    actor.ang += dt * actor.spin;
+    actor.floatAge += dt;
+    if (actor.narrow) {
+      var capStill = pool.pxPerM * 0.04;
+      springTo(actor, field.pole.x, field.pole.y, dt, 2.4, capStill);
+      actor.vx *= Math.max(0, 1 - dt * 3);
+      actor.vy *= Math.max(0, 1 - dt * 3);
+      containSoft(actor, pool, dt);
+      return;
+    }
+    if (actor.floatAge > 9 && Math.random() < dt * 0.012) {
+      var edge = nearestEdge(pool.framePoly, actor.lx, actor.ly);
+      if (edge) {
+        actor.kind = "leave";
+        actor.target = { x: edge.x, y: edge.y };
+        actor.vx *= 0.25;
+        actor.vy *= 0.25;
+        return;
       }
-      actor.kind = "walk";
-      actor.space = "stage";
-      actor.poolId = null;
-      actor.target = null;
-      return;
     }
-    actor.bob += dt * 0.55;
-    actor.ang += Math.sin(actor.bob) * dt * 0.08;
-    if (!actor.target) actor.target = randomInPoly(pool.framePoly, pool.frameBounds);
-    var tx = actor.target.x - actor.lx;
-    var ty = actor.target.y - actor.ly;
-    var dist = Math.hypot(tx, ty);
-    if (dist < Math.max(1.2, pool.pxPerM * 0.1)) actor.target = randomInPoly(pool.framePoly, pool.frameBounds);
-    else {
-      var speed = pool.pxPerM * actor.floatMps;
-      actor.lx += tx / dist * speed * dt;
-      actor.ly += ty / dist * speed * dt;
-    }
-    actor.lx += Math.sin(actor.bob * 0.7) * pool.pxPerM * 0.012 * dt;
-    actor.ly += Math.cos(actor.bob * 0.85) * pool.pxPerM * 0.01 * dt;
-    keepInWater(actor, pool);
-  }
-
-  function stepClimb(actor, dt) {
-    var pool = poolById(actor.poolId);
-    if (!pool || !actor.target) {
-      actor.kind = "walk";
-      actor.space = "stage";
-      actor.poolId = null;
-      actor.target = null;
-      return;
-    }
-    var tx = actor.target.x - actor.lx;
-    var ty = actor.target.y - actor.ly;
-    var dist = Math.hypot(tx, ty);
-    if (dist < Math.max(1.6, pool.pxPerM * 0.12)) {
-      var out = nearestEdge(pool.framePoly, actor.lx, actor.ly);
-      var sr = stageRect();
-      if (out) {
-        var c = centroid(pool.framePoly);
-        var dx = out.x - c.x;
-        var dy = out.y - c.y;
-        var len = Math.hypot(dx, dy) || 1;
-        actor.gx = pool.stageLeft + out.x + dx / len * Math.max(3, pool.pxPerM * 0.45);
-        actor.gy = pool.stageTop + out.y + dy / len * Math.max(3, pool.pxPerM * 0.45);
-        addRipple(out.x, out.y, pool.id, 0.45);
-      } else {
-        actor.gx = pool.stageLeft + actor.lx;
-        actor.gy = pool.stageTop + actor.ly;
-      }
-      actor.kind = "walk";
-      actor.space = "stage";
-      actor.poolId = null;
-      actor.target = drySpot();
-      return;
-    }
-    actor.ang = Math.atan2(ty, tx);
-    var speed = pool.pxPerM * Math.min(0.55, actor.swimMps + 0.05);
-    actor.lx += tx / dist * speed * dt;
-    actor.ly += ty / dist * speed * dt;
-    actor.phase += dt * 2.8;
+    actor.driftT += dt * actor.omega;
+    var dest = driftTarget(actor, field, pool);
+    var cap = pool.pxPerM * Math.max(0.045, actor.floatMps * 2.4);
+    springTo(actor, dest.x, dest.y, dt, 1.25, cap);
+    separateFloats(actor, pool, dt);
+    containSoft(actor, pool, dt);
   }
 
   function step(dt) {
@@ -628,10 +845,9 @@
     for (i = 0; i < actors.length; i++) {
       var a = actors[i];
       if (a.kind === "walk") stepWalk(a, dt);
-      else if (a.kind === "dive") stepDive(a, dt);
-      else if (a.kind === "swim") stepSwim(a, dt);
-      else if (a.kind === "float") stepFloat(a, dt);
-      else if (a.kind === "climb") stepClimb(a, dt);
+      else if (a.kind === "enter") stepEnter(a, dt);
+      else if (a.kind === "leave") stepLeave(a, dt);
+      else stepFloat(a, dt);
     }
     for (i = ripples.length - 1; i >= 0; i--) {
       var r = ripples[i];
@@ -645,111 +861,25 @@
     return metres * pxPerM;
   }
 
-  function drawShadow(along, across) {
-    ctx.fillStyle = "rgba(0,0,0,0.16)";
-    ctx.beginPath();
-    ctx.ellipse(0.3, 0.4, along * 0.48, across * 0.46, 0, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  function drawHead(x, y, pxPerM, skin, alongBody) {
-    var rx = mpx(pxPerM, alongBody ? HEAD_M * 0.50 : HEAD_M * 0.46);
-    var ry = mpx(pxPerM, alongBody ? HEAD_M * 0.41 : HEAD_M * 0.50);
+  function drawHead(x, y, pxPerM, skin) {
+    var rx = mpx(pxPerM, HEAD_M * 0.46);
+    var ry = mpx(pxPerM, HEAD_M * 0.5);
     ctx.fillStyle = skin;
     ctx.beginPath();
-    ctx.ellipse(x, y, Math.max(0.85, rx), Math.max(0.75, ry), 0, 0, Math.PI * 2);
+    ctx.ellipse(x, y, Math.max(0.7, rx), Math.max(0.65, ry), 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.strokeStyle = "rgba(40,24,16,0.28)";
-    ctx.lineWidth = Math.max(0.45, pxPerM * 0.012);
+    ctx.lineWidth = Math.max(0.4, pxPerM * 0.012);
     ctx.stroke();
   }
 
   function limb(x1, y1, x2, y2, width) {
-    ctx.lineWidth = Math.max(0.85, width);
+    ctx.lineWidth = Math.max(0.7, width);
     ctx.lineCap = "round";
     ctx.beginPath();
     ctx.moveTo(x1, y1);
     ctx.lineTo(x2, y2);
     ctx.stroke();
-  }
-
-  function drawTorso(pxPerM, scale, suit) {
-    var shoulder = mpx(pxPerM, SHOULDER_M * scale);
-    var waist = mpx(pxPerM, WAIST_M * scale);
-    var hip = mpx(pxPerM, HIP_M * scale);
-    var shoulderX = mpx(pxPerM, 0.46 * scale);
-    var chestX = mpx(pxPerM, 0.22 * scale);
-    var waistX = mpx(pxPerM, 0.02 * scale);
-    var hipX = mpx(pxPerM, -0.20 * scale);
-    ctx.fillStyle = suit;
-    ctx.beginPath();
-    ctx.moveTo(shoulderX, -shoulder * 0.50);
-    ctx.bezierCurveTo(chestX, -shoulder * 0.48, waistX + mpx(pxPerM, 0.08), -waist * 0.50, waistX, -waist * 0.50);
-    ctx.bezierCurveTo(hipX + mpx(pxPerM, 0.08), -hip * 0.50, hipX, -hip * 0.48, hipX, -hip * 0.42);
-    ctx.quadraticCurveTo(hipX - mpx(pxPerM, 0.07 * scale), 0, hipX, hip * 0.42);
-    ctx.bezierCurveTo(hipX, hip * 0.48, hipX + mpx(pxPerM, 0.08), hip * 0.50, waistX, waist * 0.50);
-    ctx.bezierCurveTo(waistX + mpx(pxPerM, 0.08), waist * 0.50, chestX, shoulder * 0.48, shoulderX, shoulder * 0.50);
-    ctx.quadraticCurveTo(shoulderX + mpx(pxPerM, 0.05 * scale), 0, shoulderX, -shoulder * 0.50);
-    ctx.closePath();
-    ctx.fill();
-    return { shoulderX: shoulderX, hipX: hipX, shoulder: shoulder, hip: hip };
-  }
-
-  function drawSwimmer(actor, pxPerM) {
-    var h = actor.heightM || BODY_M;
-    var scale = h / BODY_M;
-    var half = mpx(pxPerM, h * 0.5);
-    var armW = mpx(pxPerM, ARM_W_M);
-    var legW = mpx(pxPerM, LEG_W_M);
-    var armLen = mpx(pxPerM, ARM_LEN_M * scale);
-    var phase = actor.phase;
-    ctx.save();
-    ctx.rotate(actor.ang);
-    drawShadow(half * 2, mpx(pxPerM, SHOULDER_M * scale));
-    var body = drawTorso(pxPerM, scale, actor.suit);
-    var kick = Math.sin(phase) * mpx(pxPerM, 0.035);
-    ctx.strokeStyle = actor.skin;
-    limb(body.hipX, -body.hip * 0.18, -half + mpx(pxPerM, 0.04), -body.hip * 0.16 + kick, legW);
-    limb(body.hipX, body.hip * 0.18, -half + mpx(pxPerM, 0.04), body.hip * 0.16 - kick, legW);
-
-    if (actor.stroke === "breast") {
-      var sweep = Math.sin(phase) * 0.5 + 0.5;
-      var out = mpx(pxPerM, 0.08 + 0.14 * sweep);
-      var reach = armLen * (0.55 + 0.28 * (1 - sweep));
-      limb(body.shoulderX, -body.shoulder * 0.42, body.shoulderX + reach * 0.42, -body.shoulder * 0.42 - out, armW);
-      limb(body.shoulderX + reach * 0.42, -body.shoulder * 0.42 - out, body.shoulderX + reach, -mpx(pxPerM, 0.05), armW);
-      limb(body.shoulderX, body.shoulder * 0.42, body.shoulderX + reach * 0.42, body.shoulder * 0.42 + out, armW);
-      limb(body.shoulderX + reach * 0.42, body.shoulder * 0.42 + out, body.shoulderX + reach, mpx(pxPerM, 0.05), armW);
-    } else {
-      var left = Math.sin(phase);
-      var right = Math.sin(phase + Math.PI);
-      var lReach = 0.22 + 0.78 * (left * 0.5 + 0.5);
-      var rReach = 0.22 + 0.78 * (right * 0.5 + 0.5);
-      limb(body.shoulderX, -body.shoulder * 0.40, body.shoulderX + armLen * lReach, -mpx(pxPerM, 0.07) - mpx(pxPerM, 0.04) * left, armW);
-      limb(body.shoulderX, body.shoulder * 0.40, body.shoulderX + armLen * rReach, mpx(pxPerM, 0.07) + mpx(pxPerM, 0.04) * right, armW);
-    }
-
-    drawHead(half - mpx(pxPerM, HEAD_M * 0.50 * scale), 0, pxPerM, actor.skin, true);
-    ctx.restore();
-  }
-
-  function drawLounger(actor, pxPerM) {
-    var h = actor.heightM || BODY_M;
-    var scale = h / BODY_M;
-    var half = mpx(pxPerM, h * 0.5);
-    var armW = mpx(pxPerM, ARM_W_M);
-    var legW = mpx(pxPerM, LEG_W_M);
-    ctx.save();
-    ctx.rotate(actor.ang);
-    drawShadow(half * 2, mpx(pxPerM, SHOULDER_M * scale));
-    var body = drawTorso(pxPerM, scale, actor.suit);
-    ctx.strokeStyle = actor.skin;
-    limb(body.hipX, -body.hip * 0.16, -half + mpx(pxPerM, 0.05), -body.hip * 0.13, legW);
-    limb(body.hipX, body.hip * 0.16, -half + mpx(pxPerM, 0.05), body.hip * 0.13, legW);
-    limb(body.shoulderX, -body.shoulder * 0.42, body.hipX + mpx(pxPerM, 0.08), -body.shoulder * 0.52, armW);
-    limb(body.shoulderX, body.shoulder * 0.42, body.hipX + mpx(pxPerM, 0.08), body.shoulder * 0.52, armW);
-    drawHead(half - mpx(pxPerM, HEAD_M * 0.50 * scale), 0, pxPerM, actor.skin, true);
-    ctx.restore();
   }
 
   function drawWalker(actor, pxPerM) {
@@ -758,7 +888,7 @@
     var depth = mpx(pxPerM, 0.23 * scale);
     var armW = mpx(pxPerM, ARM_W_M);
     var swing = Math.sin(actor.phase) * mpx(pxPerM, 0.12);
-    var step = Math.sin(actor.phase) * mpx(pxPerM, 0.11);
+    var stepOut = Math.sin(actor.phase) * mpx(pxPerM, 0.11);
     ctx.save();
     ctx.rotate(actor.ang);
     ctx.fillStyle = "rgba(0,0,0,0.14)";
@@ -768,95 +898,104 @@
 
     ctx.fillStyle = actor.skin;
     ctx.beginPath();
-    ctx.ellipse(mpx(pxPerM, 0.08) + step, -mpx(pxPerM, 0.075), mpx(pxPerM, 0.12), mpx(pxPerM, 0.048), 0.2, 0, Math.PI * 2);
+    ctx.ellipse(mpx(pxPerM, 0.08) + stepOut, -mpx(pxPerM, 0.075), mpx(pxPerM, 0.12), mpx(pxPerM, 0.048), 0.2, 0, Math.PI * 2);
     ctx.fill();
     ctx.beginPath();
-    ctx.ellipse(mpx(pxPerM, 0.08) - step, mpx(pxPerM, 0.075), mpx(pxPerM, 0.12), mpx(pxPerM, 0.048), -0.2, 0, Math.PI * 2);
+    ctx.ellipse(mpx(pxPerM, 0.08) - stepOut, mpx(pxPerM, 0.075), mpx(pxPerM, 0.12), mpx(pxPerM, 0.048), -0.2, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.fillStyle = actor.suit;
     ctx.beginPath();
-    ctx.ellipse(-mpx(pxPerM, 0.01), 0, depth * 0.78, shoulder * 0.50, 0, 0, Math.PI * 2);
+    ctx.ellipse(-mpx(pxPerM, 0.01), 0, depth * 0.78, shoulder * 0.5, 0, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.strokeStyle = actor.skin;
-    limb(-mpx(pxPerM, 0.01), -shoulder * 0.48, -mpx(pxPerM, 0.01) + swing, -shoulder * 0.50, armW);
-    limb(-mpx(pxPerM, 0.01), shoulder * 0.48, -mpx(pxPerM, 0.01) - swing, shoulder * 0.50, armW);
+    limb(-mpx(pxPerM, 0.01), -shoulder * 0.48, -mpx(pxPerM, 0.01) + swing, -shoulder * 0.5, armW);
+    limb(-mpx(pxPerM, 0.01), shoulder * 0.48, -mpx(pxPerM, 0.01) - swing, shoulder * 0.5, armW);
 
-    drawHead(mpx(pxPerM, 0.045), 0, pxPerM, actor.skin, false);
+    drawHead(mpx(pxPerM, 0.045), 0, pxPerM, actor.skin);
     ctx.restore();
   }
 
-  function drawPerson(actor, pxPerM) {
+  function drawSeated(actor, pxPerM, innerPx) {
+    var scale = (actor.heightM || BODY_M) / BODY_M;
+    var shoulder = mpx(pxPerM, SHOULDER_M * scale);
+    var fit = innerPx * 0.9;
+    if (shoulder > fit && shoulder > 0) scale *= fit / shoulder;
     ctx.save();
-    var pos = actorScreen(actor);
-    if (!pos) {
-      ctx.restore();
-      return;
-    }
-    var c = canvasPoint(pos.x, pos.y);
-    ctx.translate(c.x, c.y);
-    if (actor.kind === "walk") drawWalker(actor, pxPerM);
-    else if (actor.kind === "float") drawLounger(actor, pxPerM);
-    else drawSwimmer(actor, pxPerM);
+    ctx.scale(scale, scale);
+    var armW = mpx(pxPerM, ARM_W_M);
+    ctx.fillStyle = actor.suit;
+    ctx.beginPath();
+    ctx.ellipse(-mpx(pxPerM, 0.02), 0, mpx(pxPerM, 0.15), mpx(pxPerM, 0.2), 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = actor.skin;
+    ctx.beginPath();
+    ctx.ellipse(-mpx(pxPerM, 0.16), -mpx(pxPerM, 0.09), mpx(pxPerM, 0.085), mpx(pxPerM, 0.042), -0.45, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(-mpx(pxPerM, 0.16), mpx(pxPerM, 0.09), mpx(pxPerM, 0.085), mpx(pxPerM, 0.042), 0.45, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = actor.skin;
+    limb(mpx(pxPerM, 0.02), -mpx(pxPerM, 0.12), mpx(pxPerM, 0.05), -mpx(pxPerM, 0.24), armW);
+    limb(mpx(pxPerM, 0.02), mpx(pxPerM, 0.12), mpx(pxPerM, 0.05), mpx(pxPerM, 0.24), armW);
+    drawHead(mpx(pxPerM, 0.12), 0, pxPerM, actor.skin);
     ctx.restore();
   }
 
   function drawFloatie(actor, pxPerM) {
-    var size = (actor.floatKind === "lounger" ? 1.85 : 1.35) * pxPerM;
     var pos = actorScreen(actor);
     if (!pos) return;
+    var R = actor.radiusPx || mpx(pxPerM, OUTER_R_M);
+    var inner = Math.max(0.5, R * (INNER_R_M / OUTER_R_M));
+    var tube = Math.max(0.6, (R - inner) / 2);
+    var mid = (R + inner) / 2;
+    var ring = actor.ring || RINGS[0];
     var c = canvasPoint(pos.x, pos.y);
+    var bob = Math.sin(actor.bob) * Math.min(R * 0.035, pxPerM * 0.018);
     ctx.save();
-    ctx.translate(c.x, c.y + Math.sin(actor.bob) * pxPerM * 0.018);
+    ctx.translate(c.x, c.y + bob);
     ctx.rotate(actor.ang);
-    ctx.fillStyle = "rgba(0,0,0,0.12)";
+    ctx.fillStyle = "rgba(0,0,0,0.14)";
     ctx.beginPath();
-    ctx.ellipse(0.4, 0.5, size * 0.52, size * 0.34, 0, 0, Math.PI * 2);
+    ctx.arc(Math.max(0.25, pxPerM * 0.02), Math.max(0.35, pxPerM * 0.025), R * 0.96, 0, Math.PI * 2);
     ctx.fill();
-    if (actor.floatKind === "flamingo") {
-      ctx.fillStyle = "#f4a0c0";
+    if (ring.kind === "stripe") {
+      ctx.strokeStyle = ring.colours[0];
+      ctx.lineWidth = Math.max(1, R - inner);
+      ctx.lineCap = "butt";
       ctx.beginPath();
-      ctx.ellipse(0, 0, size * 0.5, size * 0.32, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = "#f4a0c0";
-      ctx.lineWidth = Math.max(0.7, size * 0.08);
-      ctx.beginPath();
-      ctx.moveTo(size * 0.28, 0);
-      ctx.quadraticCurveTo(size * 0.55, -size * 0.28, size * 0.42, -size * 0.42);
+      ctx.arc(0, 0, mid, 0, Math.PI * 2);
       ctx.stroke();
-      ctx.fillStyle = "#222";
-      ctx.beginPath();
-      ctx.arc(size * 0.44, -size * 0.44, Math.max(0.5, size * 0.05), 0, Math.PI * 2);
-      ctx.fill();
-    } else if (actor.floatKind === "duck") {
-      ctx.fillStyle = "#f2d24b";
-      ctx.beginPath();
-      ctx.ellipse(0, 0, size * 0.48, size * 0.32, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = "#f0a202";
-      ctx.beginPath();
-      ctx.ellipse(size * 0.42, 0, size * 0.12, size * 0.07, 0, 0, Math.PI * 2);
-      ctx.fill();
-    } else if (actor.floatKind === "donut") {
-      ctx.strokeStyle = "#f2a0b8";
-      ctx.lineWidth = Math.max(1, size * 0.18);
-      ctx.beginPath();
-      ctx.arc(0, 0, size * 0.32, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.strokeStyle = "#fff";
-      ctx.lineWidth = Math.max(0.5, size * 0.05);
-      ctx.beginPath();
-      ctx.arc(0, 0, size * 0.32, 0.2, 1.1);
-      ctx.stroke();
+      ctx.strokeStyle = ring.colours[1];
+      var slices = 8;
+      for (var s = 0; s < slices; s += 2) {
+        ctx.beginPath();
+        ctx.arc(0, 0, mid, (s / slices) * Math.PI * 2, ((s + 1) / slices) * Math.PI * 2);
+        ctx.stroke();
+      }
     } else {
-      ctx.fillStyle = "#7ec8e3";
-      ctx.fillRect(-size * 0.5, -size * 0.22, size, size * 0.44);
-      ctx.fillStyle = "#fff";
-      for (var s = -2; s <= 2; s++) ctx.fillRect(-size * 0.5, s * size * 0.08, size, size * 0.03);
+      ctx.fillStyle = ring.colours[0];
+      ctx.beginPath();
+      ctx.arc(0, 0, R, 0, Math.PI * 2);
+      ctx.arc(0, 0, inner, 0, Math.PI * 2, true);
+      ctx.fill("evenodd");
+      ctx.strokeStyle = "rgba(255,255,255,0.72)";
+      ctx.lineWidth = Math.max(0.55, tube * 0.35);
+      ctx.beginPath();
+      ctx.arc(0, 0, mid + tube * 0.12, -0.2, 1.15);
+      ctx.stroke();
     }
+    ctx.strokeStyle = "rgba(0,0,0,0.18)";
+    ctx.lineWidth = Math.max(0.4, pxPerM * 0.012);
+    ctx.beginPath();
+    ctx.arc(0, 0, R, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0, 0, inner, 0, Math.PI * 2);
+    ctx.stroke();
+    drawSeated(actor, pxPerM, inner);
     ctx.restore();
-    drawPerson(actor, pxPerM);
   }
 
   function actorScreen(actor) {
@@ -923,9 +1062,19 @@
     for (i = 0; i < actors.length; i++) {
       var a = actors[i];
       var pxPerM = poolScale(a);
-      if (a.kind === "float") drawFloatie(a, pxPerM);
-      else drawPerson(a, pxPerM);
+      if (a.kind === "walk") drawWalkerAt(a, pxPerM);
+      else drawFloatie(a, pxPerM);
     }
+  }
+
+  function drawWalkerAt(actor, pxPerM) {
+    var pos = actorScreen(actor);
+    if (!pos) return;
+    var c = canvasPoint(pos.x, pos.y);
+    ctx.save();
+    ctx.translate(c.x, c.y);
+    drawWalker(actor, pxPerM);
+    ctx.restore();
   }
 
   function placeCanvas(force) {
@@ -977,18 +1126,20 @@
       if (oldF && oldF.w > 0 && oldF.h > 0 && (Math.abs(oldF.w - r.width) > 0.2 || Math.abs(oldF.h - r.height) > 0.2)) {
         a.lx *= r.width / oldF.w;
         a.ly *= r.height / oldF.h;
-        if (a.target && a.space === "pool") {
+        a.vx = 0;
+        a.vy = 0;
+        if (a.target) {
           a.target = {
             x: a.target.x * r.width / oldF.w,
-            y: a.target.y * r.height / oldF.h,
-            dive: a.target.dive
+            y: a.target.y * r.height / oldF.h
           };
         }
       }
-      if (newP && !pointInPoly(a.lx, a.ly, newP.framePoly)) {
-        var pt = randomInPoly(newP.framePoly, newP.frameBounds);
-        a.lx = pt.x;
-        a.ly = pt.y;
+      if (newP) {
+        fitRing(a, newP);
+        var info = edgeInfo(newP.framePoly, a.lx, a.ly);
+        var gap = info ? (info.inside ? info.dist : -info.dist) : -1;
+        if (!info || gap < a.clearance) containSoft(a, newP, 0.05);
       }
     });
     poolCache = next;
@@ -1071,6 +1222,7 @@
     poolByKey = {};
     prevFrames = {};
     occupied = {};
+    interiorCache = {};
     canvasWin = { top: 0, left: 0, w: 0, h: 0 };
     window.removeEventListener("resize", onResize);
     window.removeEventListener("scroll", onScroll);
@@ -1134,6 +1286,44 @@
     }
   });
 
+  function actorInspect(a) {
+    var pos = actorScreen(a);
+    var pool = a.poolId ? poolById(a.poolId) : null;
+    var rect = pool ? pool.frame.getBoundingClientRect() : null;
+    var sr = stageRect();
+    var info = null;
+    if (pool && a.kind !== "walk") info = edgeInfo(pool.framePoly, a.lx, a.ly);
+    return {
+      id: a.id,
+      kind: a.kind,
+      space: a.space,
+      poolId: a.poolId,
+      lx: a.lx,
+      ly: a.ly,
+      gx: a.gx,
+      gy: a.gy,
+      vx: a.vx,
+      vy: a.vy,
+      ang: a.ang,
+      screenX: pos ? pos.x : null,
+      screenY: pos ? pos.y : null,
+      walkMps: a.walkMps,
+      floatMps: a.floatMps,
+      pxPerM: poolScale(a),
+      radiusPx: a.radiusPx || 0,
+      clearance: a.clearance || 0,
+      narrow: !!a.narrow,
+      ring: a.ring ? a.ring.name : null,
+      dist: info ? (info.inside ? info.dist : -info.dist) : null,
+      inside: info ? info.inside : null,
+      poolRect: rect ? { left: rect.left, top: rect.top, width: rect.width, height: rect.height } : null,
+      offsetX: rect && pos ? pos.x - rect.left : null,
+      offsetY: rect && pos ? pos.y - rect.top : null,
+      stageX: pos ? pos.x - sr.left : null,
+      stageY: pos ? pos.y - sr.top : null
+    };
+  }
+
   function inspect() {
     refreshCache(false);
     var sr = stageRect();
@@ -1142,31 +1332,9 @@
       canvasPosition: canvas ? getComputedStyle(canvas).position : null,
       canvasWin: canvasWin,
       walkers: walkerCount(),
-      actors: actors.map(function (a) {
-        var pos = actorScreen(a);
-        var pool = a.poolId ? poolById(a.poolId) : null;
-        var rect = pool ? pool.frame.getBoundingClientRect() : null;
-        return {
-          kind: a.kind,
-          space: a.space,
-          poolId: a.poolId,
-          lx: a.lx,
-          ly: a.ly,
-          gx: a.gx,
-          gy: a.gy,
-          screenX: pos ? pos.x : null,
-          screenY: pos ? pos.y : null,
-          walkMps: a.walkMps,
-          swimMps: a.swimMps,
-          floatMps: a.floatMps,
-          pxPerM: poolScale(a),
-          poolRect: rect ? { left: rect.left, top: rect.top, width: rect.width, height: rect.height } : null,
-          offsetX: rect && pos ? pos.x - rect.left : null,
-          offsetY: rect && pos ? pos.y - rect.top : null,
-          stageX: pos ? pos.x - sr.left : null,
-          stageY: pos ? pos.y - sr.top : null
-        };
-      })
+      stageLeft: sr.left,
+      stageTop: sr.top,
+      actors: actors.map(actorInspect)
     };
   }
 
