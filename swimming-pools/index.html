@@ -6,7 +6,7 @@
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <title>Swimming Pools — databaseprojects</title>
   <link rel="stylesheet" href="../css/site.css?v=20261221sp4">
-  <link rel="stylesheet" href="../css/swimming-pools.css?v=20261221pp2">
+  <link rel="stylesheet" href="../css/swimming-pools.css?v=20261221pp3">
 </head>
 <body>
   <div class="sheet">
@@ -18,9 +18,10 @@
     <p class="sp-count" id="sp-count" aria-live="polite"></p>
     <span class="sp-zoom">
       <input class="sp-zslider" id="sp-zslider" type="range" min="5" max="16" step="any" value="6" aria-label="Columns / size" title="Columns (5 – 16)">
-      <span class="sp-views" role="group" aria-label="View">
+      <span class="sp-views" role="group" aria-label="View and Pool Party">
         <button type="button" class="sp-icon" id="sp-view-grid" aria-pressed="true" aria-label="Grid" title="Grid"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg></button>
         <button type="button" class="sp-icon" id="sp-view-map" aria-pressed="false" aria-label="Map" title="Map"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-4.5 7-11a7 7 0 1 0-14 0c0 6.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></button>
+        <button type="button" class="sp-icon" id="sp-party" aria-pressed="false" aria-label="Pool Party" title="Pool Party"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.15" stroke-linecap="butt"><path d="M19.06 13.12 A 7.15 7.15 0 0 1 13.12 19.06"/><path d="M10.88 19.06 A 7.15 7.15 0 0 1 4.94 13.12"/><path d="M4.94 10.88 A 7.15 7.15 0 0 1 10.88 4.94"/><path d="M13.12 4.94 A 7.15 7.15 0 0 1 19.06 10.88"/></svg></button>
       </span>
     </span>
   </div>
@@ -28,7 +29,6 @@
   <div class="sp-look" role="group" aria-label="Pool view">
     <button type="button" class="sp-tag sp-on" data-sp-look="colour" aria-pressed="true">Colour</button>
     <button type="button" class="sp-tag" data-sp-look="photo" aria-pressed="false">Photo</button>
-    <button type="button" class="sp-tag" id="sp-party" aria-pressed="false">Pool Party</button>
   </div>
   <div class="sp-tags" id="sp-tags" data-country="all" role="group" aria-label="Place">
     <span class="sp-country sp-scroll" id="sp-countries"></span>
@@ -52,7 +52,7 @@
 
   </div>
   <script src="../js/shared.js?v=20261221sp4"></script>
-  <script src="../js/swimming-pools.js?v=20261221v2s"></script>
+  <script src="../js/swimming-pools.js?v=20261221pp3"></script>
   <script src="../js/pool-party.js?v=20261221pp4"></script>
 </body>
 </html>

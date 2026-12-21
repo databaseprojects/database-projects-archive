@@ -45,6 +45,9 @@
   var mapLastTap = 0;
   var mapLastTapX = 0;
   var mapLastTapY = 0;
+  var speckCanvas = null;
+  var mapPaintQueued = false;
+  var mapPaintStats = { pools: 0, images: 0, specks: 0, minCss: 0, maxCss: 0 };
 
   function asset(path) {
     return path + (path.indexOf("?") >= 0 ? "&" : "?") + "v=" + ASSET_V;
@@ -247,6 +250,7 @@
       btn.setAttribute("aria-pressed", on ? "true" : "false");
     });
     emitPage();
+    if (view === "map") paintMapLayer(liveMapLayout());
   }
 
   function applyFilter() {
@@ -548,6 +552,154 @@
     };
   }
 
+  function mapDpr() {
+    var dpr = window.devicePixelRatio || 1;
+    if (dpr < 1) dpr = 1;
+    if (dpr > 2) dpr = 2;
+    return dpr;
+  }
+
+  function ensureSpeckCanvas() {
+    if (speckCanvas && speckCanvas.isConnected) return speckCanvas;
+    speckCanvas = document.createElement("canvas");
+    speckCanvas.className = "sp-map-specks";
+    speckCanvas.setAttribute("aria-hidden", "true");
+    mapBox.appendChild(speckCanvas);
+    return speckCanvas;
+  }
+
+  function queueMapPaint() {
+    if (mapPaintQueued || view !== "map") return;
+    mapPaintQueued = true;
+    requestAnimationFrame(function () {
+      mapPaintQueued = false;
+      if (view === "map" && mapBase) paintMapLayer(liveMapLayout());
+    });
+  }
+
+  function armMapImage(img) {
+    if (!img) return false;
+    if (img.dataset.spMapArm !== "1") {
+      img.dataset.spMapArm = "1";
+      img.loading = "eager";
+      img.decoding = "async";
+      img.addEventListener("load", queueMapPaint);
+      img.addEventListener("error", queueMapPaint);
+      if ((!img.complete || !img.naturalWidth) && img.getAttribute("src")) {
+        img.src = img.getAttribute("src");
+      }
+    }
+    return !!(img.complete && img.naturalWidth);
+  }
+
+  function activeMapImage(tile) {
+    if (!tile) return null;
+    return tile.querySelector(look === "photo" ? ".sp-photo" : ".sp-colour");
+  }
+
+  /* True geographic box, lifted only when it would be smaller than one device
+     pixel so the browser actually paints a speck. Never the hit-target size. */
+  function paintBox(box, dpr) {
+    var minPx = 1 / dpr;
+    var w = box.width;
+    var h = box.height;
+    var longSide = Math.max(w, h);
+    var lifted = longSide > 0 && longSide < minPx;
+    if (lifted) {
+      var scale = minPx / longSide;
+      w *= scale;
+      h *= scale;
+      if (w < minPx * 0.42) w = minPx * 0.42;
+      if (h < minPx * 0.42) h = minPx * 0.42;
+    }
+    var cx = box.left + box.width / 2;
+    var cy = box.top + box.height / 2;
+    var left = cx - w / 2;
+    var top = cy - h / 2;
+    if (lifted) {
+      left = Math.round(left * dpr) / dpr;
+      top = Math.round(top * dpr) / dpr;
+      w = Math.max(minPx * 0.42, Math.round(w * dpr) / dpr);
+      h = Math.max(minPx * 0.42, Math.round(h * dpr) / dpr);
+    }
+    return { left: left, top: top, width: w, height: h, lifted: lifted, trueLong: longSide };
+  }
+
+  function fillWaterSpeck(ctx, pool, dest) {
+    var colour = pool.water_hex || "#8fd4e4";
+    if (look === "photo") colour = mixHex(colour, "#66707a", 0.42);
+    ctx.fillStyle = colour;
+    ctx.beginPath();
+    ctx.rect(dest.left, dest.top, dest.width, dest.height);
+    ctx.fill();
+  }
+
+  function mixHex(hex, other, t) {
+    function ch(h, i) { return parseInt(h.replace("#", "").substr(i, 2), 16); }
+    function pair(a, b) { return Math.max(0, Math.min(255, Math.round(a + (b - a) * t))); }
+    if (!hex || hex.charAt(0) !== "#") hex = "#8fd4e4";
+    var r = pair(ch(hex, 0), ch(other, 0));
+    var g = pair(ch(hex, 2), ch(other, 2));
+    var b = pair(ch(hex, 4), ch(other, 4));
+    return "#" + [r, g, b].map(function (n) { return n.toString(16).padStart(2, "0"); }).join("");
+  }
+
+  function paintMapLayer(layout) {
+    if (!layout || view !== "map") return;
+    var canvas = ensureSpeckCanvas();
+    canvas.hidden = false;
+    var dpr = mapDpr();
+    var w = Math.max(1, layout.w);
+    var h = Math.max(1, layout.h);
+    var bw = Math.round(w * dpr);
+    var bh = Math.round(h * dpr);
+    if (canvas.width !== bw || canvas.height !== bh) {
+      canvas.width = bw;
+      canvas.height = bh;
+    }
+    canvas.style.width = w + "px";
+    canvas.style.height = h + "px";
+    var ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    ctx.imageSmoothingEnabled = true;
+    try { ctx.imageSmoothingQuality = "high"; } catch (e) {}
+    var stats = { pools: 0, images: 0, specks: 0, minCss: Infinity, maxCss: 0 };
+    visiblePools().forEach(function (pool) {
+      var tile = tileById(pool.id);
+      if (!tile) return;
+      var box = poolMapBox(layout, pool);
+      if (!(box.width > 0) || !(box.height > 0)) return;
+      if (box.left > w + 8 || box.top > h + 8 || box.left + box.width < -8 || box.top + box.height < -8) return;
+      var dest = paintBox(box, dpr);
+      stats.pools++;
+      if (dest.trueLong < stats.minCss) stats.minCss = dest.trueLong;
+      if (dest.trueLong > stats.maxCss) stats.maxCss = dest.trueLong;
+      var img = activeMapImage(tile);
+      var ready = armMapImage(img);
+      if (ready) {
+        ctx.drawImage(img, dest.left, dest.top, dest.width, dest.height);
+        stats.images++;
+      } else {
+        fillWaterSpeck(ctx, pool, dest);
+        stats.specks++;
+      }
+    });
+    if (!isFinite(stats.minCss)) stats.minCss = 0;
+    mapPaintStats = stats;
+  }
+
+  function hideMapPaint() {
+    if (!speckCanvas) return;
+    var ctx = speckCanvas.getContext("2d");
+    if (ctx) {
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, speckCanvas.width, speckCanvas.height);
+    }
+    speckCanvas.hidden = true;
+    mapPaintStats = { pools: 0, images: 0, specks: 0, minCss: 0, maxCss: 0 };
+  }
+
   function placeMap(layout) {
     var hit = phone() ? 22 : 16;
     visiblePools().forEach(function (pool) {
@@ -560,9 +712,10 @@
       tile.style.height = hitH.toFixed(3) + "px";
       tile.style.left = (box.left + box.width / 2 - hitW / 2).toFixed(3) + "px";
       tile.style.top = (box.top + box.height / 2 - hitH / 2).toFixed(3) + "px";
-      tile.style.setProperty("--sp-geo-w", box.width.toFixed(3) + "px");
-      tile.style.setProperty("--sp-geo-h", box.height.toFixed(3) + "px");
+      tile.style.setProperty("--sp-geo-w", box.width.toFixed(4) + "px");
+      tile.style.setProperty("--sp-geo-h", box.height.toFixed(4) + "px");
     });
+    paintMapLayer(layout);
   }
 
   function clearMapPlace() {
@@ -575,6 +728,7 @@
       tile.style.removeProperty("--sp-geo-w");
       tile.style.removeProperty("--sp-geo-h");
     });
+    hideMapPaint();
   }
 
   function snapshot() {
@@ -1016,6 +1170,14 @@
     },
     tileById: tileById,
     stage: stage,
-    grid: grid
+    grid: grid,
+    mapState: function () {
+      return {
+        zoom: mapCam.zoom,
+        stats: mapPaintStats,
+        w: mapBase ? mapBase.w : 0,
+        h: mapBase ? mapBase.h : 0
+      };
+    }
   };
 })();
