@@ -29,6 +29,14 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 FRONTAL = REPO / "ski-hills" / "frontal"
 
+# Bear Valley's front bird's-eye wash keeps the stair-stepped edge.
+# The smoothing that removed it was reverted on purpose. The unsuffixed
+# file is that same front sheet. A stair run here is reported, not a failure.
+STAIR_EXEMPT = {
+    "ski-hills/frontal/bear-valley-front.wash.svg",
+    "ski-hills/frontal/bear-valley.wash.svg",
+}
+
 # Axis tolerance, in sheet pixels. Compact paths are integer tenths.
 SLANT = 0.25
 MIN_RISER = 0.8
@@ -524,6 +532,7 @@ def main():
     changed = git_changed(base)
     errors = []
     warnings = []
+    exempted = []
     checked = 0
     for path in iter_sheets():
         subs = load_tree_subpaths(path)
@@ -535,7 +544,9 @@ def main():
             continue
         rel = path.relative_to(REPO).as_posix()
         detail = fmt_stats(rel, stats)
-        if rel in changed and not geometry_unchanged(path, rel, base):
+        if rel in STAIR_EXEMPT:
+            exempted.append(detail)
+        elif rel in changed and not geometry_unchanged(path, rel, base):
             errors.append(detail)
         else:
             warnings.append(detail)
@@ -543,7 +554,15 @@ def main():
     print(f"base: {base}")
     print(f"tree sheets scanned: {checked}")
     print(f"stair warnings: {len(warnings)}")
+    print(f"stair exempt: {len(exempted)}")
     print(f"stair failures: {len(errors)}")
+    if exempted:
+        print(
+            "Bear Valley's front wash is exempt: the stair-stepped edge was "
+            "restored on purpose. These files are not failures."
+        )
+        for detail in exempted:
+            print(f"exempt: {detail}")
     if warnings:
         print(
             f"::warning::{len(warnings)} tree sheets still have "

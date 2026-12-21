@@ -23,30 +23,20 @@ HTML_PATH = ROOT / "index.html"
 TAGS_PATH = ROOT / "photo-tags.json"
 CLUMPS_PATH = ROOT / "tag-clumps.json"
 OUT_PATH = ROOT / "data" / "index.v1.json"
-# Shown ahead of every meaning group. Not featuredTags: that list stays
-# black-and-white, colour, sepia, and does not include colour shift.
-BAR_TOP = (
-    "black-and-white",
-    "colour",
-    "colour shift",
-    "sepia",
-)
-
 CLUMP_ORDER = (
-    "objects and furniture",
-    "homes",
-    "other buildings and structures",
-    "animals",
-    "vehicles",
-    "landscape and water",
-    "plants",
-    "events and activities",
-    "wearables",
+    "colour and print condition",
     "people",
-    "documents and print",
-    "sky and weather",
-    "setting",
-    "print colour",
+    "animals",
+    "houses and buildings",
+    "trees",
+    "vehicles",
+    "plants and flowers",
+    "water",
+    "landscape, sky and weather",
+    "roads and streets",
+    "furniture and indoor objects",
+    "events, places and seasons",
+    "other",
 )
 
 THUMB = (
@@ -205,33 +195,20 @@ def match_index(photos, key):
 
 
 def clump_rank():
-    """Map each named tag to a rank that preserves list order in tag-clumps.json.
-
-    Tags in earlier CLUMP_ORDER groups come first. Within a group, the order
-    written in tag-clumps.json is kept (needed so animal types sit beside
-    their parent rather than sorting A-Z across all animals). Unlisted tags
-    sort after every named clump, A-Z.
-    """
+    """Map each named tag to a clump number. Unlisted tags sort after every named clump."""
     if not CLUMPS_PATH.exists():
         return {}
     data = json.loads(CLUMPS_PATH.read_text(encoding="utf-8"))
     rank = {}
-    n = 0
-    for tag in BAR_TOP:
-        if tag and tag not in rank:
-            n += 1
-            rank[tag] = n
-    for name in CLUMP_ORDER:
+    for index, name in enumerate(CLUMP_ORDER, start=1):
         for tag in data.get(name) or []:
             if tag and tag not in rank:
-                n += 1
-                rank[tag] = n
+                rank[tag] = index
     return rank
 
 
 def sort_key(tag, rank):
-    after = (max(rank.values()) if rank else 0) + 1
-    return (rank.get(tag, after), tag.casefold(), tag)
+    return (rank.get(tag, len(CLUMP_ORDER) + 1), tag.casefold(), tag)
 
 
 def order_vocab(vocab, tgs, rank):
