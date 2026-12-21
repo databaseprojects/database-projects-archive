@@ -71,6 +71,454 @@
           "slug": "fraser-lands"
         }
       ]
+    },
+    {
+      "slug": "burnaby",
+      "name": "Burnaby",
+      "country": "Canada",
+      "country_code": "ca",
+      "pools": "burnaby/pools.json",
+      "boundary": "burnaby/boundary.geojson",
+      "drawings": "burnaby/drawings/",
+      "photos": "burnaby/photos/",
+      "neighbourhoods": [
+        {
+          "name": "Bainbridge",
+          "slug": "bainbridge"
+        },
+        {
+          "name": "Big Bend",
+          "slug": "big-bend"
+        },
+        {
+          "name": "Brentwood",
+          "slug": "brentwood"
+        },
+        {
+          "name": "Broadview",
+          "slug": "broadview"
+        },
+        {
+          "name": "Buckingham Heights",
+          "slug": "buckingham-heights"
+        },
+        {
+          "name": "Burnaby Mountain",
+          "slug": "burnaby-mountain"
+        },
+        {
+          "name": "Deer Lake",
+          "slug": "deer-lake"
+        },
+        {
+          "name": "East Burnaby",
+          "slug": "east-burnaby"
+        },
+        {
+          "name": "Edmonds",
+          "slug": "edmonds"
+        },
+        {
+          "name": "Garden Village",
+          "slug": "garden-village"
+        },
+        {
+          "name": "Heights",
+          "slug": "heights"
+        },
+        {
+          "name": "Holdom",
+          "slug": "holdom"
+        },
+        {
+          "name": "Lake City",
+          "slug": "lake-city"
+        },
+        {
+          "name": "Lochdale",
+          "slug": "lochdale"
+        },
+        {
+          "name": "Lougheed",
+          "slug": "lougheed"
+        },
+        {
+          "name": "Metrotown",
+          "slug": "metrotown"
+        },
+        {
+          "name": "Montecito",
+          "slug": "montecito"
+        },
+        {
+          "name": "Royal Oak",
+          "slug": "royal-oak"
+        },
+        {
+          "name": "South Slope",
+          "slug": "south-slope"
+        }
+      ]
+    },
+    {
+      "slug": "surrey",
+      "name": "Surrey",
+      "country": "Canada",
+      "country_code": "ca",
+      "pools": "surrey/pools.json",
+      "boundary": "surrey/boundary.geojson",
+      "drawings": "surrey/drawings/",
+      "photos": "surrey/photos/",
+      "neighbourhoods": [
+        {
+          "name": "Abbey Ridge",
+          "slug": "abbey-ridge"
+        },
+        {
+          "name": "Amble Greene",
+          "slug": "amble-greene"
+        },
+        {
+          "name": "Anniedale",
+          "slug": "anniedale"
+        },
+        {
+          "name": "Bakerview",
+          "slug": "bakerview"
+        },
+        {
+          "name": "Bear Creek",
+          "slug": "bear-creek"
+        },
+        {
+          "name": "Beaver Creek",
+          "slug": "beaver-creek"
+        },
+        {
+          "name": "Berkshire Park",
+          "slug": "berkshire-park"
+        },
+        {
+          "name": "Birdland",
+          "slug": "birdland"
+        },
+        {
+          "name": "Bolivar Heights",
+          "slug": "bolivar-heights"
+        },
+        {
+          "name": "Bothwell",
+          "slug": "bothwell"
+        },
+        {
+          "name": "Bridgeview",
+          "slug": "bridgeview"
+        },
+        {
+          "name": "British Manor",
+          "slug": "british-manor"
+        },
+        {
+          "name": "Brookside",
+          "slug": "brookside"
+        },
+        {
+          "name": "Campbell Heights",
+          "slug": "campbell-heights"
+        },
+        {
+          "name": "Cedar Hills",
+          "slug": "cedar-hills"
+        },
+        {
+          "name": "Chantrell",
+          "slug": "chantrell"
+        },
+        {
+          "name": "Chimney Heights",
+          "slug": "chimney-heights"
+        },
+        {
+          "name": "Chimney Hill",
+          "slug": "chimney-hill"
+        },
+        {
+          "name": "Clayton",
+          "slug": "clayton"
+        },
+        {
+          "name": "Cloverdale",
+          "slug": "cloverdale"
+        },
+        {
+          "name": "Cloverdale Slope",
+          "slug": "cloverdale-slope"
+        },
+        {
+          "name": "Country Woods",
+          "slug": "country-woods"
+        },
+        {
+          "name": "Cowtown",
+          "slug": "cowtown"
+        },
+        {
+          "name": "Coyote Creek",
+          "slug": "coyote-creek"
+        },
+        {
+          "name": "Crescent Beach",
+          "slug": "crescent-beach"
+        },
+        {
+          "name": "Crescent Heights",
+          "slug": "crescent-heights"
+        },
+        {
+          "name": "Darts Hill",
+          "slug": "darts-hill"
+        },
+        {
+          "name": "Douglas",
+          "slug": "douglas"
+        },
+        {
+          "name": "Eagle Crest",
+          "slug": "eagle-crest"
+        },
+        {
+          "name": "East Clayton",
+          "slug": "east-clayton"
+        },
+        {
+          "name": "East Panorama Ridge",
+          "slug": "east-panorama-ridge"
+        },
+        {
+          "name": "Elgin",
+          "slug": "elgin"
+        },
+        {
+          "name": "Fleetwood",
+          "slug": "fleetwood"
+        },
+        {
+          "name": "Forsyth",
+          "slug": "forsyth"
+        },
+        {
+          "name": "Fraser Heights",
+          "slug": "fraser-heights"
+        },
+        {
+          "name": "Grandview",
+          "slug": "grandview"
+        },
+        {
+          "name": "Grandview Corner",
+          "slug": "grandview-corner"
+        },
+        {
+          "name": "Green Timbers",
+          "slug": "green-timbers"
+        },
+        {
+          "name": "Greenaway",
+          "slug": "greenaway"
+        },
+        {
+          "name": "Guildford",
+          "slug": "guildford"
+        },
+        {
+          "name": "Hawkstream",
+          "slug": "hawkstream"
+        },
+        {
+          "name": "Hazelmere Valley",
+          "slug": "hazelmere-valley"
+        },
+        {
+          "name": "Hazelwood",
+          "slug": "hazelwood"
+        },
+        {
+          "name": "Hillcrest",
+          "slug": "hillcrest"
+        },
+        {
+          "name": "Holly Park",
+          "slug": "holly-park"
+        },
+        {
+          "name": "Horsetown",
+          "slug": "horsetown"
+        },
+        {
+          "name": "Hunter Ridge",
+          "slug": "hunter-ridge"
+        },
+        {
+          "name": "Hyland Creek",
+          "slug": "hyland-creek"
+        },
+        {
+          "name": "Kennedy",
+          "slug": "kennedy"
+        },
+        {
+          "name": "Kensington",
+          "slug": "kensington"
+        },
+        {
+          "name": "King George Corridor",
+          "slug": "king-george-corridor"
+        },
+        {
+          "name": "Kwomais Point Park",
+          "slug": "kwomais-point-park"
+        },
+        {
+          "name": "Latimer Road",
+          "slug": "latimer-road"
+        },
+        {
+          "name": "Liverpool",
+          "slug": "liverpool"
+        },
+        {
+          "name": "Maple Green",
+          "slug": "maple-green"
+        },
+        {
+          "name": "Morgan Creek",
+          "slug": "morgan-creek"
+        },
+        {
+          "name": "Morgan Heights",
+          "slug": "morgan-heights"
+        },
+        {
+          "name": "Mountain View",
+          "slug": "mountain-view"
+        },
+        {
+          "name": "Newton",
+          "slug": "newton"
+        },
+        {
+          "name": "Ocean Park",
+          "slug": "ocean-park"
+        },
+        {
+          "name": "Orchard Grove",
+          "slug": "orchard-grove"
+        },
+        {
+          "name": "Pacific Heights",
+          "slug": "pacific-heights"
+        },
+        {
+          "name": "Panorama",
+          "slug": "panorama"
+        },
+        {
+          "name": "Panorama Park",
+          "slug": "panorama-park"
+        },
+        {
+          "name": "Panorama Ridge",
+          "slug": "panorama-ridge"
+        },
+        {
+          "name": "Port Mann",
+          "slug": "port-mann"
+        },
+        {
+          "name": "Provinceton",
+          "slug": "provinceton"
+        },
+        {
+          "name": "Queen Elizabeth",
+          "slug": "queen-elizabeth"
+        },
+        {
+          "name": "Redwood Heights",
+          "slug": "redwood-heights"
+        },
+        {
+          "name": "Rosemary Heights",
+          "slug": "rosemary-heights"
+        },
+        {
+          "name": "Rosewood",
+          "slug": "rosewood"
+        },
+        {
+          "name": "Royal Heights",
+          "slug": "royal-heights"
+        },
+        {
+          "name": "Semiahmoo (Acres)",
+          "slug": "semiahmoo-acres"
+        },
+        {
+          "name": "South Meridian",
+          "slug": "south-meridian"
+        },
+        {
+          "name": "South Port Kells",
+          "slug": "south-port-kells"
+        },
+        {
+          "name": "South Surrey",
+          "slug": "south-surrey"
+        },
+        {
+          "name": "Southmere Village",
+          "slug": "southmere-village"
+        },
+        {
+          "name": "Strawberry Hill",
+          "slug": "strawberry-hill"
+        },
+        {
+          "name": "Sullivan",
+          "slug": "sullivan"
+        },
+        {
+          "name": "Sunnyside",
+          "slug": "sunnyside"
+        },
+        {
+          "name": "Sunnyside Heights",
+          "slug": "sunnyside-heights"
+        },
+        {
+          "name": "Sunrise Ridge",
+          "slug": "sunrise-ridge"
+        },
+        {
+          "name": "Tynehead",
+          "slug": "tynehead"
+        },
+        {
+          "name": "West Cloverdale",
+          "slug": "west-cloverdale"
+        },
+        {
+          "name": "West Fleetwood",
+          "slug": "west-fleetwood"
+        },
+        {
+          "name": "West Village",
+          "slug": "west-village"
+        },
+        {
+          "name": "Whalley",
+          "slug": "whalley"
+        }
+      ]
     }
   ]
 }
