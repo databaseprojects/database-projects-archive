@@ -4,7 +4,7 @@
   var MIN = 5;
   var MAX = 16;
   var DEF = 6;
-  var ASSET_V = "20261221sp6";
+  var ASSET_V = "20261221pp1";
   var stage = document.getElementById("sp-stage");
   var grid = document.getElementById("sp-grid");
   var mapBox = document.getElementById("sp-map");
@@ -31,6 +31,20 @@
   var lb = null;
   var mapReady = false;
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var mapCam = { zoom: 1, panX: 0, panY: 0 };
+  var mapBase = null;
+  var mapMaxZoom = 80;
+  var mapZoomBox = document.getElementById("sp-map-zoom");
+  var mapZoomIn = document.getElementById("sp-map-zin");
+  var mapZoomOut = document.getElementById("sp-map-zout");
+  var mapZoomReset = document.getElementById("sp-map-zreset");
+  var mapPointers = {};
+  var mapPan = null;
+  var mapPinch = null;
+  var mapSuppressClick = false;
+  var mapLastTap = 0;
+  var mapLastTapX = 0;
+  var mapLastTapY = 0;
 
   function asset(path) {
     return path + (path.indexOf("?") >= 0 ? "&" : "?") + "v=" + ASSET_V;
@@ -199,7 +213,14 @@
     frame.appendChild(colour);
     frame.appendChild(photo);
     tile.appendChild(frame);
-    tile.addEventListener("click", function () { openLb(pool, tile); });
+    tile.addEventListener("click", function (e) {
+      if (mapSuppressClick) {
+        e.preventDefault();
+        e.stopPropagation();
+        return;
+      }
+      openLb(pool, tile);
+    });
     return tile;
   }
 
@@ -225,6 +246,7 @@
       btn.classList.toggle("sp-on", on);
       btn.setAttribute("aria-pressed", on ? "true" : "false");
     });
+    emitPage();
   }
 
   function applyFilter() {
@@ -236,6 +258,7 @@
     });
     countEl.textContent = shown.length === 1 ? "1 pool" : shown.length + " pools";
     emptyEl.hidden = shown.length > 0;
+    emitPage();
   }
 
   function applyCols(n) {
@@ -244,6 +267,7 @@
     grid.setAttribute("data-columns", String(cols));
     fillSlider(cols);
     saveCols(cols);
+    emitPage();
   }
 
   function mercator(lat, lon) {
@@ -278,6 +302,10 @@
       if (boundaries[item.slug]) list.push(boundaries[item.slug]);
     });
     return list;
+  }
+
+  function emitPage() {
+    document.dispatchEvent(new CustomEvent("sp:update"));
   }
 
   function mapLayout() {
@@ -325,15 +353,116 @@
     return { w: w, h: h, project: project };
   }
 
+  function cameraProject(base) {
+    var z = mapCam.zoom;
+    var w = base.w;
+    var h = base.h;
+    return function (lat, lon) {
+      var p = base.project(lat, lon);
+      return {
+        x: (p.x - w / 2) * z + w / 2 + mapCam.panX,
+        y: (p.y - h / 2) * z + h / 2 + mapCam.panY
+      };
+    };
+  }
+
+  function liveMapLayout() {
+    var base = mapBase || mapLayout();
+    return { w: base.w, h: base.h, project: cameraProject(base) };
+  }
+
+  function updateMapViewBox() {
+    if (!mapBase) return;
+    var z = mapCam.zoom;
+    var w = mapBase.w;
+    var h = mapBase.h;
+    var vbX = (0 - w / 2 - mapCam.panX) / z + w / 2;
+    var vbY = (0 - h / 2 - mapCam.panY) / z + h / 2;
+    mapSvg.setAttribute("viewBox", vbX.toFixed(3) + " " + vbY.toFixed(3) + " " + (w / z).toFixed(3) + " " + (h / z).toFixed(3));
+  }
+
+  function computeMaxZoom(base) {
+    var shown = visiblePools();
+    if (!shown.length) return 80;
+    var ranked = shown.slice().sort(function (a, b) { return (a.area_m2 || 0) - (b.area_m2 || 0); });
+    var pool = ranked[Math.floor(ranked.length / 2)] || shown[0];
+    var box = poolMapBox({ w: base.w, h: base.h, project: base.project }, pool);
+    var metres = Math.max(pool.width_m || 0, pool.length_m || 0, 6);
+    var fitPx = Math.max(box.width, box.height, 0.05);
+    var pxPerM = fitPx / Math.max(0.4, metres);
+    var want = (Math.min(base.w, base.h) * 0.42) / 8;
+    var z = want / Math.max(1e-6, pxPerM);
+    if (!isFinite(z) || z < 80) z = 80;
+    if (z > 640) z = 640;
+    return z;
+  }
+
+  function clampMapCam() {
+    if (!mapBase) return;
+    if (mapCam.zoom < 1) mapCam.zoom = 1;
+    if (mapCam.zoom > mapMaxZoom) mapCam.zoom = mapMaxZoom;
+    if (mapCam.zoom <= 1.001) {
+      mapCam.zoom = 1;
+      mapCam.panX = 0;
+      mapCam.panY = 0;
+      return;
+    }
+    var maxX = mapBase.w * (mapCam.zoom - 1) * 0.55 + mapBase.w * 0.15;
+    var maxY = mapBase.h * (mapCam.zoom - 1) * 0.55 + mapBase.h * 0.15;
+    if (mapCam.panX > maxX) mapCam.panX = maxX;
+    if (mapCam.panX < -maxX) mapCam.panX = -maxX;
+    if (mapCam.panY > maxY) mapCam.panY = maxY;
+    if (mapCam.panY < -maxY) mapCam.panY = -maxY;
+  }
+
+  function resetMapCam() {
+    mapCam.zoom = 1;
+    mapCam.panX = 0;
+    mapCam.panY = 0;
+  }
+
+  function applyMapCamera() {
+    if (view !== "map" || !mapBase) return;
+    clampMapCam();
+    updateMapViewBox();
+    placeMap(liveMapLayout());
+    emitPage();
+  }
+
+  function zoomMapAt(sx, sy, factor) {
+    if (view !== "map" || !mapBase) return;
+    var z0 = mapCam.zoom;
+    var z1 = z0 * factor;
+    if (z1 < 1) z1 = 1;
+    if (z1 > mapMaxZoom) z1 = mapMaxZoom;
+    if (Math.abs(z1 - z0) < 1e-6) return;
+    var w = mapBase.w;
+    var h = mapBase.h;
+    var bx = (sx - w / 2 - mapCam.panX) / z0 + w / 2;
+    var by = (sy - h / 2 - mapCam.panY) / z0 + h / 2;
+    mapCam.zoom = z1;
+    mapCam.panX = sx - w / 2 - (bx - w / 2) * z1;
+    mapCam.panY = sy - h / 2 - (by - h / 2) * z1;
+    applyMapCamera();
+  }
+
+  function stagePoint(e) {
+    var rect = stage.getBoundingClientRect();
+    return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+  }
+
   function drawMap() {
-    var layout = mapLayout();
-    mapSvg.setAttribute("viewBox", "0 0 " + layout.w + " " + layout.h);
+    var base = mapLayout();
+    mapBase = base;
+    mapMaxZoom = computeMaxZoom(base);
+    clampMapCam();
+    mapSvg.setAttribute("viewBox", "0 0 " + base.w + " " + base.h);
     while (mapSvg.firstChild) mapSvg.removeChild(mapSvg.firstChild);
     activeBoundaries().forEach(function (geo) {
       ringPoints(geo).forEach(function (ring) {
         if (!ring.length) return;
         var d = ring.map(function (ll, i) {
-          var p = layout.project(ll[1], ll[0]);
+          var p = base.project(ll[1], ll[0]);
           return (i ? "L " : "M ") + p.x.toFixed(2) + " " + p.y.toFixed(2);
         }).join(" ") + " Z";
         var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
@@ -341,7 +470,8 @@
         mapSvg.appendChild(path);
       });
     });
-    return layout;
+    updateMapViewBox();
+    return liveMapLayout();
   }
 
   function utm10ToLatLon(easting, northing) {
@@ -490,34 +620,47 @@
     mapBtn.setAttribute("aria-pressed", view === "map" ? "true" : "false");
   }
 
+  function setMapZoomVisible(on) {
+    if (!mapZoomBox) return;
+    mapZoomBox.hidden = !on;
+  }
+
   function enterMap(animate) {
     var before = animate ? snapshot() : null;
     view = "map";
     setViewButtons();
+    resetMapCam();
     stage.classList.add("sp-map-on");
     mapBox.hidden = false;
     mapBox.setAttribute("aria-hidden", "false");
+    setMapZoomVisible(true);
     var layout = drawMap();
     placeMap(layout);
     if (animate) floatFrom(before);
     mapReady = true;
+    emitPage();
   }
 
   function leaveMap(animate) {
     var before = animate ? snapshot() : null;
     view = "grid";
     setViewButtons();
+    resetMapCam();
     stage.classList.remove("sp-map-on");
+    stage.classList.remove("sp-map-panning");
     mapBox.hidden = true;
     mapBox.setAttribute("aria-hidden", "true");
+    setMapZoomVisible(false);
     clearMapPlace();
     if (animate) floatFrom(before);
+    emitPage();
   }
 
   function refreshMap() {
     if (view !== "map") return;
     var layout = drawMap();
     placeMap(layout);
+    emitPage();
   }
 
   function tileXY(lat, lon, z) {
@@ -638,6 +781,7 @@
       if (!btn) return;
       look = btn.getAttribute("data-sp-look");
       applyLook();
+      if (window.PoolParty && PoolParty.onLook) PoolParty.onLook(look);
     });
     tags.addEventListener("click", function (e) {
       var btn = e.target.closest ? e.target.closest(".sp-tag") : null;
@@ -661,6 +805,7 @@
       }
       renderFilters();
       applyFilter();
+      resetMapCam();
       refreshMap();
     });
     gridBtn.addEventListener("click", function () {
@@ -677,9 +822,161 @@
       applyCols(cols);
       refreshMap();
     });
+    window.addEventListener("scroll", function () {
+      if (view === "map") emitPage();
+    }, { passive: true });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") closeLb();
     });
+    bindMapNav();
+  }
+
+  function bindMapNav() {
+    if (mapZoomIn) {
+      mapZoomIn.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (!mapBase) return;
+        zoomMapAt(mapBase.w / 2, mapBase.h / 2, 1.6);
+      });
+    }
+    if (mapZoomOut) {
+      mapZoomOut.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (!mapBase) return;
+        zoomMapAt(mapBase.w / 2, mapBase.h / 2, 1 / 1.6);
+      });
+    }
+    if (mapZoomReset) {
+      mapZoomReset.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        resetMapCam();
+        applyMapCamera();
+      });
+    }
+    if (mapZoomBox) {
+      mapZoomBox.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
+    }
+
+    stage.addEventListener("wheel", function (e) {
+      if (view !== "map") return;
+      e.preventDefault();
+      var p = stagePoint(e);
+      var factor = Math.exp(-e.deltaY * 0.00115);
+      if (factor < 0.5) factor = 0.5;
+      if (factor > 2) factor = 2;
+      zoomMapAt(p.x, p.y, factor);
+    }, { passive: false });
+
+    stage.addEventListener("dblclick", function (e) {
+      if (view !== "map") return;
+      if (e.target.closest && (e.target.closest(".sp-tile") || e.target.closest(".sp-map-zoom"))) return;
+      e.preventDefault();
+      var p = stagePoint(e);
+      zoomMapAt(p.x, p.y, 2);
+    });
+
+    stage.addEventListener("pointerdown", function (e) {
+      if (view !== "map") return;
+      if (e.target.closest && e.target.closest(".sp-map-zoom")) return;
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      mapPointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var ids = Object.keys(mapPointers);
+      if (ids.length === 1) {
+        mapPan = {
+          id: e.pointerId,
+          x: e.clientX,
+          y: e.clientY,
+          panX: mapCam.panX,
+          panY: mapCam.panY,
+          moved: false
+        };
+        mapPinch = null;
+      } else if (ids.length === 2) {
+        var a = mapPointers[ids[0]];
+        var b = mapPointers[ids[1]];
+        var dx = a.x - b.x;
+        var dy = a.y - b.y;
+        mapPinch = {
+          dist: Math.max(1, Math.hypot(dx, dy)),
+          zoom: mapCam.zoom,
+          cx: (a.x + b.x) / 2,
+          cy: (a.y + b.y) / 2
+        };
+        mapPan = null;
+        mapSuppressClick = true;
+      }
+    });
+
+    window.addEventListener("pointermove", function (e) {
+      if (view !== "map" || !mapPointers[e.pointerId]) return;
+      mapPointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var ids = Object.keys(mapPointers);
+      if (ids.length >= 2 && mapPinch && mapBase) {
+        var a = mapPointers[ids[0]];
+        var b = mapPointers[ids[1]];
+        var dist = Math.max(1, Math.hypot(a.x - b.x, a.y - b.y));
+        var rect = stage.getBoundingClientRect();
+        var cx = (a.x + b.x) / 2 - rect.left;
+        var cy = (a.y + b.y) / 2 - rect.top;
+        var next = mapPinch.zoom * (dist / mapPinch.dist);
+        zoomMapAt(cx, cy, next / mapCam.zoom);
+        mapCam.panX += (a.x + b.x) / 2 - mapPinch.cx;
+        mapCam.panY += (a.y + b.y) / 2 - mapPinch.cy;
+        mapPinch.cx = (a.x + b.x) / 2;
+        mapPinch.cy = (a.y + b.y) / 2;
+        applyMapCamera();
+        mapSuppressClick = true;
+        return;
+      }
+      if (!mapPan || mapPan.id !== e.pointerId) return;
+      var mx = e.clientX - mapPan.x;
+      var my = e.clientY - mapPan.y;
+      if (!mapPan.moved && Math.hypot(mx, my) < 6) return;
+      mapPan.moved = true;
+      mapSuppressClick = true;
+      stage.classList.add("sp-map-panning");
+      mapCam.panX = mapPan.panX + mx;
+      mapCam.panY = mapPan.panY + my;
+      applyMapCamera();
+    });
+
+    function endPointer(e) {
+      if (!mapPointers[e.pointerId]) return;
+      delete mapPointers[e.pointerId];
+      var ids = Object.keys(mapPointers);
+      if (ids.length < 2) mapPinch = null;
+      if (mapPan && mapPan.id === e.pointerId) {
+        var wasDrag = mapPan.moved;
+        mapPan = null;
+        stage.classList.remove("sp-map-panning");
+        if (wasDrag) {
+          mapSuppressClick = true;
+          setTimeout(function () { mapSuppressClick = false; }, 0);
+        } else if (e.pointerType !== "mouse") {
+          var now = Date.now();
+          var p = stagePoint(e);
+          if (now - mapLastTap < 320 && Math.hypot(p.x - mapLastTapX, p.y - mapLastTapY) < 28) {
+            if (!(e.target.closest && e.target.closest(".sp-tile"))) {
+              zoomMapAt(p.x, p.y, 2);
+              mapSuppressClick = true;
+              setTimeout(function () { mapSuppressClick = false; }, 0);
+            }
+            mapLastTap = 0;
+          } else {
+            mapLastTap = now;
+            mapLastTapX = p.x;
+            mapLastTapY = p.y;
+          }
+        }
+      }
+      if (!ids.length && !mapSuppressClick) mapSuppressClick = false;
+    }
+
+    window.addEventListener("pointerup", endPointer);
+    window.addEventListener("pointercancel", endPointer);
   }
 
   cols = storedCols();
@@ -703,7 +1000,22 @@
     renderFilters();
     applyLook();
     applyFilter();
+    emitPage();
   }).catch(function () {
     countEl.textContent = "Could not load pools";
   });
+
+  window.SwimmingPoolsPage = {
+    pools: function () { return pools; },
+    visiblePools: visiblePools,
+    look: function () { return look; },
+    view: function () { return view; },
+    setLook: function (next) {
+      look = next;
+      applyLook();
+    },
+    tileById: tileById,
+    stage: stage,
+    grid: grid
+  };
 })();
