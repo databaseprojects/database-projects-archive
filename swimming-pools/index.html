@@ -6,7 +6,7 @@
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <title>Swimming Pools — databaseprojects</title>
   <link rel="stylesheet" href="../css/site.css?v=20261221sp4">
-  <link rel="stylesheet" href="../css/swimming-pools.css?v=20261221sp6">
+  <link rel="stylesheet" href="../css/swimming-pools.css?v=20261221pp1">
 </head>
 <body>
   <div class="sheet">
@@ -28,6 +28,7 @@
   <div class="sp-look" role="group" aria-label="Pool view">
     <button type="button" class="sp-tag sp-on" data-sp-look="colour" aria-pressed="true">Colour</button>
     <button type="button" class="sp-tag" data-sp-look="photo" aria-pressed="false">Photo</button>
+    <button type="button" class="sp-tag" id="sp-party" aria-pressed="false">Pool Party</button>
   </div>
   <div class="sp-tags" id="sp-tags" data-country="all" role="group" aria-label="Place">
     <span class="sp-country sp-scroll" id="sp-countries"></span>
@@ -39,6 +40,11 @@
     <div class="sp-map" id="sp-map" hidden aria-hidden="true">
       <svg class="sp-map-svg" id="sp-map-svg" role="img" aria-label="City outline"></svg>
     </div>
+    <div class="sp-map-zoom" id="sp-map-zoom" hidden role="group" aria-label="Map zoom">
+      <button type="button" class="sp-map-zoom-btn" id="sp-map-zin" aria-label="Zoom in">+</button>
+      <button type="button" class="sp-map-zoom-btn" id="sp-map-zout" aria-label="Zoom out">−</button>
+      <button type="button" class="sp-map-zoom-btn sp-map-zoom-reset" id="sp-map-zreset" aria-label="Reset zoom">Reset</button>
+    </div>
     <div class="sp-grid" id="sp-grid" data-columns="6"></div>
   </div>
   <p class="sp-credit">City outline © OpenStreetMap contributors (ODbL).</p>
@@ -46,6 +52,7 @@
 
   </div>
   <script src="../js/shared.js?v=20261221sp4"></script>
-  <script src="../js/swimming-pools.js?v=20261221sp6"></script>
+  <script src="../js/swimming-pools.js?v=20261221pp1"></script>
+  <script src="../js/pool-party.js?v=20261221pp1"></script>
 </body>
 </html>
