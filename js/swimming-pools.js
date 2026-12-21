@@ -4,7 +4,7 @@
   var MIN = 5;
   var MAX = 16;
   var DEF = 6;
-  var ASSET_V = "20261221sp5";
+  var ASSET_V = "20261221sp6";
   var stage = document.getElementById("sp-stage");
   var grid = document.getElementById("sp-grid");
   var mapBox = document.getElementById("sp-map");
@@ -171,18 +171,6 @@
     return "Swimming pool in " + pool.neighbourhood + ", " + pool.city;
   }
 
-  function ensureOutline(tile, pool) {
-    if (tile.querySelector(".sp-outline")) return;
-    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    svg.setAttribute("class", "sp-outline");
-    svg.setAttribute("viewBox", "0 0 " + pool.img_w + " " + pool.img_h);
-    svg.setAttribute("aria-hidden", "true");
-    var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    path.setAttribute("d", pool.outline_path);
-    svg.appendChild(path);
-    tile.querySelector(".sp-frame").appendChild(svg);
-  }
-
   function makeTile(pool) {
     var tile = document.createElement("button");
     tile.type = "button";
@@ -237,12 +225,6 @@
       btn.classList.toggle("sp-on", on);
       btn.setAttribute("aria-pressed", on ? "true" : "false");
     });
-    if (look === "outline") {
-      pools.forEach(function (pool) {
-        var tile = tileById(pool.id);
-        if (tile) ensureOutline(tile, pool);
-      });
-    }
   }
 
   function applyFilter() {
@@ -362,30 +344,94 @@
     return layout;
   }
 
-  function mapSize(pool, maxArea) {
-    var ends = sliderEnds();
-    var t = (ends.max - cols) / Math.max(1, ends.max - ends.min);
-    var base = phone() ? 11 + t * 16 : 12 + t * 22;
-    var rel = Math.sqrt((pool.area_m2 || 1) / Math.max(1, maxArea));
-    return Math.max(8, base * (0.42 + 0.58 * rel));
+  function utm10ToLatLon(easting, northing) {
+    var a = 6378137;
+    var f = 1 / 298.257222101;
+    var k0 = 0.9996;
+    var e2 = f * (2 - f);
+    var ep2 = e2 / (1 - e2);
+    var x = easting - 500000;
+    var y = northing;
+    var lon0 = -123 * Math.PI / 180;
+    var M = y / k0;
+    var mu = M / (a * (1 - e2 / 4 - 3 * e2 * e2 / 64 - 5 * e2 * e2 * e2 / 256));
+    var e1 = (1 - Math.sqrt(1 - e2)) / (1 + Math.sqrt(1 - e2));
+    var phi1 = mu
+      + (3 * e1 / 2 - 27 * e1 * e1 * e1 / 32) * Math.sin(2 * mu)
+      + (21 * e1 * e1 / 16 - 55 * Math.pow(e1, 4) / 32) * Math.sin(4 * mu)
+      + (151 * e1 * e1 * e1 / 96) * Math.sin(6 * mu)
+      + (1097 * Math.pow(e1, 4) / 512) * Math.sin(8 * mu);
+    var sin1 = Math.sin(phi1);
+    var cos1 = Math.cos(phi1);
+    var tan1 = Math.tan(phi1);
+    var n1 = a / Math.sqrt(1 - e2 * sin1 * sin1);
+    var t1 = tan1 * tan1;
+    var c1 = ep2 * cos1 * cos1;
+    var r1 = a * (1 - e2) / Math.pow(1 - e2 * sin1 * sin1, 1.5);
+    var d = x / (n1 * k0);
+    var lat = phi1 - (n1 * tan1 / r1) * (
+      d * d / 2
+      - (5 + 3 * t1 + 10 * c1 - 4 * c1 * c1 - 9 * ep2) * Math.pow(d, 4) / 24
+      + (61 + 90 * t1 + 298 * c1 + 45 * t1 * t1 - 252 * ep2 - 3 * c1 * c1) * Math.pow(d, 6) / 720
+    );
+    var lon = lon0 + (
+      d
+      - (1 + 2 * t1 + c1) * Math.pow(d, 3) / 6
+      + (5 - 2 * c1 + 28 * t1 - 3 * c1 * c1 + 8 * ep2 + 24 * t1 * t1) * Math.pow(d, 5) / 120
+    ) / cos1;
+    return { lat: lat * 180 / Math.PI, lon: lon * 180 / Math.PI };
+  }
+
+  function poolMapBox(layout, pool) {
+    var pts = [];
+    if (pool.bbox_utm && pool.bbox_utm.length === 4) {
+      var x0 = pool.bbox_utm[0];
+      var y0 = pool.bbox_utm[1];
+      var x1 = pool.bbox_utm[2];
+      var y1 = pool.bbox_utm[3];
+      [[x0, y0], [x0, y1], [x1, y0], [x1, y1]].forEach(function (xy) {
+        var ll = utm10ToLatLon(xy[0], xy[1]);
+        pts.push(layout.project(ll.lat, ll.lon));
+      });
+    } else {
+      var widthM = (pool.img_w || 1) * (pool.m_per_px || 0);
+      var heightM = (pool.img_h || 1) * (pool.m_per_px || 0);
+      var dLat = (heightM / 2) / 111320;
+      var dLon = (widthM / 2) / (111320 * Math.max(0.2, Math.cos(pool.lat * Math.PI / 180)));
+      pts.push(layout.project(pool.lat - dLat, pool.lon - dLon));
+      pts.push(layout.project(pool.lat - dLat, pool.lon + dLon));
+      pts.push(layout.project(pool.lat + dLat, pool.lon - dLon));
+      pts.push(layout.project(pool.lat + dLat, pool.lon + dLon));
+    }
+    var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    pts.forEach(function (p) {
+      if (p.x < minX) minX = p.x;
+      if (p.y < minY) minY = p.y;
+      if (p.x > maxX) maxX = p.x;
+      if (p.y > maxY) maxY = p.y;
+    });
+    return {
+      left: minX,
+      top: minY,
+      width: Math.max(0.01, maxX - minX),
+      height: Math.max(0.01, maxY - minY)
+    };
   }
 
   function placeMap(layout) {
-    var shown = visiblePools();
-    var maxArea = 1;
-    shown.forEach(function (pool) { if (pool.area_m2 > maxArea) maxArea = pool.area_m2; });
-    shown.forEach(function (pool) {
+    var hit = phone() ? 22 : 16;
+    visiblePools().forEach(function (pool) {
       var tile = tileById(pool.id);
       if (!tile) return;
-      var size = mapSize(pool, maxArea);
-      var ar = pool.img_w / Math.max(1, pool.img_h);
-      var tw = ar >= 1 ? size : size * ar;
-      var th = ar >= 1 ? size / ar : size;
-      var p = layout.project(pool.lat, pool.lon);
-      tile.style.width = tw.toFixed(2) + "px";
-      tile.style.height = th.toFixed(2) + "px";
-      tile.style.left = (p.x - tw / 2).toFixed(2) + "px";
-      tile.style.top = (p.y - th / 2).toFixed(2) + "px";
+      var box = poolMapBox(layout, pool);
+      var hitW = Math.max(box.width, hit);
+      var hitH = Math.max(box.height, hit);
+      tile.style.width = hitW.toFixed(3) + "px";
+      tile.style.height = hitH.toFixed(3) + "px";
+      tile.style.left = (box.left + box.width / 2 - hitW / 2).toFixed(3) + "px";
+      tile.style.top = (box.top + box.height / 2 - hitH / 2).toFixed(3) + "px";
+      tile.style.setProperty("--sp-geo-w", box.width.toFixed(3) + "px");
+      tile.style.setProperty("--sp-geo-h", box.height.toFixed(3) + "px");
     });
   }
 
@@ -396,6 +442,8 @@
       tile.style.left = "";
       tile.style.top = "";
       tile.style.transform = "";
+      tile.style.removeProperty("--sp-geo-w");
+      tile.style.removeProperty("--sp-geo-h");
     });
   }
 
@@ -538,7 +586,6 @@
 
   function openLb(pool, tile) {
     closeLb();
-    if (look === "outline") ensureOutline(tile, pool);
     lb = document.createElement("div");
     lb.className = "sp-lb";
     lb.setAttribute("role", "dialog");
@@ -549,19 +596,10 @@
     cap.textContent = pool.neighbourhood + " · " + pool.city + " · " + pool.area_m2.toFixed(1) + " m²";
     var art = document.createElement("div");
     art.className = "sp-lb-art";
-    if (look === "outline") {
-      var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-      svg.setAttribute("viewBox", "0 0 " + pool.img_w + " " + pool.img_h);
-      var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-      path.setAttribute("d", pool.outline_path);
-      svg.appendChild(path);
-      art.appendChild(svg);
-    } else {
-      var img = document.createElement("img");
-      img.alt = poolLabel(pool);
-      img.src = asset(pool.city_slug + "/" + (look === "photo" ? pool.photo : pool.drawing));
-      art.appendChild(img);
-    }
+    var img = document.createElement("img");
+    img.alt = poolLabel(pool);
+    img.src = asset(pool.city_slug + "/" + (look === "photo" ? pool.photo : pool.drawing));
+    art.appendChild(img);
     lb.appendChild(cap);
     lb.appendChild(art);
     mountMap(lb, pool.lat, pool.lon);

@@ -267,8 +267,7 @@
   aspect-ratio: var(--sp-ar, 1);
 }
 
-.sp-frame img,
-.sp-frame svg {
+.sp-frame img {
   position: absolute;
   inset: 0;
   display: block;
@@ -276,31 +275,11 @@
   height: 100%;
   object-fit: contain;
   pointer-events: none;
-}
-
-.sp-frame img {
   -webkit-user-drag: none;
 }
 
-.sp-frame .sp-outline {
-  overflow: visible;
-}
-
-.sp-frame .sp-outline path {
-  fill: none;
-  stroke: #111;
-  stroke-width: 1.35;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-}
-
 .sp-stage[data-look="colour"] .sp-photo,
-.sp-stage[data-look="colour"] .sp-outline,
-.sp-stage[data-look="outline"] .sp-colour,
-.sp-stage[data-look="outline"] .sp-photo,
-.sp-stage[data-look="photo"] .sp-colour,
-.sp-stage[data-look="photo"] .sp-outline {
+.sp-stage[data-look="photo"] .sp-colour {
   visibility: hidden;
 }
 
@@ -345,9 +324,25 @@
   position: absolute;
   width: auto;
   z-index: 1;
+  overflow: visible;
 }
 
-.sp-stage.sp-map-on .sp-tile:hover {
+.sp-stage.sp-map-on .sp-frame {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--sp-geo-w, 100%);
+  height: var(--sp-geo-h, 100%);
+  aspect-ratio: auto;
+  transform: translate(-50%, -50%);
+}
+
+.sp-stage.sp-map-on .sp-frame img {
+  image-rendering: auto;
+}
+
+.sp-stage.sp-map-on .sp-tile:hover,
+.sp-stage.sp-map-on .sp-tile:focus-visible {
   z-index: 4;
 }
 
@@ -386,28 +381,12 @@
   max-height: 86vh;
 }
 
-.sp-lb-art img,
-.sp-lb-art svg {
+.sp-lb-art img {
   display: block;
   max-width: min(92vw, 920px);
   max-height: 86vh;
   width: auto;
   height: auto;
-}
-
-.sp-lb-art svg {
-  width: min(72vw, 640px);
-  height: auto;
-  background: transparent;
-}
-
-.sp-lb-art svg path {
-  fill: none;
-  stroke: #f4f1ea;
-  stroke-width: 1.6;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
 }
 
 .sp-lb-cap {
