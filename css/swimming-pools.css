@@ -1,0 +1,451 @@
+/* Swimming Pools. Same filing type, tag buttons, and size slider as the rest of the archive. */
+
+.sp-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75em;
+  margin: 0.2rem 0 0.45rem;
+}
+
+.sp-name {
+  margin: 0;
+  color: #000;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.sp-count,
+.sp-note,
+.sp-credit,
+.sp-empty {
+  margin: 0;
+  max-width: 42em;
+  color: rgba(0, 0, 0, 0.55);
+  font-size: 12px;
+  line-height: 1.55;
+  letter-spacing: 0.04em;
+}
+
+.sp-count {
+  color: rgba(0, 0, 0, 0.75);
+}
+
+.sp-note {
+  margin: 0 0 0.7rem;
+}
+
+.sp-empty {
+  margin: 0.8rem 0;
+}
+
+.sp-zoom {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-left: auto;
+}
+
+.sp-zslider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 170px;
+  height: 22px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.sp-zslider:active {
+  cursor: grabbing;
+}
+
+.sp-zslider:focus {
+  outline: none;
+}
+
+.sp-zslider::-webkit-slider-runnable-track {
+  height: 3px;
+  border: 0;
+  border-radius: 3px;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.75) var(--sp-p, 0%), rgba(0, 0, 0, 0.14) var(--sp-p, 0%));
+}
+
+.sp-zslider::-moz-range-track {
+  height: 3px;
+  border: 0;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.14);
+}
+
+.sp-zslider::-moz-range-progress {
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.75);
+}
+
+.sp-zslider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5.5px;
+  border: 0;
+  border-radius: 50%;
+  background: #111;
+  box-shadow: 0 0 0 3px rgba(243, 239, 228, 0.95), 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+.sp-zslider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: #111;
+  box-shadow: 0 0 0 3px rgba(243, 239, 228, 0.95), 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+.sp-views {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.sp-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgba(0, 0, 0, 0.35);
+  border-radius: 2px;
+  background: transparent;
+  color: #111;
+  cursor: pointer;
+  user-select: none;
+  flex-shrink: 0;
+  opacity: 0.9;
+  transform-origin: center center;
+  transition: opacity 0.15s ease, transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.sp-icon:hover {
+  opacity: 1;
+  border-color: #000;
+}
+
+.sp-icon:active {
+  transform: scale(0.92);
+}
+
+.sp-icon.sp-icon-on {
+  background: #111;
+  border-color: #111;
+  color: #fff;
+  opacity: 1;
+}
+
+.sp-icon svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
+
+.sp-icon:focus-visible {
+  outline: 1px solid #000;
+  outline-offset: 2px;
+}
+
+.sp-look {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  column-gap: 0.25em;
+  row-gap: 0.35em;
+  margin: 0 0 0.55rem;
+}
+
+.sp-look .sp-tag,
+.sp-country .sp-tag,
+.sp-city .sp-tag,
+.sp-hood .sp-tag {
+  margin: 0;
+}
+
+.sp-tags {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  margin: 0 0 0.9rem;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.sp-country,
+.sp-city,
+.sp-hood {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  column-gap: 0.25em;
+  row-gap: 0.35em;
+}
+
+.sp-scroll {
+  flex-wrap: nowrap;
+  align-items: center;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding-block: 2px;
+}
+
+.sp-scroll::-webkit-scrollbar {
+  display: none;
+  height: 0;
+}
+
+.sp-scroll .sp-tag {
+  flex: 0 0 auto;
+}
+
+.sp-city[hidden],
+.sp-hood[hidden] {
+  display: none;
+}
+
+.sp-stage {
+  position: relative;
+  min-width: 0;
+}
+
+.sp-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--sp-cols, 6), minmax(0, 1fr));
+  gap: 1.05rem 0.8rem;
+  align-items: center;
+  justify-items: center;
+  min-width: 0;
+  overflow-x: clip;
+}
+
+.sp-tile {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sp-tile[hidden] {
+  display: none;
+}
+
+.sp-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--sp-ar, 1);
+}
+
+.sp-frame img,
+.sp-frame svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.sp-frame img {
+  -webkit-user-drag: none;
+}
+
+.sp-frame .sp-outline {
+  overflow: visible;
+}
+
+.sp-frame .sp-outline path {
+  fill: none;
+  stroke: #111;
+  stroke-width: 1.35;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.sp-stage[data-look="colour"] .sp-photo,
+.sp-stage[data-look="colour"] .sp-outline,
+.sp-stage[data-look="outline"] .sp-colour,
+.sp-stage[data-look="outline"] .sp-photo,
+.sp-stage[data-look="photo"] .sp-colour,
+.sp-stage[data-look="photo"] .sp-outline {
+  visibility: hidden;
+}
+
+.sp-map {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.sp-map[hidden] {
+  display: none;
+}
+
+.sp-map-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.sp-map-svg path {
+  fill: none;
+  stroke: #111;
+  stroke-width: 1.15;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.sp-stage.sp-map-on {
+  min-height: min(78vh, 820px);
+}
+
+.sp-stage.sp-map-on .sp-grid {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: visible;
+}
+
+.sp-stage.sp-map-on .sp-tile {
+  position: absolute;
+  width: auto;
+  z-index: 1;
+}
+
+.sp-stage.sp-map-on .sp-tile:hover {
+  z-index: 4;
+}
+
+.sp-credit {
+  margin-top: 1.4rem;
+}
+
+.sp-lb {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+  background: rgba(0, 0, 0, 0.82);
+  opacity: 0;
+  overflow: hidden;
+  transition: opacity 0.32s ease;
+  cursor: zoom-out;
+}
+
+.sp-lb.sp-lb-on {
+  opacity: 1;
+}
+
+.sp-lb.sp-lb-on .vsf-lb-map {
+  opacity: 1;
+  transform: none;
+}
+
+.sp-lb-art {
+  position: relative;
+  max-width: min(92%, 920px);
+  max-height: 86vh;
+}
+
+.sp-lb-art img,
+.sp-lb-art svg {
+  display: block;
+  max-width: min(92vw, 920px);
+  max-height: 86vh;
+  width: auto;
+  height: auto;
+}
+
+.sp-lb-art svg {
+  width: min(72vw, 640px);
+  height: auto;
+  background: transparent;
+}
+
+.sp-lb-art svg path {
+  fill: none;
+  stroke: #f4f1ea;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.sp-lb-cap {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  z-index: 3;
+  margin: 0;
+  color: #f3efe4;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+
+html.sp-lb-open {
+  overflow: hidden;
+}
+
+@media (max-width: 767px) {
+  .sp-zoom {
+    width: 100%;
+    margin-left: 0;
+    justify-content: flex-end;
+  }
+
+  .sp-zslider {
+    flex: 1 1 auto;
+    width: auto;
+    max-width: 100%;
+  }
+
+  .sp-stage.sp-map-on {
+    min-height: min(70vh, 640px);
+  }
+
+  .sp-lb-cap {
+    left: 12px;
+    top: 12px;
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "cities": [
+    {
+      "slug": "richmond",
+      "name": "Richmond",
+      "country": "Canada",
+      "country_code": "ca",
+      "pools": "richmond/pools.json",
+      "boundary": "richmond/boundary.geojson",
+      "drawings": "richmond/drawings/",
+      "photos": "richmond/photos/",
+      "neighbourhoods": [
+        {
+          "name": "Broadmoor",
+          "slug": "broadmoor"
+        },
+        {
+          "name": "East Richmond",
+          "slug": "east-richmond"
+        },
+        {
+          "name": "Steveston",
+          "slug": "steveston"
+        },
+        {
+          "name": "Seafair",
+          "slug": "seafair"
+        },
+        {
+          "name": "Blundell",
+          "slug": "blundell"
+        },
+        {
+          "name": "Shellmont",
+          "slug": "shellmont"
+        },
+        {
+          "name": "Thompson",
+          "slug": "thompson"
+        },
+        {
+          "name": "City Centre",
+          "slug": "city-centre"
+        },
+        {
+          "name": "Gilmore",
+          "slug": "gilmore"
+        },
+        {
+          "name": "East Cambie",
+          "slug": "east-cambie"
+        },
+        {
+          "name": "Hamilton",
+          "slug": "hamilton"
+        },
+        {
+          "name": "Bridgeport",
+          "slug": "bridgeport"
+        },
+        {
+          "name": "West Cambie",
+          "slug": "west-cambie"
+        },
+        {
+          "name": "Sea Island",
+          "slug": "sea-island"
+        },
+        {
+          "name": "Fraser Lands",
+          "slug": "fraser-lands"
+        }
+      ]
+    }
+  ]
+}

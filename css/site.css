@@ -29,7 +29,8 @@ body {
 .csc-shelf,
 .fp-laybtn,
 .cc-mode,
-.cc-city {
+.cc-city,
+.sp-tag {
   display: inline-block;
   box-sizing: border-box;
   margin: 0 0.5em 0 0;
@@ -58,7 +59,8 @@ body {
 .csc-shelf:hover,
 .fp-laybtn:hover,
 .cc-mode:hover,
-.cc-city:hover {
+.cc-city:hover,
+.sp-tag:hover {
   border-color: #000;
   background: rgba(0, 0, 0, 0.04);
   color: #111;
@@ -72,7 +74,8 @@ body {
 .csc-shelf.csc-shelf-on,
 .fp-laybtn.fp-lay-on,
 .cc-mode.cc-on,
-.cc-city.cc-on {
+.cc-city.cc-on,
+.sp-tag.sp-on {
   background: #111;
   border-color: #111;
   color: #fff;
@@ -86,7 +89,8 @@ body {
 .csc-shelf:focus-visible,
 .fp-laybtn:focus-visible,
 .cc-mode:focus-visible,
-.cc-city:focus-visible {
+.cc-city:focus-visible,
+.sp-tag:focus-visible {
   outline: 1px solid #000;
   outline-offset: 2px;
 }
