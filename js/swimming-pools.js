@@ -4,7 +4,7 @@
   var MIN = 5;
   var MAX = 16;
   var DEF = 6;
-  var ASSET_V = "20261221v2s";
+  var ASSET_V = "20261221v31";
   var stage = document.getElementById("sp-stage");
   var grid = document.getElementById("sp-grid");
   var mapBox = document.getElementById("sp-map");
