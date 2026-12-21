@@ -15,6 +15,7 @@
   var wanted = false;
   var canvasWin = { top: 0, left: 0, w: 0, h: 0 };
   var layoutStamp = "";
+  var geomMemo = {};
 
   var SUITS = ["#e85d4c", "#2a6fdb", "#f2c14e", "#1f8a70", "#d94f8c", "#f4f1ea", "#3d4c6b", "#ef7b45"];
   var SKIN = ["#f1c7a4", "#d9a074", "#8d5a3c", "#5c3a28", "#c68654", "#e8b894"];
@@ -146,6 +147,60 @@
     return { left: 0, top: 0, right: window.innerWidth, bottom: window.innerHeight, width: window.innerWidth, height: window.innerHeight };
   }
 
+  function viewBox() {
+    var vv = window.visualViewport;
+    if (vv && vv.height > 0 && vv.width > 0) {
+      var left = vv.offsetLeft || 0;
+      var top = vv.offsetTop || 0;
+      return {
+        left: left,
+        top: top,
+        right: left + vv.width,
+        bottom: top + vv.height,
+        width: vv.width,
+        height: vv.height
+      };
+    }
+    return {
+      left: 0,
+      top: 0,
+      right: window.innerWidth,
+      bottom: window.innerHeight,
+      width: window.innerWidth,
+      height: window.innerHeight
+    };
+  }
+
+  function rectSane(r) {
+    return !!(r && isFinite(r.left) && isFinite(r.top) && isFinite(r.width) && isFinite(r.height) && r.width >= 10 && r.height >= 10);
+  }
+
+  function stageOffsetOf(frame, stage) {
+    var x = 0;
+    var y = 0;
+    var n = frame;
+    var guard = 0;
+    while (n && n !== stage && guard < 16) {
+      x += n.offsetLeft || 0;
+      y += n.offsetTop || 0;
+      n = n.offsetParent;
+      guard++;
+    }
+    if (n !== stage) return null;
+    return { x: x, y: y };
+  }
+
+  function syntheticRect(sr, stageLeft, stageTop, w, h) {
+    return {
+      left: sr.left + stageLeft,
+      top: sr.top + stageTop,
+      right: sr.left + stageLeft + w,
+      bottom: sr.top + stageTop + h,
+      width: w,
+      height: h
+    };
+  }
+
   function clamp(n, a, b) {
     return Math.max(a, Math.min(b, n));
   }
@@ -158,55 +213,118 @@
     return list[(Math.random() * list.length) | 0];
   }
 
+  function measurePool(pool, api, sr, stage, allowTiny) {
+    var tile = api.tileById(pool.id);
+    if (!tile || tile.hidden) return null;
+    var frame = frameOf(tile);
+    if (!frame) return null;
+    var local = parsePath(pool.outline_path);
+    if (local.length < 3) return null;
+
+    var r = frame.getBoundingClientRect();
+    var prev = geomMemo[pool.id];
+    var gridView = !api.view || api.view() !== "map";
+    var off = gridView && stage ? stageOffsetOf(frame, stage) : null;
+    var w;
+    var h;
+    var stageLeft;
+    var stageTop;
+    var rect;
+    var sane = rectSane(r);
+    var rectStageLeft = sane ? r.left - sr.left : 0;
+    var rectStageTop = sane ? r.top - sr.top : 0;
+    var rectAgrees = sane && off && Math.abs(off.x - rectStageLeft) <= 2 && Math.abs(off.y - rectStageTop) <= 2;
+    var pinnedToViewport = sane && Math.abs(r.left) < 1 && Math.abs(r.top) < 1 && (Math.abs(sr.left) > 2 || Math.abs(sr.top) > 2);
+
+    if (rectAgrees) {
+      w = r.width;
+      h = r.height;
+      stageLeft = rectStageLeft;
+      stageTop = rectStageTop;
+      rect = r;
+    } else if (off && frame.offsetWidth >= 10 && frame.offsetHeight >= 10 && (pinnedToViewport || !sane || (off && sane && (Math.abs(off.x - rectStageLeft) > 2 || Math.abs(off.y - rectStageTop) > 2)))) {
+      w = frame.offsetWidth;
+      h = frame.offsetHeight;
+      stageLeft = off.x;
+      stageTop = off.y;
+      rect = syntheticRect(sr, stageLeft, stageTop, w, h);
+    } else if (sane && !pinnedToViewport) {
+      w = r.width;
+      h = r.height;
+      stageLeft = rectStageLeft;
+      stageTop = rectStageTop;
+      rect = r;
+    } else if (prev) {
+      w = prev.w;
+      h = prev.h;
+      stageLeft = prev.stageLeft;
+      stageTop = prev.stageTop;
+      rect = syntheticRect(sr, stageLeft, stageTop, w, h);
+    } else {
+      return null;
+    }
+
+    var sx = w / Math.max(1, pool.img_w);
+    var sy = h / Math.max(1, pool.img_h);
+    var framePoly = local.map(function (pt) {
+      return [pt[0] * sx, pt[1] * sy];
+    });
+    var screen = framePoly.map(function (pt) {
+      return [rect.left + pt[0], rect.top + pt[1]];
+    });
+    var stagePoly = framePoly.map(function (pt) {
+      return [stageLeft + pt[0], stageTop + pt[1]];
+    });
+    var pxPerM = (w / Math.max(1, pool.img_w)) / Math.max(1e-6, pool.m_per_px || 0.05);
+    if (!allowTiny && pxPerM * 0.55 < 0.7) return null;
+    var rec = {
+      id: pool.id,
+      pool: pool,
+      rect: rect,
+      frame: frame,
+      poly: screen,
+      framePoly: framePoly,
+      stagePoly: stagePoly,
+      bounds: polyBounds(screen),
+      frameBounds: polyBounds(framePoly),
+      stageBounds: polyBounds(stagePoly),
+      pxPerM: pxPerM,
+      tile: tile,
+      stageLeft: stageLeft,
+      stageTop: stageTop
+    };
+    geomMemo[pool.id] = { w: w, h: h, stageLeft: stageLeft, stageTop: stageTop };
+    return rec;
+  }
+
   function collectPools() {
     var api = page();
     if (!api) return [];
     var pools = api.visiblePools();
+    var byId = {};
+    pools.forEach(function (pool) { byId[pool.id] = pool; });
     var stage = stageEl();
     var sr = stageRect();
-    var viewW = window.innerWidth;
-    var viewH = window.innerHeight;
-    var pad = Math.max(viewH, 480);
+    var view = viewBox();
+    var pad = Math.max(view.height, 480);
     var list = [];
+    var seen = {};
     pools.forEach(function (pool) {
-      var tile = api.tileById(pool.id);
-      if (!tile || tile.hidden) return;
-      var frame = frameOf(tile);
-      if (!frame) return;
-      var r = frame.getBoundingClientRect();
-      if (r.width < 10 || r.height < 10) return;
-      if (r.right < -pad || r.left > viewW + pad || r.bottom < -pad || r.top > viewH + pad) return;
-      var local = parsePath(pool.outline_path);
-      if (local.length < 3) return;
-      var sx = r.width / Math.max(1, pool.img_w);
-      var sy = r.height / Math.max(1, pool.img_h);
-      var framePoly = local.map(function (pt) {
-        return [pt[0] * sx, pt[1] * sy];
-      });
-      var screen = framePoly.map(function (pt) {
-        return [r.left + pt[0], r.top + pt[1]];
-      });
-      var stagePoly = framePoly.map(function (pt) {
-        return [r.left - sr.left + pt[0], r.top - sr.top + pt[1]];
-      });
-      var pxPerM = (r.width / Math.max(1, pool.img_w)) / Math.max(1e-6, pool.m_per_px || 0.05);
-      if (pxPerM * 0.55 < 0.7) return;
-      list.push({
-        id: pool.id,
-        pool: pool,
-        rect: r,
-        frame: frame,
-        poly: screen,
-        framePoly: framePoly,
-        stagePoly: stagePoly,
-        bounds: polyBounds(screen),
-        frameBounds: polyBounds(framePoly),
-        stageBounds: polyBounds(stagePoly),
-        pxPerM: pxPerM,
-        tile: tile,
-        stageLeft: r.left - sr.left,
-        stageTop: r.top - sr.top
-      });
+      var rec = measurePool(pool, api, sr, stage, false);
+      if (!rec) return;
+      var r = rec.rect;
+      if (r.right < view.left - pad || r.left > view.right + pad || r.bottom < view.top - pad || r.top > view.bottom + pad) return;
+      list.push(rec);
+      seen[pool.id] = true;
+    });
+    actors.forEach(function (a) {
+      if (!a.poolId || seen[a.poolId]) return;
+      var pool = byId[a.poolId];
+      if (!pool) return;
+      var rec = measurePool(pool, api, sr, stage, true);
+      if (!rec) return;
+      list.push(rec);
+      seen[a.poolId] = true;
     });
     return list;
   }
@@ -292,12 +410,13 @@
   function visibleStageBox() {
     var sr = stageRect();
     var stage = stageEl();
+    var view = viewBox();
     var h = stage ? stage.offsetHeight : sr.height;
     var w = stage ? stage.clientWidth : sr.width;
-    var top = clamp(-sr.top, 0, h);
-    var bottom = clamp(window.innerHeight - sr.top, 0, h);
-    var left = clamp(-sr.left, 0, w);
-    var right = clamp(window.innerWidth - sr.left, 0, w);
+    var top = clamp(view.top - sr.top, 0, h);
+    var bottom = clamp(view.bottom - sr.top, 0, h);
+    var left = clamp(view.left - sr.left, 0, w);
+    var right = clamp(view.right - sr.left, 0, w);
     if (bottom - top < 24) {
       top = 8;
       bottom = Math.max(32, h - 8);
@@ -357,8 +476,9 @@
     poolCache.forEach(occupyPool);
     var taken = 0;
     poolCache.forEach(function (p) { if (occupied[p.id]) taken++; });
+    var view = viewBox();
     var onScreen = poolCache.filter(function (p) {
-      return p.rect.bottom > 0 && p.rect.top < window.innerHeight && p.rect.right > 0 && p.rect.left < window.innerWidth;
+      return p.rect.bottom > view.top && p.rect.top < view.bottom && p.rect.right > view.left && p.rect.left < view.right;
     });
     var onScreenTaken = 0;
     onScreen.forEach(function (p) { if (occupied[p.id]) onScreenTaken++; });
@@ -490,13 +610,26 @@
     actor.phase += dt * actor.walkMps * 5.4;
   }
 
+  function releasePoolActor(actor) {
+    var pool = actor.poolId ? poolById(actor.poolId) : null;
+    if (pool) {
+      actor.gx = pool.stageLeft + actor.lx;
+      actor.gy = pool.stageTop + actor.ly;
+    } else if (actor.poolId && geomMemo[actor.poolId]) {
+      var g = geomMemo[actor.poolId];
+      actor.gx = g.stageLeft + actor.lx;
+      actor.gy = g.stageTop + actor.ly;
+    }
+    actor.kind = "walk";
+    actor.space = "stage";
+    actor.poolId = null;
+    actor.target = null;
+  }
+
   function stepDive(actor, dt) {
     var pool = poolById(actor.poolId);
     if (!pool) {
-      actor.kind = "walk";
-      actor.space = "stage";
-      actor.poolId = null;
-      actor.target = null;
+      releasePoolActor(actor);
       return;
     }
     actor.diveT += dt * 1.15;
@@ -513,19 +646,7 @@
   function stepSwim(actor, dt) {
     var pool = poolById(actor.poolId);
     if (!pool) {
-      var api = page();
-      var tile = api && actor.poolId ? api.tileById(actor.poolId) : null;
-      var frame = frameOf(tile);
-      var sr = stageRect();
-      if (frame) {
-        var r = frame.getBoundingClientRect();
-        actor.gx = r.left - sr.left + actor.lx;
-        actor.gy = r.top - sr.top + actor.ly;
-      }
-      actor.kind = "walk";
-      actor.space = "stage";
-      actor.poolId = null;
-      actor.target = null;
+      releasePoolActor(actor);
       return;
     }
     if (!actor.target || Math.hypot(actor.target.x - actor.lx, actor.target.y - actor.ly) < Math.max(1.6, pool.pxPerM * 0.12)) {
@@ -551,19 +672,7 @@
   function stepFloat(actor, dt) {
     var pool = poolById(actor.poolId);
     if (!pool) {
-      var api = page();
-      var tile = api && actor.poolId ? api.tileById(actor.poolId) : null;
-      var frame = frameOf(tile);
-      var sr = stageRect();
-      if (frame) {
-        var r = frame.getBoundingClientRect();
-        actor.gx = r.left - sr.left + actor.lx;
-        actor.gy = r.top - sr.top + actor.ly;
-      }
-      actor.kind = "walk";
-      actor.space = "stage";
-      actor.poolId = null;
-      actor.target = null;
+      releasePoolActor(actor);
       return;
     }
     actor.bob += dt * 0.55;
@@ -586,10 +695,7 @@
   function stepClimb(actor, dt) {
     var pool = poolById(actor.poolId);
     if (!pool || !actor.target) {
-      actor.kind = "walk";
-      actor.space = "stage";
-      actor.poolId = null;
-      actor.target = null;
+      releasePoolActor(actor);
       return;
     }
     var tx = actor.target.x - actor.lx;
@@ -597,7 +703,6 @@
     var dist = Math.hypot(tx, ty);
     if (dist < Math.max(1.6, pool.pxPerM * 0.12)) {
       var out = nearestEdge(pool.framePoly, actor.lx, actor.ly);
-      var sr = stageRect();
       if (out) {
         var c = centroid(pool.framePoly);
         var dx = out.x - c.x;
@@ -860,26 +965,52 @@
   }
 
   function actorScreen(actor) {
+    var sr = stageRect();
     if (actor.space === "pool" && actor.poolId) {
       var pool = poolById(actor.poolId);
-      if (!pool) {
-        var api = page();
-        var tile = api && api.tileById(actor.poolId);
-        var frame = frameOf(tile);
-        if (!frame) return null;
-        var r = frame.getBoundingClientRect();
-        return { x: r.left + actor.lx, y: r.top + actor.ly, rect: r };
+      var stageLeft = null;
+      var stageTop = null;
+      var rect = null;
+      if (pool) {
+        stageLeft = pool.stageLeft;
+        stageTop = pool.stageTop;
+        rect = pool.rect;
+      } else if (geomMemo[actor.poolId]) {
+        stageLeft = geomMemo[actor.poolId].stageLeft;
+        stageTop = geomMemo[actor.poolId].stageTop;
       }
-      var live = pool.frame.getBoundingClientRect();
-      return { x: live.left + actor.lx, y: live.top + actor.ly, rect: live };
+      if (stageLeft == null) return null;
+      return {
+        x: sr.left + stageLeft + actor.lx,
+        y: sr.top + stageTop + actor.ly,
+        rect: rect
+      };
     }
-    var sr = stageRect();
     return { x: sr.left + actor.gx, y: sr.top + actor.gy, rect: sr };
   }
 
   function canvasPoint(screenX, screenY) {
-    var cr = canvas.getBoundingClientRect();
-    return { x: screenX - cr.left, y: screenY - cr.top };
+    var sr = stageRect();
+    var left = canvasWin.left;
+    var top = canvasWin.top;
+    if (canvas) {
+      var offLeft = canvas.offsetLeft;
+      var offTop = canvas.offsetTop;
+      var cr = canvas.getBoundingClientRect();
+      var layoutLeft = cr.left - sr.left;
+      var layoutTop = cr.top - sr.top;
+      var pinned = Math.abs(cr.left) < 1 && Math.abs(cr.top) < 1 && (Math.abs(sr.left) > 2 || Math.abs(sr.top) > 2);
+      var agrees = cr.width >= 10 && cr.height >= 10 && isFinite(offLeft) && isFinite(offTop) &&
+        Math.abs(layoutLeft - offLeft) <= 2 && Math.abs(layoutTop - offTop) <= 2;
+      if (agrees && !pinned) {
+        left = layoutLeft;
+        top = layoutTop;
+      } else if (isFinite(offLeft) && isFinite(offTop)) {
+        left = offLeft;
+        top = offTop;
+      }
+    }
+    return { x: screenX - sr.left - left, y: screenY - sr.top - top };
   }
 
   function draw() {
@@ -892,9 +1023,11 @@
       var rp = ripples[i];
       var pool = poolById(rp.poolId);
       if (!pool) continue;
-      var live = pool.frame.getBoundingClientRect();
+      var sr = stageRect();
+      var liveLeft = sr.left + pool.stageLeft;
+      var liveTop = sr.top + pool.stageTop;
       var scale = pool.pxPerM;
-      var origin = canvasPoint(live.left, live.top);
+      var origin = canvasPoint(liveLeft, liveTop);
       ctx.save();
       ctx.beginPath();
       ctx.moveTo(origin.x + pool.framePoly[0][0], origin.y + pool.framePoly[0][1]);
@@ -903,7 +1036,7 @@
       }
       ctx.closePath();
       ctx.clip();
-      var rc = canvasPoint(live.left + rp.lx, live.top + rp.ly);
+      var rc = canvasPoint(liveLeft + rp.lx, liveTop + rp.ly);
       ctx.strokeStyle = "rgba(255,255,255," + (0.75 * rp.life).toFixed(3) + ")";
       ctx.lineWidth = Math.max(0.6, scale * 0.06);
       ctx.beginPath();
@@ -935,11 +1068,12 @@
     var dpr = Math.min(2, window.devicePixelRatio || 1);
     var stageW = Math.max(1, stage.clientWidth);
     var stageH = Math.max(1, stage.offsetHeight);
-    var viewH = window.innerHeight;
+    var view = viewBox();
+    var viewH = view.height;
     var canvasH = Math.min(stageH, Math.min(CANVAS_MAX_CSS, Math.max(Math.round(viewH * 2.4), viewH + 480)));
     var sr = stage.getBoundingClientRect();
-    var visTop = clamp(-sr.top, 0, stageH);
-    var visBot = clamp(viewH - sr.top, 0, stageH);
+    var visTop = clamp(view.top - sr.top, 0, stageH);
+    var visBot = clamp(view.bottom - sr.top, 0, stageH);
     var covered = canvasWin.h > 0 &&
       canvasWin.w === stageW &&
       Math.abs(canvasWin.h - canvasH) < 1 &&
@@ -953,8 +1087,10 @@
     canvas.style.top = top + "px";
     canvas.style.width = stageW + "px";
     canvas.style.height = canvasH + "px";
-    canvas.width = Math.max(1, Math.round(stageW * dpr));
-    canvas.height = Math.max(1, Math.round(canvasH * dpr));
+    var pxW = Math.max(1, Math.round(stageW * dpr));
+    var pxH = Math.max(1, Math.round(canvasH * dpr));
+    if (canvas.width !== pxW) canvas.width = pxW;
+    if (canvas.height !== pxH) canvas.height = pxH;
     return true;
   }
 
@@ -966,15 +1102,9 @@
       if (a.space !== "pool" || !a.poolId) return;
       var oldF = prevFrames[a.poolId];
       var newP = nextById[a.poolId];
-      var frame = newP ? newP.frame : null;
-      if (!frame) {
-        var api = page();
-        var tile = api && api.tileById(a.poolId);
-        frame = frameOf(tile);
-      }
-      if (!frame) return;
-      var r = newP ? newP.rect : frame.getBoundingClientRect();
-      if (oldF && oldF.w > 0 && oldF.h > 0 && (Math.abs(oldF.w - r.width) > 0.2 || Math.abs(oldF.h - r.height) > 0.2)) {
+      if (!newP || !rectSane(newP.rect)) return;
+      var r = newP.rect;
+      if (oldF && oldF.w >= 10 && oldF.h >= 10 && (Math.abs(oldF.w - r.width) > 0.2 || Math.abs(oldF.h - r.height) > 0.2)) {
         a.lx *= r.width / oldF.w;
         a.ly *= r.height / oldF.h;
         if (a.target && a.space === "pool") {
@@ -985,7 +1115,7 @@
           };
         }
       }
-      if (newP && !pointInPoly(a.lx, a.ly, newP.framePoly)) {
+      if (!pointInPoly(a.lx, a.ly, newP.framePoly)) {
         var pt = randomInPoly(newP.framePoly, newP.frameBounds);
         a.lx = pt.x;
         a.ly = pt.y;
@@ -1009,13 +1139,16 @@
   function currentStamp() {
     var api = page();
     var stage = stageEl();
+    var view = viewBox();
     return [
       api && api.view ? api.view() : "",
       api && api.look ? api.look() : "",
       stage ? stage.clientWidth : 0,
       stage ? stage.offsetHeight : 0,
-      window.innerWidth,
-      window.innerHeight
+      Math.round(view.width),
+      Math.round(view.height),
+      Math.round(view.top),
+      Math.round(view.left)
     ].join(":");
   }
 
@@ -1058,6 +1191,10 @@
     raf = requestAnimationFrame(tick);
     window.addEventListener("resize", onResize);
     window.addEventListener("scroll", onScroll, { passive: true });
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", onResize);
+      window.visualViewport.addEventListener("scroll", onScroll);
+    }
   }
 
   function stop() {
@@ -1071,9 +1208,14 @@
     poolByKey = {};
     prevFrames = {};
     occupied = {};
+    geomMemo = {};
     canvasWin = { top: 0, left: 0, w: 0, h: 0 };
     window.removeEventListener("resize", onResize);
     window.removeEventListener("scroll", onScroll);
+    if (window.visualViewport) {
+      window.visualViewport.removeEventListener("resize", onResize);
+      window.visualViewport.removeEventListener("scroll", onScroll);
+    }
     if (canvas && canvas.parentNode) canvas.parentNode.removeChild(canvas);
     canvas = null;
     ctx = null;
