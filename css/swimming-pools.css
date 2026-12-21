@@ -19,7 +19,6 @@
 
 .sp-count,
 .sp-note,
-.sp-credit,
 .sp-empty {
   margin: 0;
   max-width: 42em;
@@ -278,119 +277,13 @@
   -webkit-user-drag: none;
 }
 
+.sp-frame img:not([src]) {
+  opacity: 0;
+}
+
 .sp-stage[data-look="colour"] .sp-photo,
 .sp-stage[data-look="photo"] .sp-colour {
   visibility: hidden;
-}
-
-.sp-map {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.sp-map[hidden] {
-  display: none;
-}
-
-.sp-map-svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.sp-map-svg path {
-  fill: none;
-  stroke: #111;
-  stroke-width: 1.15;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-}
-
-/* Map pools are painted here at true geographic size. Sub-pixel drawings stay
-   visible as water-colour specks; the bitmap is not a hit target. */
-.sp-map-specks {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-.sp-stage.sp-map-on .sp-frame {
-  visibility: hidden;
-}
-
-.sp-stage.sp-map-on {
-  min-height: min(78vh, 820px);
-  overflow: hidden;
-  touch-action: none;
-  cursor: grab;
-}
-
-.sp-stage.sp-map-on.sp-map-panning {
-  cursor: grabbing;
-}
-
-.sp-stage.sp-map-on .sp-tile {
-  cursor: zoom-in;
-}
-
-.sp-map-zoom {
-  position: absolute;
-  top: 0.55rem;
-  right: 0.55rem;
-  z-index: 6;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.sp-map-zoom[hidden] {
-  display: none;
-}
-
-.sp-map-zoom-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 28px;
-  height: 28px;
-  margin: 0;
-  padding: 0 0.35rem;
-  border: 1px solid rgba(0, 0, 0, 0.55);
-  border-radius: 0;
-  background: #fff;
-  color: #111;
-  font-family: "Courier New", Courier, monospace;
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: 0.04em;
-  cursor: pointer;
-  user-select: none;
-}
-
-.sp-map-zoom-reset {
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 0 0.45rem;
-}
-
-.sp-map-zoom-btn:hover,
-.sp-map-zoom-btn:focus-visible {
-  background: #111;
-  border-color: #111;
-  color: #fff;
-}
-
-.sp-map-zoom-btn:focus-visible {
-  outline: 1px solid #000;
-  outline-offset: 2px;
 }
 
 .sp-party {
@@ -399,43 +292,6 @@
   top: 0;
   z-index: 5;
   pointer-events: none;
-}
-
-.sp-stage.sp-map-on .sp-grid {
-  position: absolute;
-  inset: 0;
-  display: block;
-  overflow: visible;
-}
-
-.sp-stage.sp-map-on .sp-tile {
-  position: absolute;
-  width: auto;
-  z-index: 1;
-  overflow: visible;
-}
-
-.sp-stage.sp-map-on .sp-frame {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: var(--sp-geo-w, 100%);
-  height: var(--sp-geo-h, 100%);
-  aspect-ratio: auto;
-  transform: translate(-50%, -50%);
-}
-
-.sp-stage.sp-map-on .sp-frame img {
-  image-rendering: auto;
-}
-
-.sp-stage.sp-map-on .sp-tile:hover,
-.sp-stage.sp-map-on .sp-tile:focus-visible {
-  z-index: 4;
-}
-
-.sp-credit {
-  margin-top: 1.4rem;
 }
 
 .sp-lb {
@@ -505,15 +361,6 @@ html.sp-lb-open {
     flex: 1 1 auto;
     width: auto;
     max-width: 100%;
-  }
-
-  .sp-stage.sp-map-on {
-    min-height: min(70vh, 640px);
-  }
-
-  .sp-map-zoom {
-    top: 0.4rem;
-    right: 0.4rem;
   }
 
   .sp-lb-cap {
