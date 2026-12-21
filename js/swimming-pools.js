@@ -32,6 +32,9 @@
   var hood = "all";
   var cols = DEF;
   var lb = null;
+  var lbPool = null;
+  var lbLook = "colour";
+  var lbSwipe = null;
   var loadQueue = [];
   var loadActive = 0;
   var loadObserver = null;
@@ -392,7 +395,7 @@
 
   function applyLook() {
     stage.setAttribute("data-look", look);
-    Array.prototype.forEach.call(document.querySelectorAll("[data-sp-look]"), function (btn) {
+    Array.prototype.forEach.call(document.querySelectorAll(".sp-look [data-sp-look]"), function (btn) {
       var on = btn.getAttribute("data-sp-look") === look;
       btn.classList.toggle("sp-on", on);
       btn.setAttribute("aria-pressed", on ? "true" : "false");
@@ -487,10 +490,73 @@
     box.appendChild(wrap);
   }
 
+  function poolArt(pool, which) {
+    return asset(pool.city_slug + "/" + (which === "photo" ? pool.photo : pool.drawing));
+  }
+
+  function lbList() {
+    return visiblePools();
+  }
+
+  function lbIndex() {
+    if (!lbPool) return -1;
+    var list = lbList();
+    for (var i = 0; i < list.length; i++) if (list[i].id === lbPool.id) return i;
+    return -1;
+  }
+
+  function syncLbLook() {
+    if (!lb) return;
+    Array.prototype.forEach.call(lb.querySelectorAll("[data-sp-lb-look]"), function (btn) {
+      var on = btn.getAttribute("data-sp-lb-look") === lbLook;
+      btn.classList.toggle("sp-on", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  function paintLbImage() {
+    if (!lb || !lbPool) return;
+    var img = lb.querySelector(".sp-lb-art img");
+    if (!img) return;
+    img.alt = poolLabel(lbPool);
+    img.src = poolArt(lbPool, lbLook);
+  }
+
+  function paintLb() {
+    if (!lb || !lbPool) return;
+    lb.setAttribute("aria-label", poolLabel(lbPool));
+    var cap = lb.querySelector(".sp-lb-cap");
+    if (cap) cap.textContent = lbPool.neighbourhood + " · " + lbPool.city + " · " + lbPool.area_m2.toFixed(1) + " m²";
+    paintLbImage();
+    var oldMap = lb.querySelector(".vsf-lb-map");
+    if (oldMap) oldMap.parentNode.removeChild(oldMap);
+    mountMap(lb, lbPool.lat, lbPool.lon);
+    syncLbLook();
+  }
+
+  function setLbLook(next) {
+    if (next !== "colour" && next !== "photo") return;
+    lbLook = next;
+    paintLbImage();
+    syncLbLook();
+  }
+
+  function stepLb(dir) {
+    if (!lb || !lbPool) return;
+    var list = lbList();
+    if (list.length < 2) return;
+    var i = lbIndex();
+    if (i < 0) i = 0;
+    lbPool = list[(i + dir + list.length) % list.length];
+    paintLb();
+  }
+
   function closeLb() {
     if (!lb) return;
     var node = lb;
     lb = null;
+    lbPool = null;
+    lbSwipe = null;
     node.classList.remove("sp-lb-on");
     document.documentElement.classList.remove("sp-lb-open");
     setTimeout(function () {
@@ -498,8 +564,26 @@
     }, 280);
   }
 
+  function navButton(cls, label, dir) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "sp-lb-nav " + cls;
+    btn.setAttribute("aria-label", label);
+    btn.innerHTML = dir < 0
+      ? '<svg viewBox="0 0 12 20" aria-hidden="true"><path d="M9 2 L3 10 L9 18" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+      : '<svg viewBox="0 0 12 20" aria-hidden="true"><path d="M3 2 L9 10 L3 18" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      stepLb(dir);
+    });
+    return btn;
+  }
+
   function openLb(pool) {
     closeLb();
+    lbLook = look === "photo" ? "photo" : "colour";
+    lbPool = pool;
     lb = document.createElement("div");
     lb.className = "sp-lb";
     lb.setAttribute("role", "dialog");
@@ -508,18 +592,57 @@
     var cap = document.createElement("p");
     cap.className = "sp-lb-cap";
     cap.textContent = pool.neighbourhood + " · " + pool.city + " · " + pool.area_m2.toFixed(1) + " m²";
+    var lookBar = document.createElement("div");
+    lookBar.className = "sp-lb-look";
+    lookBar.setAttribute("role", "group");
+    lookBar.setAttribute("aria-label", "Pool view");
+    ["colour", "photo"].forEach(function (which) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "sp-tag" + (lbLook === which ? " sp-on" : "");
+      btn.setAttribute("data-sp-lb-look", which);
+      btn.setAttribute("aria-pressed", lbLook === which ? "true" : "false");
+      btn.textContent = which === "photo" ? "Photo" : "Colour";
+      lookBar.appendChild(btn);
+    });
+    lookBar.addEventListener("click", function (e) {
+      var btn = e.target.closest ? e.target.closest("[data-sp-lb-look]") : null;
+      if (!btn) return;
+      e.preventDefault();
+      e.stopPropagation();
+      setLbLook(btn.getAttribute("data-sp-lb-look"));
+    });
     var art = document.createElement("div");
     art.className = "sp-lb-art";
     var img = document.createElement("img");
     img.alt = poolLabel(pool);
-    img.src = asset(pool.city_slug + "/" + (look === "photo" ? pool.photo : pool.drawing));
+    img.src = poolArt(pool, lbLook);
     art.appendChild(img);
     lb.appendChild(cap);
+    lb.appendChild(lookBar);
     lb.appendChild(art);
+    lb.appendChild(navButton("sp-lb-prev", "Previous pool", -1));
+    lb.appendChild(navButton("sp-lb-next", "Next pool", 1));
     mountMap(lb, pool.lat, pool.lon);
     lb.addEventListener("click", function (e) {
       if (e.target === lb) closeLb();
     });
+    lb.addEventListener("touchstart", function (e) {
+      if (!e.changedTouches || !e.changedTouches[0]) return;
+      if (e.target.closest && e.target.closest(".sp-lb-look, .sp-lb-nav, .vsf-lb-map")) {
+        lbSwipe = null;
+        return;
+      }
+      lbSwipe = { x: e.changedTouches[0].clientX, y: e.changedTouches[0].clientY };
+    }, { passive: true });
+    lb.addEventListener("touchend", function (e) {
+      if (!lbSwipe || !e.changedTouches || !e.changedTouches[0]) return;
+      var dx = e.changedTouches[0].clientX - lbSwipe.x;
+      var dy = e.changedTouches[0].clientY - lbSwipe.y;
+      lbSwipe = null;
+      if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+      stepLb(dx < 0 ? 1 : -1);
+    }, { passive: true });
     document.body.appendChild(lb);
     document.documentElement.classList.add("sp-lb-open");
     requestAnimationFrame(function () { if (lb) lb.classList.add("sp-lb-on"); });
@@ -578,7 +701,18 @@
       applyCols(cols);
     });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") closeLb();
+      if (e.key === "Escape") {
+        closeLb();
+        return;
+      }
+      if (!lb) return;
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        stepLb(-1);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        stepLb(1);
+      }
     });
   }
 
