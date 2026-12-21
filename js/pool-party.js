@@ -262,7 +262,7 @@
   }
 
   function rectSane(r) {
-    return !!(r && isFinite(r.left) && isFinite(r.top) && isFinite(r.width) && isFinite(r.height) && r.width >= 10 && r.height >= 10);
+    return !!(r && isFinite(r.left) && isFinite(r.top) && isFinite(r.width) && isFinite(r.height) && r.width >= 2 && r.height >= 2);
   }
 
   function stageOffsetOf(frame, stage) {
@@ -332,7 +332,7 @@
       stageLeft = rectStageLeft;
       stageTop = rectStageTop;
       rect = r;
-    } else if (off && frame.offsetWidth >= 10 && frame.offsetHeight >= 10 && (pinnedToViewport || !sane || (off && sane && (Math.abs(off.x - rectStageLeft) > 2 || Math.abs(off.y - rectStageTop) > 2)))) {
+    } else if (off && frame.offsetWidth >= 2 && frame.offsetHeight >= 2 && (pinnedToViewport || !sane || (off && sane && (Math.abs(off.x - rectStageLeft) > 2 || Math.abs(off.y - rectStageTop) > 2)))) {
       w = frame.offsetWidth;
       h = frame.offsetHeight;
       stageLeft = off.x;
@@ -366,7 +366,8 @@
       return [stageLeft + pt[0], stageTop + pt[1]];
     });
     var pxPerM = (w / Math.max(1, pool.img_w)) / Math.max(1e-6, pool.m_per_px || 0.05);
-    if (!allowTiny && pxPerM * 0.55 < 0.7) return null;
+    if (!allowTiny && w >= 10 && h >= 10 && pxPerM * 0.55 < 0.7) return null;
+    if (!allowTiny && (!(w >= 2) || !(h >= 2))) return null;
     var rec = {
       id: pool.id,
       pool: pool,
@@ -1272,7 +1273,7 @@
       var newP = nextById[a.poolId];
       if (!newP || !rectSane(newP.rect)) return;
       var r = newP.rect;
-      if (oldF && oldF.w >= 10 && oldF.h >= 10 && (Math.abs(oldF.w - r.width) > 0.2 || Math.abs(oldF.h - r.height) > 0.2)) {
+      if (oldF && oldF.w >= 2 && oldF.h >= 2 && (Math.abs(oldF.w - r.width) > 0.2 || Math.abs(oldF.h - r.height) > 0.2)) {
         a.lx *= r.width / oldF.w;
         a.ly *= r.height / oldF.h;
         a.vx = 0;

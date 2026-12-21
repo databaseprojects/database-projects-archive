@@ -2,9 +2,14 @@
 (function () {
   var COL_KEY = "spZoomCols";
   var MIN = 5;
-  var MAX = 16;
+  var MAX = 30;
   var DEF = 6;
-  var ASSET_V = "20261221grid1";
+  var PHONE_MIN = 3;
+  var PHONE_MAX = 30;
+  var PHONE_DEF = 3;
+  var GAP_KEEP_DESK = 16;
+  var GAP_KEEP_PHONE = 6;
+  var ASSET_V = "20261221grid30";
   var LOAD_CAP = 12;
   var LOAD_MARGIN = "250px 0px";
   var LOAD_MARGIN_PX = 250;
@@ -41,7 +46,7 @@
   }
 
   function sliderEnds() {
-    return phone() ? { min: 3, max: 6 } : { min: MIN, max: MAX };
+    return phone() ? { min: PHONE_MIN, max: PHONE_MAX } : { min: MIN, max: MAX };
   }
 
   function clampCols(n) {
@@ -52,7 +57,7 @@
   }
 
   function defaultCols() {
-    return phone() ? 3 : DEF;
+    return phone() ? PHONE_DEF : DEF;
   }
 
   function storedCols() {
@@ -76,7 +81,28 @@
     slider.value = String(n);
     var t = (n - ends.min) / Math.max(1, ends.max - ends.min);
     slider.style.setProperty("--sp-p", (t * 100).toFixed(2) + "%");
-    slider.title = phone() ? "Columns (3 – 6)" : "Columns (5 – 16)";
+    slider.title = phone() ? "Columns (3 – 30)" : "Columns (5 – 30)";
+  }
+
+  function applyGridGaps(n) {
+    var keep = phone() ? GAP_KEEP_PHONE : GAP_KEEP_DESK;
+    var maxN = phone() ? PHONE_MAX : MAX;
+    if (n <= keep) {
+      grid.style.removeProperty("--sp-gap-x");
+      grid.style.removeProperty("--sp-gap-y");
+      grid.removeAttribute("data-dense");
+      return;
+    }
+    var t = (n - keep) / Math.max(1, maxN - keep);
+    var col0 = 0.8;
+    var row0 = 1.05;
+    var col1 = phone() ? 0.0625 : 0.25;
+    var row1 = phone() ? 0.125 : 0.35;
+    var col = col0 + (col1 - col0) * t;
+    var row = row0 + (row1 - row0) * t;
+    grid.style.setProperty("--sp-gap-x", col.toFixed(4) + "rem");
+    grid.style.setProperty("--sp-gap-y", row.toFixed(4) + "rem");
+    grid.setAttribute("data-dense", "1");
   }
 
   function cityBySlug(slug) {
@@ -397,6 +423,7 @@
     cols = clampCols(n);
     grid.style.setProperty("--sp-cols", String(cols));
     grid.setAttribute("data-columns", String(cols));
+    applyGridGaps(cols);
     fillSlider(cols);
     saveCols(cols);
     refreshHydration();
