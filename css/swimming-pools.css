@@ -233,7 +233,7 @@
 .sp-grid {
   display: grid;
   grid-template-columns: repeat(var(--sp-cols, 6), minmax(0, 1fr));
-  gap: 1.05rem 0.8rem;
+  gap: var(--sp-gap-y, 1.05rem) var(--sp-gap-x, 0.8rem);
   align-items: center;
   justify-items: center;
   min-width: 0;
