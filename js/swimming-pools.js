@@ -9,7 +9,7 @@
   var PHONE_DEF = 3;
   var GAP_KEEP_DESK = 16;
   var GAP_KEEP_PHONE = 6;
-  var ASSET_V = "20261226del1";
+  var ASSET_V = "20261226trace3";
   var LOAD_CAP = 12;
   var LOAD_MARGIN = "250px 0px";
   var LOAD_MARGIN_PX = 250;
