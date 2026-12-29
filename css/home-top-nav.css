@@ -1,0 +1,56 @@
+/* Standard site navigation above the home page memo.
+   Scoped so the shared .sheet styles do not affect the memo. */
+.home-top-nav {
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+  padding: 1.5rem 1.5rem 0;
+  background: #fff;
+  color: rgba(0, 0, 0, 0.85);
+  color-scheme: light;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  -webkit-font-smoothing: antialiased;
+}
+
+.home-top-nav .bk-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.4em 0;
+  margin: 0 0 1.6rem;
+  padding: 0.5em 0;
+  border-bottom: 1px solid #000;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 12px;
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.home-top-nav .bk-nav a {
+  color: #000;
+  text-decoration: none;
+  margin-right: 1.4em;
+}
+
+.home-top-nav .bk-nav a:hover {
+  text-decoration: underline;
+}
+
+.home-top-nav .bk-nav a.active {
+  text-decoration: underline;
+}
+
+body.memo-home .home-top-nav .bk-nav {
+  position: relative;
+  z-index: 1;
+  background: #fff;
+}
+
+.home-top-nav a:active {
+  opacity: 0.7;
+}
