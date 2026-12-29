@@ -54,9 +54,7 @@ body.memo-home {
 
 .margin-note {
   position: absolute;
-  writing-mode: vertical-rl;
   transform: rotate(180deg);
-  font-family: 'Bradley Hand', 'Segoe Print', 'Comic Sans MS', 'Marker Felt', cursive;
   z-index: 3;
   white-space: nowrap;
 }
@@ -130,11 +128,30 @@ body.memo-home {
   font-size: var(--fs);
 }
 
-.hand-blue, .recount, .bracket-label, .circled-s, .routing-lines {
-  font-family: 'Bradley Hand', 'Segoe Print', 'Comic Sans MS', 'Marker Felt', cursive;
+.hand-blue { color: #1d2a6b; }
+
+.ink {
+  display: inline-block;
+  overflow: visible;
+  flex: 0 0 auto;
 }
 
-.hand-blue { font-family: 'Bradley Hand', 'Segoe Print', 'Comic Sans MS', 'Marker Felt', cursive; color: #1d2a6b; }
+.margin-note {
+  writing-mode: horizontal-tb;
+}
+
+.margin-note .ink {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.routing-lines > div {
+  display: flex;
+  align-items: center;
+  min-height: 1.35em;
+}
 
 .para {
   margin: 0 0 10px;
@@ -188,7 +205,11 @@ body.memo-home {
   display: block;
   width: 14px;
   height: 80px;
+  color: #1d2a6b;
 }
+
+.bracket-svg.only-wide { display: block; }
+.bracket-svg.only-narrow { display: none; }
 
 .bracket-label {
   color: #1d2a6b;
@@ -210,10 +231,8 @@ body.memo-home {
 
 .circled-s {
   color: #1d2a6b;
-  border: 1.5px solid #1d2a6b;
-  border-radius: 50%;
-  padding: 0 5px;
   font-size: 14px;
+  line-height: 0;
   transform: rotate(-10deg);
 }
 
@@ -342,7 +361,6 @@ body.memo-home {
   line-height: 1.35;
 }
 
-.struck { text-decoration: line-through; }
 
 .class-block {
   flex: 1;
@@ -428,6 +446,8 @@ body.memo-home {
   .memo-head { grid-template-columns: 64px 1fr; }
   .bracket-slot { margin-left: -30px; }
   .bracket, .bracket-svg { height: 70px; }
+  .bracket-svg.only-wide { display: none; }
+  .bracket-svg.only-narrow { display: block; }
   .routing-slip { min-width: 150px; }
   .footer-left { font-size: 9px; }
   .dr { font-size: 18px; }
@@ -454,5 +474,20 @@ body.memo-home {
 @media (max-width: 559px) {
   .memo-head.bulletin-head {
     grid-template-columns: 84px minmax(0, 1fr);
+  }
+}
+
+html.typing-pending .memo .sheet {
+  opacity: 0;
+}
+
+.typing-hidden {
+  opacity: 0 !important;
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  html.typing-pending .memo .sheet,
+  .typing-hidden {
+    opacity: 1 !important;
   }
 }
