@@ -130,11 +130,10 @@ body.memo-home {
   font-size: var(--fs);
 }
 
-.hand-rk, .hand-blue, .recount, .bracket-label, .circled-s, .routing-lines {
+.hand-blue, .recount, .bracket-label, .circled-s, .routing-lines {
   font-family: 'Bradley Hand', 'Segoe Print', 'Comic Sans MS', 'Marker Felt', cursive;
 }
 
-.hand-rk { color: #1d2a6b; font-size: 14px; }
 .hand-blue { font-family: 'Bradley Hand', 'Segoe Print', 'Comic Sans MS', 'Marker Felt', cursive; color: #1d2a6b; }
 
 .para {
@@ -440,5 +439,20 @@ body.memo-home {
     background-color: #ffffff;
     color: #000;
     color-scheme: light;
+  }
+}
+
+.bulletin-title {
+  text-align: center;
+  margin: 16px 0 14px;
+}
+
+.memo-head.bulletin-head {
+  grid-template-columns: 100px minmax(0, 1fr);
+}
+
+@media (max-width: 559px) {
+  .memo-head.bulletin-head {
+    grid-template-columns: 84px minmax(0, 1fr);
   }
 }
