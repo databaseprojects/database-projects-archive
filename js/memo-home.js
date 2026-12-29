@@ -77,17 +77,6 @@
     }
   }
 
-  function setBracket() {
-    var svg = document.querySelector(".bracket-svg");
-    var path = document.querySelector(".bracket-path");
-    if (!svg || !path) return;
-    var h = svg.getBoundingClientRect().height || 80;
-    svg.setAttribute("viewBox", "0 0 14 " + h);
-    path.setAttribute("d", "M12 2 Q4 4 5 " + (h * 0.25) + " Q6 " + (h * 0.45) + " 1 " + (h * 0.5) + " Q6 " + (h * 0.55) + " 5 " + (h * 0.75) + " Q4 " + (h - 4) + " 12 " + (h - 2));
-  }
-  setBracket();
-  window.addEventListener("resize", setBracket);
-
   var TYPE = "'Courier New', Courier, 'Nimbus Mono PS', monospace";
   var WORN = { e: -0.05, t: 0.04 };
   function twNumber(text) {
@@ -127,5 +116,209 @@
       window.setTimeout(tick, 1800 + Math.random() * 2200);
     }
     window.setTimeout(tick, 2000);
+  }
+})();
+
+(function () {
+  var root = document.documentElement;
+  var sheet = document.querySelector(".memo .sheet");
+  var content = document.querySelector(".memo .content");
+  var media = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+
+  function releasePending() {
+    root.classList.remove("typing-pending");
+    if (window.memoTypingFallback) {
+      window.clearTimeout(window.memoTypingFallback);
+      window.memoTypingFallback = null;
+    }
+  }
+
+  if (!sheet || !content) {
+    releasePending();
+    return;
+  }
+
+  var play = false;
+  try {
+    play = !(media && media.matches) && sessionStorage.getItem("memo-typewriter-played") !== "1";
+    if (play) sessionStorage.setItem("memo-typewriter-played", "1");
+  } catch (e) {
+    play = false;
+  }
+  if (!play) {
+    releasePending();
+    return;
+  }
+
+  var items = [];
+  var created = [];
+  var finished = false;
+  var frame = 0;
+  var events = ["pointerdown", "touchstart", "wheel", "scroll", "keydown", "beforeprint"];
+
+  function finish() {
+    if (finished) return;
+    finished = true;
+    if (frame) window.cancelAnimationFrame(frame);
+    items.forEach(function (item) { item.el.classList.remove("typing-hidden"); });
+    var parents = [];
+    created.forEach(function (span) {
+      var parent = span.parentNode;
+      if (!parent) return;
+      if (parents.indexOf(parent) === -1) parents.push(parent);
+      parent.replaceChild(document.createTextNode(span.textContent), span);
+    });
+    parents.forEach(function (parent) { parent.normalize(); });
+    events.forEach(function (name) { window.removeEventListener(name, finish, true); });
+    sheet.removeEventListener("focusin", finish);
+    if (media && media.removeEventListener) media.removeEventListener("change", onMotion);
+    releasePending();
+    root.classList.remove("typing-active");
+  }
+
+  function onMotion() {
+    if (media.matches) finish();
+  }
+
+  function add(el, kind) {
+    var rect = el.getBoundingClientRect();
+    if (!rect.width && !rect.height) {
+      if (kind === "text") return;
+      if (!el.getClientRects().length) return;
+    }
+    var vertical = !!el.closest(".margin-note");
+    items.push({
+      el: el,
+      kind: kind,
+      x: rect.left,
+      y: vertical ? rect.top + 6 : rect.top + rect.height / 2,
+      top: rect.top
+    });
+  }
+
+  try {
+    function walk(node) {
+      var child = node.firstChild;
+      while (child) {
+        var next = child.nextSibling;
+        if (child.nodeType === 3) {
+          var text = child.nodeValue;
+          if (text && /\S/.test(text)) {
+            var frag = document.createDocumentFragment();
+            Array.from(text).forEach(function (ch) {
+              if (/\s/.test(ch)) {
+                frag.appendChild(document.createTextNode(ch));
+              } else {
+                var span = document.createElement("span");
+                span.className = "typing-char";
+                span.textContent = ch;
+                frag.appendChild(span);
+                created.push(span);
+              }
+            });
+            var inserted = Array.prototype.slice.call(frag.childNodes);
+            node.replaceChild(frag, child);
+            inserted.forEach(function (part) {
+              if (part.nodeType === 1) chars.push(part);
+            });
+          }
+        } else if (child.nodeType === 1) {
+          var el = child;
+          if (getComputedStyle(el).display === "none") {
+            child = next;
+            continue;
+          }
+          if (el === index) {
+            Array.prototype.forEach.call(el.children, function (row) { add(row, "block"); });
+          } else if (el.classList.contains("redaction") || el.classList.contains("hid-name") || el.namespaceURI === "http://www.w3.org/2000/svg") {
+            add(el, "block");
+          } else if (el.parentElement && el.parentElement.hasAttribute("data-tw-word") && el.querySelector('[aria-hidden="true"]')) {
+            add(el, "text");
+          } else if (el.id === "counter") {
+            add(el, "block");
+          } else {
+            walk(el);
+          }
+        }
+        child = next;
+      }
+    }
+
+    var chars = [];
+    var index = sheet.querySelector(".index");
+    var notes = sheet.querySelectorAll(".margin-note svg");
+    Array.prototype.forEach.call(notes, function (note) { add(note, "block"); });
+    walk(content);
+
+    // Measure wrapped characters in one batch.
+    created.forEach(function (span) { add(span, "text"); });
+
+    items.sort(function (a, b) { return a.y - b.y || a.x - b.x; });
+    var lines = [];
+    items.forEach(function (item) {
+      var line = lines[lines.length - 1];
+      if (line && Math.abs(item.y - line.y) <= 9) {
+        line.items.push(item);
+      } else {
+        lines.push({ y: item.y, top: item.top, items: [item] });
+      }
+    });
+
+    var first = [];
+    var rest = [];
+    lines.forEach(function (line) {
+      line.items.sort(function (a, b) { return a.x - b.x; });
+      var target = line.top < window.innerHeight ? first : rest;
+      line.items.forEach(function (item) {
+        var weight = item.kind === "block" ? 2.2 : (0.65 + Math.random() * 0.7);
+        target.push({ item: item, weight: weight });
+      });
+      if (target.length) target[target.length - 1].afterLine = true;
+    });
+
+    function schedule(seq, start, duration) {
+      var total = 0;
+      seq.forEach(function (step, i) {
+        step.weight += (step.afterLine && i < seq.length - 1) ? (5 + Math.random() * 4) : 0;
+        total += step.weight;
+      });
+      var elapsed = 0;
+      seq.forEach(function (step) {
+        step.time = start + (total ? elapsed / total * duration : 0);
+        elapsed += step.weight;
+      });
+    }
+
+    schedule(first, 0, 4000);
+    schedule(rest, 4000, 700);
+    var steps = first.concat(rest);
+
+    items.forEach(function (item) { item.el.classList.add("typing-hidden"); });
+    root.classList.add("typing-active");
+    releasePending();
+
+    events.forEach(function (name) { window.addEventListener(name, finish, { capture: true, passive: true }); });
+    sheet.addEventListener("focusin", finish);
+    if (media && media.addEventListener) media.addEventListener("change", onMotion);
+
+    var cursor = 0;
+    var started = null;
+    function tick(now) {
+      if (finished) return;
+      if (started === null) started = now;
+      var elapsed = now - started;
+      while (cursor < steps.length && steps[cursor].time <= elapsed) {
+        steps[cursor].item.el.classList.remove("typing-hidden");
+        cursor++;
+      }
+      if (cursor >= steps.length) {
+        finish();
+        return;
+      }
+      frame = window.requestAnimationFrame(tick);
+    }
+    frame = window.requestAnimationFrame(tick);
+  } catch (e) {
+    finish();
   }
 })();
