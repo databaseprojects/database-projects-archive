@@ -13,7 +13,7 @@
 html, body {
   margin: 0;
   padding: 0;
-  background-color: #ece8db;
+  background-color: #ffffff;
   background-image: none;
   color: #000;
   color-scheme: light;
@@ -28,7 +28,7 @@ body.memo-home {
   position: relative;
   min-height: 100vh;
   padding: 0;
-  background: #ece8db;
+  background: #ffffff;
   overflow: hidden;
   color: #000;
   color-scheme: light;
@@ -38,7 +38,7 @@ body.memo-home {
   position: relative;
   max-width: 820px;
   margin: 0 auto;
-  background: transparent;
+  background: #ffffff;
   color: #000;
 }
 
@@ -437,7 +437,7 @@ body.memo-home {
 
 @media (prefers-color-scheme: dark) {
   html, body, .memo {
-    background-color: #ece8db;
+    background-color: #ffffff;
     color: #000;
     color-scheme: light;
   }
