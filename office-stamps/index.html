@@ -9,7 +9,13 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../css/site.css?v=20261011a">
 <link rel="stylesheet" href="../css/found.css?v=20261230e">
-<link rel="stylesheet" href="office-stamps.css?v=20261230e">
+<link rel="stylesheet" href="office-stamps.css?v=20261230f">
+<script>
+    try {
+      var ink = localStorage.getItem('office-stamps-ink');
+      if (ink === 'blue' || ink === 'red' || ink === 'black') document.documentElement.setAttribute('data-os-ink', ink);
+    } catch (e) {}
+  </script>
 </head>
 <body class="office-stamps-page">
   <div class="sheet">
@@ -18,7 +24,7 @@
   <main class="os-main">
     <header class="os-head">
       <h1>OFFICE STAMPS</h1>
-      <p class="os-intro">Specimen impressions from <cite>Matthews' Book of Marking Devices, Metal Signs</cite>, Jas. H. Matthews &amp; Co., Pittsburgh, 1914. Select an impression to see its source.</p>
+      <p class="os-intro">I HAD NO FURTHER INSTRUCTIONS. WITH NOTHING ELSE TO DO, I GOT BORED AND STARTED COLLECTING STAMPS.</p>
     </header>
 
     <form class="os-tools" role="search" onsubmit="return false">
@@ -27,15 +33,21 @@
           <input id="os-q" class="fp-find-input" type="search" placeholder="wording, category, date, issuer, ink, shape…" aria-label="Search impressions" autocomplete="off">
           <button type="button" class="fp-find-clear" id="os-clear-search" hidden aria-label="Clear search">×</button>
         </label>
-        <output id="os-count" class="os-count" aria-live="polite"></output>
-      </div>
-      <div class="os-sel">
+        <label class="os-drop">
         <span id="os-cat-label">CATEGORY</span>
-        <div id="os-cat" class="fp-tags os-tags" role="group" aria-labelledby="os-cat-label"></div>
-      </div>
-      <div class="os-sel">
+        <select id="os-cat" aria-labelledby="os-cat-label"></select>
+      </label>
+      <label class="os-drop">
         <span id="os-shape-label">SHAPE</span>
-        <div id="os-shape" class="fp-tags os-tags" role="group" aria-labelledby="os-shape-label"></div>
+        <select id="os-shape" aria-labelledby="os-shape-label"></select>
+      </label>
+      <div class="os-inkpick" role="radiogroup" aria-labelledby="os-ink-label">
+        <span id="os-ink-label">INK</span>
+        <button type="button" role="radio" data-ink="black" aria-checked="true">BLACK</button>
+        <button type="button" role="radio" data-ink="blue" aria-checked="false" tabindex="-1">BLUE</button>
+        <button type="button" role="radio" data-ink="red" aria-checked="false" tabindex="-1">RED</button>
+      </div>
+        <output id="os-count" class="os-count" aria-live="polite"></output>
       </div>
     </form>
 
@@ -43,11 +55,11 @@
     <p id="os-none" class="os-none" hidden>NO IMPRESSION MATCHES. THE RECORD IS NOT ABSENT. IT IS NOT HERE.</p>
 
     <footer class="os-foot">
-      <p>SOURCE OF ALL IMPRESSIONS ON THIS SHEET: <cite>MATTHEWS' BOOK OF MARKING DEVICES, METAL SIGNS</cite>, JAS. H. MATTHEWS &amp; CO., PITTSBURGH, 1914. SPECIMEN IMPRESSIONS PRINTED IN THE MAKER'S CATALOGUE. PUBLIC DOMAIN.</p>
+      <p>SOURCES OF THE IMPRESSIONS ON THIS SHEET: SPECIMEN IMPRESSIONS FROM <cite>MATTHEWS' BOOK OF MARKING DEVICES, METAL SIGNS</cite>, JAS. H. MATTHEWS &amp; CO., PITTSBURGH, 1914, PRINTED IN THE MAKER'S CATALOGUE; AND STAMP IMPRESSIONS ON DECLASSIFIED DOCUMENTS IN THE CIA READING ROOM, INTERNET ARCHIVE. PUBLIC DOMAIN.</p>
       <p>STL: MIRRORED RAISED RELIEF 1.8 MM ON A 3 MM BASE, LONGEST SIDE OF DIE 64 MM. PRINT FACE DOWN OR AS SUPPLIED; THE DIE IS MIRRORED SO THE IMPRESSION READS CORRECTLY.</p>
       <p class="os-foot-r">RETAINED BY UNIT 2 · OFFICE STAMPS · <span id="os-total"></span> IMPRESSIONS</p>
     </footer>
   </main>
-  <script src="office-stamps.js?v=20261230e" defer></script>
+  <script src="office-stamps.js?v=20261230f" defer></script>
 </body>
 </html>

@@ -16,50 +16,19 @@
   function hay(s) {
     return [s.wording, s.category, s.shape, s.issuer, s.ink, s.date, s.catalogue_no, 'p. ' + s.page, (s.keywords || []).join(' ')].join(' ').toLowerCase();
   }
-  function fill(container, values) {
-    container.selectedValues = [];
-    var clear = document.createElement('button');
-    clear.type = 'button';
-    clear.className = 'fp-tag';
-    clear.textContent = '×';
-    clear.title = 'Clear';
-    clear.setAttribute('aria-label', 'Clear ' + (container === cat ? 'category' : 'shape') + ' filters');
-    clear.hidden = true;
-    container.appendChild(clear);
-    var buttons = values.map(function (v) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'fp-tag';
-      b.setAttribute('data-value', v);
-      b.setAttribute('aria-pressed', 'false');
-      b.textContent = v;
-      b.addEventListener('click', function () {
-        var at = container.selectedValues.indexOf(v);
-        if (at >= 0) container.selectedValues.splice(at, 1);
-        else container.selectedValues.push(v);
-        paint();
-        render();
-      });
-      container.appendChild(b);
-      return b;
+  function fill(select, values) {
+    select.innerHTML = '';
+    var all = document.createElement('option');
+    all.value = '';
+    all.textContent = 'All';
+    select.appendChild(all);
+    values.forEach(function (v) {
+      var o = document.createElement('option');
+      o.value = v;
+      o.textContent = v;
+      select.appendChild(o);
     });
-    function paint() {
-      buttons.forEach(function (b) {
-        var on = container.selectedValues.indexOf(b.getAttribute('data-value')) >= 0;
-        b.classList.toggle('active', on);
-        b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      });
-      clear.hidden = container.selectedValues.length === 0;
-    }
-    container.resetFilter = function () {
-      container.selectedValues = [];
-      paint();
-    };
-    clear.addEventListener('click', function () {
-      container.resetFilter();
-      render();
-      if (buttons.length) buttons[0].focus({ preventScroll: true });
-    });
+    select.resetFilter = function () { select.value = ''; };
   }
   function panel(s) {
     var src = s.source;
@@ -142,7 +111,7 @@
     el.dataset.id = s.id;
     el.innerHTML =
       '<button type="button" class="os-hit" aria-haspopup="dialog" aria-controls="os-viewer" aria-label="' + esc(s.wording) + '">' +
-      '<span class="os-stage"><img class="os-ink" src="' + esc(s.img) + '" alt="' + esc(s.wording) + '" width="' + s.w + '" height="' + s.h + '" loading="lazy" style="--a:' + s.display_angle_deg + 'deg"></span>' +
+      '<span class="os-stage"><img class="os-ink" src="' + esc(s.img) + '" alt="' + esc(s.wording) + '" width="' + s.w + '" height="' + s.h + '" loading="lazy" style="--a:' + s.display_angle_deg + 'deg;--os-mask:url(' + esc(s.img) + ')"></span>' +
       '<span class="os-cap"><span class="os-w">' + esc(s.wording) + '</span><span class="os-n">' + String(i + 1).padStart(3, '0') + '</span></span>' +
       '</button>';
     return el;
@@ -260,8 +229,8 @@
   function render(initial) {
     var terms = q.value.toLowerCase().split(/\s+/).filter(Boolean);
     filtered = stamps.filter(function (s) {
-      if (cat.selectedValues.length && cat.selectedValues.indexOf(s.category) < 0) return false;
-      if (shape.selectedValues.length && shape.selectedValues.indexOf(s.shape) < 0) return false;
+      if (cat.value && s.category !== cat.value) return false;
+      if (shape.value && s.shape !== shape.value) return false;
       var h = hay(s);
       return terms.every(function (t) { return h.indexOf(t) !== -1; });
     });
@@ -309,6 +278,7 @@
     cards[id].querySelector('.os-hit').setAttribute('aria-expanded', 'true');
     var idx = indexOfId(filtered, id);
     viewerImage.src = s.img;
+    viewerImage.style.setProperty('--os-mask', 'url(' + s.img + ')');
     viewerImage.alt = s.wording;
     viewerImage.width = s.w;
     viewerImage.height = s.h;
@@ -429,6 +399,8 @@
 
   function filterChanged() { render(); }
   q.addEventListener('input', filterChanged);
+  cat.addEventListener('change', filterChanged);
+  shape.addEventListener('change', filterChanged);
   document.getElementById('os-clear-search').addEventListener('click', function () {
     q.value = '';
     render();
@@ -478,7 +450,43 @@
     });
   });
 
-  fetch('data/stamps.json?v=20261230e').then(function (r) { return r.json(); }).then(function (data) {
+
+  var inkPick = document.querySelector('.os-inkpick');
+  var inkButtons = Array.prototype.slice.call(inkPick.querySelectorAll('[data-ink]'));
+  function currentInk() {
+    var ink = document.documentElement.getAttribute('data-os-ink') || 'black';
+    return (ink === 'blue' || ink === 'red') ? ink : 'black';
+  }
+  function setInk(ink, save) {
+    if (ink !== 'blue' && ink !== 'red') ink = 'black';
+    document.documentElement.setAttribute('data-os-ink', ink);
+    inkButtons.forEach(function (b) {
+      var on = b.getAttribute('data-ink') === ink;
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
+    if (save) {
+      try { localStorage.setItem('office-stamps-ink', ink); } catch (e) {}
+    }
+  }
+  inkButtons.forEach(function (b) {
+    b.addEventListener('click', function () { setInk(b.getAttribute('data-ink'), true); });
+  });
+  inkPick.addEventListener('keydown', function (e) {
+    var keys = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+    if (!(e.key in keys) && e.key !== 'Home' && e.key !== 'End') return;
+    var i = inkButtons.indexOf(document.activeElement);
+    if (i < 0) return;
+    e.preventDefault();
+    if (e.key === 'Home') i = 0;
+    else if (e.key === 'End') i = inkButtons.length - 1;
+    else i = (i + keys[e.key] + inkButtons.length) % inkButtons.length;
+    setInk(inkButtons[i].getAttribute('data-ink'), true);
+    inkButtons[i].focus();
+  });
+  setInk(currentInk(), false);
+
+  fetch('data/stamps.json?v=20261230f').then(function (r) { return r.json(); }).then(function (data) {
     stamps = data;
     fill(cat, Array.from(new Set(data.map(function (s) { return s.category; }))).sort());
     fill(shape, Array.from(new Set(data.map(function (s) { return s.shape; }))).sort());
