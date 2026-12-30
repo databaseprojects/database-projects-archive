@@ -9,7 +9,7 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../css/site.css?v=20261011a">
 <link rel="stylesheet" href="../css/found.css?v=20261230e">
-<link rel="stylesheet" href="office-stamps.css?v=20261230h">
+<link rel="stylesheet" href="office-stamps.css?v=20261230i">
 <script>
     try {
       var ink = localStorage.getItem('office-stamps-ink');
@@ -34,6 +34,10 @@
           <button type="button" class="fp-find-clear" id="os-clear-search" hidden aria-label="Clear search">×</button>
         </label>
         <label class="os-drop">
+        <span id="os-set-label">SET</span>
+        <select id="os-set" aria-labelledby="os-set-label"></select>
+      </label>
+      <label class="os-drop">
         <span id="os-cat-label">CATEGORY</span>
         <select id="os-cat" aria-labelledby="os-cat-label"></select>
       </label>
@@ -61,11 +65,10 @@
     <p id="os-none" class="os-none" hidden>NO IMPRESSION MATCHES. THE RECORD IS NOT ABSENT. IT IS NOT HERE.</p>
 
     <footer class="os-foot">
-      <p>SOURCES OF THE IMPRESSIONS ON THIS SHEET: SPECIMEN IMPRESSIONS FROM <cite>MATTHEWS' BOOK OF MARKING DEVICES, METAL SIGNS</cite>, JAS. H. MATTHEWS &amp; CO., PITTSBURGH, 1914, PRINTED IN THE MAKER'S CATALOGUE; AND STAMP IMPRESSIONS ON DECLASSIFIED DOCUMENTS IN THE CIA READING ROOM, INTERNET ARCHIVE. PUBLIC DOMAIN.</p>
-      <p>STL: MIRRORED RAISED RELIEF 1.8 MM ON A 3 MM BASE, LONGEST SIDE OF DIE 64 MM. PRINT FACE DOWN OR AS SUPPLIED; THE DIE IS MIRRORED SO THE IMPRESSION READS CORRECTLY.</p>
+      <p>SOURCES OF THE IMPRESSIONS ON THIS SHEET: SPECIMEN IMPRESSIONS FROM <cite>MATTHEWS' BOOK OF MARKING DEVICES, METAL SIGNS</cite>, JAS. H. MATTHEWS &amp; CO., PITTSBURGH, 1914, PRINTED IN THE MAKER'S CATALOGUE; AND STAMP IMPRESSIONS ON DECLASSIFIED DOCUMENTS IN THE CIA READING ROOM, INTERNET ARCHIVE; AND POST OFFICE STAMP IMPRESSIONS FROM THE <cite>CANADIAN POST OFFICE IMPRESSION BOOKS</cite>, VOL. 6, 1951, INTERNET ARCHIVE. PUBLIC DOMAIN.</p>
       <p class="os-foot-r">RETAINED BY UNIT 2 · OFFICE STAMPS · <span id="os-total"></span> IMPRESSIONS</p>
     </footer>
   </main>
-  <script src="office-stamps.js?v=20261230h" defer></script>
+  <script src="office-stamps.js?v=20261230i" defer></script>
 </body>
 </html>

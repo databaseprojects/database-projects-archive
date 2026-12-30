@@ -375,3 +375,7 @@ html[data-os-ink="red"] .os-card.open:hover .os-ink {
 @media (prefers-reduced-motion: reduce) {
   .os-card.open::before { animation: none !important; }
 }
+
+.os-ocr-note { margin: -4px 0 6px; font-size: 10px; letter-spacing: .08em; }
+.os-untranscribed { opacity: .7; }
+.os-stage img[data-src] { visibility: hidden; }
