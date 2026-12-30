@@ -3,6 +3,8 @@
   var q = document.getElementById('os-q');
   var cat = document.getElementById('os-cat');
   var shape = document.getElementById('os-shape');
+  var setSel = document.getElementById('os-set');
+  var SETS = [['matthews', 'Matthews, 1914'], ['cia', 'CIA reading room'], ['canada', 'Canada Post Office, 1951']];
   var count = document.getElementById('os-count');
   var none = document.getElementById('os-none');
   var stamps = [];
@@ -14,7 +16,26 @@
     });
   }
   function hay(s) {
-    return [s.wording, s.category, s.shape, s.issuer, s.ink, s.date, s.catalogue_no, 'p. ' + s.page, (s.keywords || []).join(' ')].join(' ').toLowerCase();
+    return [s.wording, s.category, s.shape, s.issuer, s.ink, s.date, s.catalogue_no, 'p. ' + s.page, (s.keywords || []).join(' '), setLabel(s)].join(' ').toLowerCase();
+  }
+  function setLabel(s) {
+    for (var i = 0; i < SETS.length; i++) if (SETS[i][0] === s.set) return SETS[i][1];
+    return '';
+  }
+  function fillSets() {
+    setSel.innerHTML = '';
+    var all = document.createElement('option');
+    all.value = '';
+    all.textContent = 'All';
+    setSel.appendChild(all);
+    SETS.forEach(function (pair) {
+      if (!stamps.some(function (s) { return s.set === pair[0]; })) return;
+      var o = document.createElement('option');
+      o.value = pair[0];
+      o.textContent = pair[1];
+      setSel.appendChild(o);
+    });
+    setSel.resetFilter = function () { setSel.value = ''; };
   }
   function fill(select, values) {
     select.innerHTML = '';
@@ -33,17 +54,17 @@
   function panel(s) {
     var src = s.source;
     return '<div class="os-panel" id="panel-' + esc(s.id) + '">' +
-      '<div><h2>' + esc(s.wording) + '</h2>' +
+      '<div><h2>' + (s.wording ? esc(s.wording) : '<span class="os-untranscribed">NO READABLE OCR TEXT</span>') + '</h2>' +
+      (s.wording_source === 'OCR' ? '<p class="os-ocr-note">OCR TEXT</p>' : '') +
       '<dl>' +
       '<dt>Category</dt><dd>' + esc(s.category) + '</dd>' +
       '<dt>Source</dt><dd>' + esc(src.title) + '</dd>' +
       '<dt>Date</dt><dd>' + esc(s.date) + '</dd>' +
-      '<dt>Link</dt><dd><a href="' + esc(src.page_url) + '" target="_blank" rel="noopener">Internet Archive, p. ' + esc(s.page) + '</a> · <a href="' + esc(src.url) + '" target="_blank" rel="noopener">catalogue record</a></dd>' +
+      '<dt>Link</dt><dd><a href="' + esc(src.page_url) + '" target="_blank" rel="noopener">Internet Archive, p. ' + esc(s.page) + '</a> · <a href="' + esc(src.url) + '" target="_blank" rel="noopener">' + (s.set === 'canada' ? 'volume record' : 'catalogue record') + '</a></dd>' +
       '</dl>' +
       '<div class="os-dl">' +
-      '<a href="' + esc(s.stl) + '" download="' + esc(s.id + '.stl') + '" data-stl>STL · 3D PRINT</a>' +
       '<a href="' + esc(s.png) + '" download>PNG</a>' +
-      '<a href="' + esc(s.svg) + '" download>SVG</a>' +
+      '<a href="' + esc(s.svg) + '" download="' + esc(s.id + '.svg') + '"' + (/^https?:/.test(s.svg) ? ' data-remote' : '') + '>SVG</a>' +
       '</div></div></div>';
   }
   var filtered = [];
@@ -119,13 +140,17 @@
     };
   }
 
+  function label(s) {
+    if (s.wording) return s.wording_source === 'OCR' ? s.wording + ' (OCR text)' : s.wording;
+    return (setLabel(s) || 'Office stamp') + ', p. ' + s.page;
+  }
   function card(s, i) {
     var el = document.createElement('article');
     el.className = 'os-card';
     el.dataset.id = s.id;
     el.innerHTML =
-      '<button type="button" class="os-hit" aria-haspopup="dialog" aria-expanded="false" aria-controls="os-viewer" aria-label="' + esc(s.wording) + '">' +
-      '<span class="os-stage"><img class="os-ink" draggable="false" src="' + esc(s.img) + '" alt="' + esc(s.wording) + '" width="' + s.w + '" height="' + s.h + '" loading="lazy" style="--a:' + s.display_angle_deg + 'deg;--os-mask:url(' + esc(s.img) + ')"></span>' +
+      '<button type="button" class="os-hit" aria-haspopup="dialog" aria-expanded="false" aria-controls="os-viewer" aria-label="' + esc(label(s)) + '">' +
+      '<span class="os-stage"><img class="os-ink" draggable="false" decoding="async" data-src="' + esc(s.img) + '" alt="' + esc(label(s)) + '" width="' + s.w + '" height="' + s.h + '" style="--a:' + s.display_angle_deg + 'deg"></span>' +
       '<span class="os-cap"><span class="os-w">' + esc(s.wording) + '</span><span class="os-n">' + String(i + 1).padStart(3, '0') + '</span></span>' +
       '</button>';
     return el;
@@ -253,6 +278,24 @@
     if (openId) positionViewer(false);
   }
 
+  var imgObserver = null;
+  function loadImg(im) {
+    if (!im || !im.dataset.src) return;
+    im.src = im.dataset.src;
+    im.removeAttribute('data-src');
+    if (imgObserver) imgObserver.unobserve(im);
+  }
+  function watchImages() {
+    var imgs = grid.querySelectorAll('img[data-src]');
+    if (!('IntersectionObserver' in window)) {
+      imgs.forEach(loadImg);
+      return;
+    }
+    imgObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) loadImg(en.target); });
+    }, { rootMargin: '800px 0px' });
+    imgs.forEach(function (im) { imgObserver.observe(im); });
+  }
   function fitGrid() {
     var bottom = 0;
     filtered.forEach(function (s) {
@@ -267,6 +310,7 @@
   function render(initial) {
     var terms = q.value.toLowerCase().split(/\s+/).filter(Boolean);
     filtered = stamps.filter(function (s) {
+      if (setSel.value && s.set !== setSel.value) return false;
       if (cat.value && s.category !== cat.value) return false;
       if (shape.value && s.shape !== shape.value) return false;
       var h = hay(s);
@@ -443,13 +487,14 @@
     var s = stamps[indexOfId(stamps, id)];
     if (!s) return;
     if (indexOfId(filtered, id) < 0) {
-      q.value = ''; cat.resetFilter(); shape.resetFilter();
+      q.value = ''; cat.resetFilter(); shape.resetFilter(); setSel.resetFilter();
       render();
     }
     if (openId && openId !== id) resetStamp(openId);
     if (viewer.hidden) returnId = id;
     openId = id;
     var el = cards[id];
+    loadImg(el.querySelector('img'));
     // Keep the card next to its stamp in the keyboard order.
     el.after(viewer);
     el.classList.add('open');
@@ -723,6 +768,7 @@
   q.addEventListener('input', filterChanged);
   cat.addEventListener('change', filterChanged);
   shape.addEventListener('change', filterChanged);
+  setSel.addEventListener('change', filterChanged);
   document.getElementById('os-clear-search').addEventListener('click', function () {
     q.value = '';
     render();
@@ -743,7 +789,7 @@
   // Fetch as a blob where the storage worker allows this site's origin.
   var pending = {};
   viewer.addEventListener('click', function (e) {
-    var a = e.target.closest('a[data-stl]');
+    var a = e.target.closest('a[data-remote]');
     if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var remote = new URL(a.href, location.href);
     if (remote.origin === location.origin) return;
@@ -771,7 +817,6 @@
       delete pending[href];
     });
   });
-
 
   var inkPick = document.querySelector('.os-inkpick');
   var inkButtons = Array.prototype.slice.call(inkPick.querySelectorAll('[data-ink]'));
@@ -808,8 +853,9 @@
   });
   setInk(currentInk(), false);
 
-  fetch('data/stamps.json?v=20261230h').then(function (r) { return r.json(); }).then(function (data) {
+  fetch('data/stamps.json?v=20261230i').then(function (r) { return r.json(); }).then(function (data) {
     stamps = data;
+    fillSets();
     fill(cat, Array.from(new Set(data.map(function (s) { return s.category; }))).sort());
     fill(shape, Array.from(new Set(data.map(function (s) { return s.shape; }))).sort());
     document.getElementById('os-total').textContent = data.length;
@@ -817,6 +863,7 @@
       cards[s.id] = card(s, i);
       grid.appendChild(cards[s.id]);
     });
+    watchImages();
     render();
     syncHash();
   }).catch(function () {
