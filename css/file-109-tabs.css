@@ -1,0 +1,179 @@
+/* File 109-103-52: typed index tabs. */
+.file109 .file-tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3px;
+  margin: 0 0 0;
+  padding: 2px 2px 0;
+  background: #fff;
+  border-bottom: 1px solid #000;
+}
+.file109 .file-tab {
+  appearance: none;
+  -webkit-appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  min-width: 40px;
+  min-height: 44px;
+  margin: 0;
+  padding: 6px 10px;
+  border: 1px solid #c8c8c8;
+  border-bottom: 1px solid #c8c8c8;
+  border-radius: 0;
+  background: #fff;
+  color: #000;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: .04em;
+  text-align: left;
+  text-transform: uppercase;
+  cursor: pointer;
+  color-scheme: light;
+}
+.file109 .file-tab-num {
+  flex: 0 0 auto;
+  font-size: 10px;
+  color: #444;
+}
+.file109 .file-tab:hover {
+  border-color: #000;
+}
+.file109 .file-tab[aria-selected="true"] {
+  border-color: #000;
+  box-shadow: inset 0 -3px 0 #000;
+  font-weight: 700;
+  background: #fff;
+  color: #000;
+}
+.file109 .file-tab[aria-selected="true"] .file-tab-num {
+  color: #000;
+}
+.file109 .file-tabs .file-tab:focus-visible,
+.file109 .file-step:focus-visible,
+.file109 .sheet[role="tabpanel"]:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: -4px;
+}
+.file109 .file-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 0;
+  margin: 0 0 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: #000;
+}
+.file109 .file-pager-bottom {
+  margin: 18px 0 0;
+  padding-top: 10px;
+  border-top: 1px dotted #000;
+}
+.file109 .file-step {
+  appearance: none;
+  -webkit-appearance: none;
+  min-width: 76px;
+  min-height: 44px;
+  margin: 0;
+  padding: 6px 12px;
+  border: 1px solid #000;
+  border-radius: 0;
+  background: #fff;
+  color: #000;
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.2;
+  letter-spacing: .06em;
+  cursor: pointer;
+}
+.file109 .file-step:hover:not([aria-disabled="true"]) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.file109 .file-step[aria-disabled="true"] {
+  color: #666;
+  border-color: #aaa;
+  cursor: default;
+}
+.file109 .file-position {
+  letter-spacing: .06em;
+  text-align: center;
+}
+.file109 .stack > .sheet[hidden] {
+  display: none !important;
+}
+.file109 .stack > .sheet {
+  margin-bottom: 0;
+}
+@keyframes file109-next {
+  from { opacity: 0; transform: translateX(6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes file109-prev {
+  from { opacity: 0; transform: translateX(-6px); }
+  to { opacity: 1; transform: none; }
+}
+.file109 .stack > .sheet.file-switch-next {
+  animation: file109-next 160ms ease-out both;
+}
+.file109 .stack > .sheet.file-switch-prev {
+  animation: file109-prev 160ms ease-out both;
+}
+@media (max-width: 559px) {
+  .file109 .file-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 5px;
+    scrollbar-width: thin;
+  }
+  .file109 .file-tabs,
+  .file109 .file-pager {
+    margin-right: 14px;
+  }
+  .file109 .file-tabs {
+    width: auto;
+  }
+  .file109 .file-tab {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    min-height: 46px;
+    padding: 6px 12px;
+    font-size: 11px;
+  }
+}
+/* Keep the controls clear of the dotted strip at the right edge. */
+@media (max-width: 1199px) {
+  .file109 .file-tabs,
+  .file109 .file-pager {
+    margin-right: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .file109 .stack > .sheet.file-switch-next,
+  .file109 .stack > .sheet.file-switch-prev {
+    animation: none;
+  }
+}
+@media print {
+  .file109 .file-tabs,
+  .file109 .file-pager { display: none; }
+  .file109 .stack > .sheet,
+  .file109 .stack > .sheet[hidden] {
+    display: block !important;
+    animation: none;
+    break-after: page;
+  }
+}
