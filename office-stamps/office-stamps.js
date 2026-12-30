@@ -478,7 +478,7 @@
     });
   });
 
-  fetch('data/stamps.json?v=20261230d').then(function (r) { return r.json(); }).then(function (data) {
+  fetch('data/stamps.json?v=20261230e').then(function (r) { return r.json(); }).then(function (data) {
     stamps = data;
     fill(cat, Array.from(new Set(data.map(function (s) { return s.category; }))).sort());
     fill(shape, Array.from(new Set(data.map(function (s) { return s.shape; }))).sort());
