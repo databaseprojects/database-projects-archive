@@ -58,7 +58,8 @@ function rgba(color,alpha){
 const DEFAULTS={
  theme:"dark",colors:null,transparent:false,
  density:1,cols:null,rows:null,slotSize:6,
- speed:1,opacity:1,words:DEFAULT_WORDS,wordFrequency:.38,
+ speed:1,opacity:1,words:DEFAULT_WORDS,wordFrequency:.60,
+ activity:1.85,slideDistance:1,longSlideChance:.38,waveFrequency:1,rest:.42,
  seed:null,reducedMotion:"auto",border:true,clearings:[],
  manual:false,autoplay:true,fps:30,maxPixelRatio:2,
  width:null,height:null,pixelRatio:null,padding:null
@@ -101,6 +102,8 @@ function mount(target,options={}){
  const bw=items=>weighted(items,br);
  let W=0,H=0,RX=1,RY=1,BC=0,BR=0,BANDS=0,BPX=19,BPY=19,BGX=0,BGY=0,SW=6,SH=12;
  let cells=[],columns=[],time=0,nextPatch=0,wordLog=[],recentWords=[];
+ let nextWave=1.5,nextMood=0,moodRate=1,moodSpeed=1,pendingBurst=0,waveLog=[];
+ let patchPace=1,patchDirection=1;
  let WORDS=[],C={},destroyed=false,paused=!o.autoplay;
  let visible=true,raf=0,last=null,lastDraw=null,dirty=true;
  const motion=root.matchMedia?root.matchMedia("(prefers-reduced-motion: reduce)"):null;
@@ -129,9 +132,28 @@ function mount(target,options={}){
    const all=sign(),rows=Array.from({length:BR},(_,i)=>mode==="alternate"?(i%2?all:-all):sign());
    return r=>mode==="slot"?sign():mode==="patch"?all:rows[r];
  }
+ function slideDistance(){
+   const scale=num(o.slideDistance,1,0,3);
+   const long=br()<clamp(num(o.longSlideChance,.38),0,1);
+   if(!long)return {distance:brr(12,30)*scale,long:false};
+   // Most long slides cross several columns; a few travel across much of the field.
+   const field=Math.min(W,BC*BPX);
+   const unit=Math.max(.1,Math.min(BPX,BPY)/19);
+   const fraction=br()<.18?brr(.35,.65):brr(.07,.32);
+   return {distance:Math.min(field*fraction,720)*scale/unit,long:true};
+ }
  function makePulse(enter,from,to,word=false){
-   return {enter,inDur:brr(.35,.7),exit:Infinity,outDur:brr(.3,.6),
-     dist:brr(11,18),from,to,word,tone:bri(0,2)};
+   const incoming=slideDistance();
+   const base=incoming.long?brr(.65,1.25):brr(.25,.6);
+   return {enter,inDur:base/patchPace,exit:Infinity,outDur:brr(.3,.6),
+     dist:incoming.distance,outDist:incoming.distance,long:incoming.long,longOut:false,
+     from,to,word,tone:bri(0,2)};
+ }
+ function sendOut(p,at,to,quick=false){
+   const out=slideDistance();
+   p.exit=at;p.to=to;p.outDist=out.long?out.distance:brr(12,30)*num(o.slideDistance,1,0,3);
+   p.longOut=out.long;
+   p.outDur=(quick?brr(.16,.3):out.long?brr(.55,1.05):brr(.24,.52))/patchPace;
  }
  function densityPattern(pattern){
    const d=o.density;
@@ -162,7 +184,10 @@ function mount(target,options={}){
  function initialCell(){return {pulses:[]};}
  function init(preserve=false){
    const old=preserve?cells:[];
-   if(!preserve){time=0;nextPatch=.15;wordLog=[];recentWords=[];}
+   if(!preserve){
+   time=0;nextPatch=.15;wordLog=[];recentWords=[];
+   nextWave=brr(.8,2.2);nextMood=0;moodRate=1;moodSpeed=1;pendingBurst=0;waveLog=[];
+ }
    cells=[];
    const oldColumns=preserve?columns:[];
    columns=[];
@@ -264,7 +289,7 @@ function mount(target,options={}){
 
  function staggerField(length){
    const mode=bw([["random",35],["ltr",25],["rtl",25],["vertical",15]]);
-   const spread=brr(.55,1.35);
+   const spread=brr(.2,1.0)/patchPace;
    return (c,r)=>{
      let u=br();
      if(mode==="ltr")u=.75*(c/Math.max(1,length-1))+.25*br();
@@ -316,9 +341,7 @@ function mount(target,options={}){
        let available=time;
        if(prev){
          if(want&&br()<(word?.35:.55)){prev.word=isWord[j];continue;}
-         prev.exit=time+outDelay(j,r);
-         prev.to=exitIn(row);
-         prev.outDur=brr(.3,.6);
+         sendOut(prev,time+outDelay(j,r),exitIn(row));
          available=prev.exit+prev.outDur;
          busyEnd=Math.max(busyEnd,available);
        }
@@ -330,7 +353,10 @@ function mount(target,options={}){
      }
      const col=columns[band][c];
      col.busy=busyEnd;
-     col.ready=busyEnd+brr(word?3.0:1.8,word?5.5:5.0);
+     const rest=num(o.rest,.42,0,3);
+     col.ready=busyEnd+brr(3.4,7.0);
+     if(!word)col.ready=busyEnd+brr(.7,1.3)*(-Math.log(1-br()))*3.2*rest;
+     col.wordUntil=word?busyEnd+1.5:0;
    }
  }
 
@@ -379,6 +405,105 @@ function mount(target,options={}){
    return true;
  }
 
+ // A quick sweep re-punches one row, or one or two columns, in sequence.
+ function startWave(){
+   const vertical=br()<.43;
+   const reverse=br()<.5;
+   const dir=reverse?-1:1;
+   patchPace=brr(1.0,1.65);
+   let changed=0;
+   const touched=new Map();
+
+   function repunchCell(row,c,want,delay){
+     if(row===0&&c===0)return;
+     const cell=cells[row][c];
+     const col=columns[Math.floor(row/12)][c];
+     let prev=null;
+     for(let k=cell.pulses.length-1;k>=0;k--)if(cell.pulses[k].exit===Infinity){prev=cell.pulses[k];break;}
+     let available=time+delay;
+     if(prev){
+       // Waves exit quickly before punching a new pattern.
+       prev.exit=time+delay;prev.to=dir;
+       const scale=num(o.slideDistance,1,0,3);
+       prev.outDist=brr(12,36)*scale;prev.longOut=false;
+       prev.outDur=brr(.13,.24);
+       available=prev.exit+prev.outDur;
+     }
+     let end=available;
+     if(want){
+       const pulse=makePulse(available+(prev?.015:0),dir,-dir,false);
+       pulse.inDur=Math.min(pulse.inDur,pulse.long?.85:.38);
+       cell.pulses.push(pulse);
+       end=pulse.enter+pulse.inDur;
+     }
+     if(prev||want){
+       changed++;
+       const key=Math.floor(row/12)*BC+c;
+       const old=touched.get(key);
+       if(!old||end>old.end)touched.set(key,{col,end});
+     }
+   }
+
+   let index;
+   if(vertical){
+     index=bri(0,BC-1);
+     // Try a few columns to find one that is mostly free.
+     for(let k=0;k<8;k++){
+       let best=0;
+       for(let b=0;b<BANDS;b++)if(columns[b][index].busy<=time)best++;
+       if(best===BANDS)break;
+       index=bri(0,BC-1);
+     }
+     const width=Math.min(BC-index,br()<.3?2:1);
+     const delay=Math.min(.035,1.0/Math.max(1,BR))*brr(.65,1.25);
+     for(let x=0;x<width;x++){
+       const c=index+x;
+       for(let b=0;b<BANDS;b++){
+         const col=columns[b][c];
+         if(col.busy>time||(col.wordUntil||0)>time)continue;
+         const pattern=new Set();
+         for(const q of encode(bpick(ALPHABET)))pattern.add(q);
+         if(br()<.55)for(let k=0,n=bri(1,3);k<n;k++)pattern.add(bri(0,11));
+         const wanted=densityPattern(pattern);
+         for(let r=0;r<12&&b*12+r<BR;r++){
+           const row=b*12+r;
+           const order=reverse?BR-1-row:row;
+           repunchCell(row,c,wanted.has(r),order*delay+x*.07);
+         }
+       }
+     }
+   }else{
+     index=bri(0,BR-1);
+     const length=Math.max(1,Math.min(BC,Math.round(BC*brr(.45,1))));
+     const start=bri(0,BC-length);
+     const delay=Math.min(.028,1.15/length)*brr(.65,1.2);
+     const density=clamp(brr(.22,.48)*Math.min(2,num(o.density,1,0,4)),0,.9);
+     for(let j=0;j<length;j++){
+       const c=reverse?start+length-1-j:start+j;
+       const col=columns[Math.floor(index/12)][c];
+       if(col.busy>time||(col.wordUntil||0)>time)continue;
+       repunchCell(index,c,br()<density,j*delay);
+     }
+   }
+   for(const {col,end} of touched.values()){
+     col.busy=Math.max(col.busy,end);
+     col.ready=Math.max(col.ready,end+brr(.15,.8));
+   }
+   if(changed){
+     waveLog.push({time,type:vertical?"column":"row",index,changed});
+     if(waveLog.length>100)waveLog.shift();
+   }
+   patchPace=1;
+   return changed>0;
+ }
+
+ function nextInterval(){
+   // Exponential waits with a changing rate; no fixed base interval.
+   const exponential=-Math.log(1-br());
+   const mean=.23;
+   return clamp(mean*exponential,.025,1.4);
+ }
+
  function update(dt){
    if(!cells.length||!(dt>0))return;
    let remaining=Math.min(dt,2)*num(o.speed,1,0,10);
@@ -388,11 +513,36 @@ function mount(target,options={}){
      remaining-=step;time+=step;
      let guard=0;
      const ratio=clamp(BC*BR/(64*36),.08,12);
-     while(time>=nextPatch&&guard++<8){
-       const ok=startPatch();
-       nextPatch=time+(ok?brr(.12,.38):brr(.08,.18))/ratio;
+     if(time>=nextMood){
+       const mood=bw([["calm",22],["normal",43],["active",35]]);
+       if(mood==="calm"){moodRate=brr(.4,.7);moodSpeed=brr(.65,.85);}
+       else if(mood==="normal"){moodRate=brr(.85,1.2);moodSpeed=brr(.85,1.2);}
+       else{moodRate=brr(1.4,2.1);moodSpeed=brr(1.15,1.55);pendingBurst=bri(1,4);}
+       nextMood=time+.7*(-Math.log(1-br()))*2.2+brr(.3,1.2);
      }
+     const activity=num(o.activity,1.85,0,4);
+     while(activity>0&&time>=nextPatch&&guard++<8){
+       patchPace=moodSpeed*brr(.78,1.28);
+       const ok=startPatch();
+       // Very small fields still need occasional changes; scale large fields up.
+       const scale=activity*moodRate*ratio;
+       let wait=nextInterval()/scale;
+       if(!ok)wait=.12/Math.max(1,ratio)+br()*.16;
+       else if(pendingBurst>0){pendingBurst--;wait=Math.min(wait,brr(.03,.13)/Math.max(.5,ratio));}
+       nextPatch=time+wait;
+     }
+     patchPace=1;
      if(guard>=8)nextPatch=time+.1;
+     if(time>=nextWave){
+       const wf=num(o.waveFrequency,1,0,4);
+       if(wf>0&&activity>0){
+         startWave();
+         // Occasionally a second wave follows the first.
+         if(br()<.3)pendingBurst=Math.max(pendingBurst,1);
+       }
+       const mean=4.2/Math.max(.001,wf);
+       nextWave=time+(wf>0?1.1/Math.sqrt(Math.max(1,wf))+mean*.74*(-Math.log(1-br())):1);
+     }
    }
    for(const row of cells)for(const cell of row){
      for(let k=cell.pulses.length-1;k>=0;k--){
@@ -454,11 +604,14 @@ function mount(target,options={}){
          if(time<p.enter||time>=p.exit+p.outDur)continue;
          let dx=0,a=1;
          if(time<p.enter+p.inDur){
-           const u=(time-p.enter)/p.inDur,e=1-Math.pow(1-u,3);
-           dx=p.from*p.dist*(1-e);a=Math.min(1,u*1.8);
+           const u=(time-p.enter)/p.inDur;
+           const e=p.long?1-Math.pow(1-u,1.65):1-Math.pow(1-u,3);
+           dx=p.from*p.dist*(1-e);a=Math.min(1,u*(p.long?5:1.8));
          }else if(time>=p.exit){
-           const u=(time-p.exit)/p.outDur,e=u*u*(3-2*u);
-           dx=p.to*p.dist*e;a=1-u*u;
+           const u=(time-p.exit)/p.outDur;
+           const e=p.longOut?u*(.65+.35*u):u*u*(3-2*u);
+           dx=p.to*(p.outDist===undefined?p.dist:p.outDist)*e;
+           a=p.longOut?1-u*u*u:1-u*u;
          }
          const color=p.word?C.word:C.slots[p.tone%C.slots.length];
          const x=BGX+(col+.5)*BPX+dx*unit-SW/2;
@@ -525,11 +678,17 @@ function mount(target,options={}){
      if(!raf){last=null;lastDraw=null;raf=root.requestAnimationFrame(frame);}
    }else if(raf){root.cancelAnimationFrame(raf);raf=0;last=null;}
  }
+ function countMoving(){
+   let n=0;
+   for(const row of cells)for(const cell of row)for(const p of cell.pulses)
+     if((time>=p.enter&&time<p.enter+p.inDur)||(time>=p.exit&&time<p.exit+p.outDur))n++;
+   return n;
+ }
  function settle(){
    // Finish current transitions into a stable, reproducible static field.
    for(const row of cells)for(const cell of row){
      cell.pulses=cell.pulses.filter(p=>p.exit===Infinity);
-     for(const p of cell.pulses)p.enter=Math.min(p.enter,time-2);
+     for(const p of cell.pulses)p.enter=Math.min(p.enter,time-Math.max(2,p.inDur));
    }
    for(const band of columns)for(const col of band){col.busy=Math.min(col.busy,time);col.ready=Math.max(col.ready,time);}
  }
@@ -579,7 +738,8 @@ function mount(target,options={}){
      for(const row of cells)for(const cell of row)for(const p of cell.pulses)
        if(time>=p.enter&&time<p.exit+p.outDur)active++;
      return {time,seed,cols:BC,rows:BR,width:W,height:H,active,positions:BC*BR,
-       words:wordLog.map(w=>({...w})),running:running(),visible,reducedMotion:reduced(),paused};
+       words:wordLog.map(w=>({...w})),waves:waveLog.map(w=>({...w})),
+       moving:countMoving(),running:running(),visible,reducedMotion:reduced(),paused};
    },
    destroy(){
      if(destroyed)return;
@@ -630,7 +790,8 @@ function mountAll(scope=document){
  }
  return result;
 }
-const SlotField={mount,mountAll,encode,rows:ROWS.slice(),defaultWords:DEFAULT_WORDS.slice(),themes:THEMES};
+const SlotField={mount,mountAll,encode,rows:ROWS.slice(),defaultWords:DEFAULT_WORDS.slice(),themes:THEMES,
+ defaults:cloneOptions(DEFAULTS)};
 root.SlotField=SlotField;
 if(typeof document!=="undefined"){
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>mountAll(),{once:true});
