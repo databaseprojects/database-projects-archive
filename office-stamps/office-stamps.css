@@ -1,4 +1,4 @@
-/* Office Stamps. Courier, light paper, black rules. Matches the site index. */
+/* Office Stamps. Courier, white background, black rules. Matches the site index. */
 html:has(body.office-stamps-page),
 body.office-stamps-page {
   color-scheme: light;
@@ -17,24 +17,19 @@ body.office-stamps-page .logo-band { border-bottom: 1px solid #111; }
   font-family: "Courier New", Courier, monospace;
   color: #000;
 }
-.os-head { border-bottom: 1px solid #000; padding-bottom: 1.1rem; margin-bottom: 1.1rem; }
-.os-fileline { display: flex; flex-wrap: wrap; gap: 0.4em 2.2em; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+.os-head { border-bottom: 1px solid #000; padding-bottom: 0.8rem; margin-bottom: 1.1rem; }
 .os-head h1 { font-family: "Courier New", Courier, monospace; font-weight: 400; font-size: 26px; letter-spacing: 0.18em; margin: 0.7rem 0 0.2rem; }
-.os-sub { margin: 0; letter-spacing: 0.1em; font-size: 12px; }
-.os-prog { margin: 0.35rem 0 0.9rem; font-size: 11px; letter-spacing: 0.06em; }
-.os-lore p { margin: 0.15rem 0; letter-spacing: 0.04em; }
-.rd { background: #111; color: #000; padding: 0 0.05em; }
+.os-intro { margin: 0.45rem 0 0; font: inherit; color: #000; }
 
-.os-tools { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.8rem 1.2rem; margin: 0 0 1.2rem; }
-.os-tools label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 10px; letter-spacing: 0.1em; }
-.os-search { flex: 1 1 280px; }
-.os-tools input, .os-tools select {
-  font: inherit; font-size: 13px; letter-spacing: 0.03em;
-  border: 1px solid #111; background: #fff; color: #000;
-  padding: 0.45rem 0.55rem; border-radius: 0;
-}
-.os-tools select { text-transform: uppercase; min-width: 150px; }
-.os-count { font-size: 11px; letter-spacing: 0.08em; padding-bottom: 0.5rem; margin-left: auto; }
+.os-tools { display: flex; flex-direction: column; align-items: stretch; gap: 0.8rem; margin: 0 0 1.2rem; }
+.os-search-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6em 1.2em; }
+.os-search-row .fp-find { flex: 1 1 18rem; }
+.os-sel { display: flex; align-items: baseline; gap: 0.8rem; min-width: 0; }
+.os-sel > span { flex: 0 0 7em; font-size: 12px; letter-spacing: 0.06em; color: #000; }
+.os-tags { flex: 1; min-width: 0; overflow: visible; padding: 3px; margin: -3px; }
+.os-tags .fp-tag { background: #fff; color: #000; }
+.os-tags .fp-tag.active { background: #000; color: #fff; }
+.os-count { font-size: 12px; letter-spacing: 0.06em; color: #000; }
 
 /* Scattered impressions on a single sheet. */
 .os-grid {
@@ -254,6 +249,9 @@ html.os-locked { overflow: hidden; }
   .os-head h1 { font-size: 20px; letter-spacing: 0.12em; }
   .os-panel dl { grid-template-columns: 8em minmax(0, 1fr); }
   .os-count { margin-left: 0; }
+  .os-search-row .fp-find { flex-basis: 100%; max-width: 100%; }
+  .os-sel { flex-direction: column; align-items: stretch; gap: 0.35rem; }
+  .os-sel > span { flex-basis: auto; }
   .os-viewer {
     top: auto;
     bottom: 12px;
