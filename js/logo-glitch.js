@@ -265,13 +265,27 @@ function settled(mask){
 }
 function appendHold(duration){timeline.push({s:holdState(),duration});}
 
+// One scheduler controls every normal glitch, code state, micro-twitch and word.
+// Durations are seconds. Weights are relative.
+const GLITCH_TIMING={
+ episodes:[["cluster",62],["single",20],["micro",14],["word",36]],
+ clusterSizes:[[2,18],[3,28],[4,30],[5,24]],
+ rapidClusterChance:.16,
+ // [minimum seconds, maximum seconds, weight]; sampled continuously on a log scale.
+ quiet:[[0.6,2.5,12],[2.5,6.0,16],[6.0,13.0,38],[13.0,24.0,24],[24.0,40.0,10]],
+ aftershockChance:.72
+};
+let timingRandom=rngFrom((seed^0x27d4eb2f)>>>0);
+const tr=(a=0,b=1)=>a+(b-a)*timingRandom();
+const tw=items=>weighted(items,timingRandom);
+function logTime(a,b){return a*Math.pow(b/a,timingRandom());}
+function timingNormal(){
+ return Math.sqrt(-2*Math.log(1-timingRandom()))*Math.cos(2*Math.PI*timingRandom());
+}
+
 function codeDuration(){
- return weighted([
-  [rr(.75,1.05),22],
-  [rr(1.05,1.55),46],
-  [rr(1.55,2.15),25],
-  [rr(2.15,2.65),7]
- ]);
+ // Skewed code holds: most are brief, some linger.
+ return Math.max(.28,Math.min(3.2,1.32*Math.exp(.45*timingNormal())));
 }
 function appendEvent(type=null){
  if(!type){
@@ -370,17 +384,59 @@ function appendEvent(type=null){
  return type;
 }
 function quietDuration(){
- return weighted([
-  [rr(.6,1.0),20],
-  [rr(1.0,1.6),40],
-  [rr(1.6,2.4),28],
-  [rr(2.4,3.4),12]
- ]);
+ // Unstable spells sometimes continue with another episode after a short,
+ // irregular pause. The number of continuations is itself random.
+ if(timingRandom()<GLITCH_TIMING.aftershockChance)return logTime(.35,2.8);
+ const choices=GLITCH_TIMING.quiet.map((q,i)=>[i,q[2]]);
+ const q=GLITCH_TIMING.quiet[tw(choices)];
+ return logTime(q[0],q[1]);
+}
+function initialDuration(){return logTime(.35,7.5);}
+
+function appendMicro(){
+ const count=timingRandom()<.18?2:1;
+ const glyphs=Array.from({length:18},()=>({profile:"still",dx:0,dy:0,slice:null,rgb:null,drop:false,duplicate:null}));
+ const chosen=shuffle(ALL).slice(0,count);
+ for(const i of chosen){
+   const sign=timingRandom()<.5?-1:1;
+   const g={profile:"mixed",dx:0,dy:0,slice:null,rgb:null,drop:false,duplicate:null};
+   const kind=tw([["shift",55],["slice",25],["colour",20]]);
+   if(kind==="shift"){
+     if(timingRandom()<.75)g.dx=sign*Math.round(tr(2,5));
+     else g.dy=sign*Math.round(tr(1,3));
+   }else if(kind==="slice"){
+     const l=letters[i];
+     const top=l.line===0?DB_TOP:PR_TOP+bottomShift;
+     const height=l.line===0?100:40.5;
+     g.slice={y:top+height*tr(.15,.73),h:height*tr(.12,.28),dx:sign*tr(6,15)};
+   }else g.rgb=[sign*tr(3,6),0];
+   glyphs[i]=g;
+ }
+ const state=holdState();
+ state.kind="glitch";
+ state.micro={frame:0,localFrame:0,glyphs,alpha:1,ghosts:[]};
+ timeline.push({s:state,duration:logTime(.065,.23),event:"micro"});
+ eventCount++;
+}
+
+function appendRapid(){
+ const order=shuffle(ALL);
+ const n=tw([[0,25],[ri(1,4),40],[ri(5,12),25],[16,10]]);
+ const mask=maskOf(order,n);
+ const state=effectFor(tr(.35,.95),mask);
+ timeline.push({s:state,duration:logTime(.07,.27),event:"rapid"});
+ if(timingRandom()<.4){
+   const second=effectFor(tr(.25,.7),maskOf(shuffle(ALL),ri(0,6)));
+   timeline.push({s:second,duration:logTime(.06,.16),event:"rapid"});
+ }
+ eventCount++;
 }
 // Curated letter-switching spellings. Letters remain in their original positions.
 // Add or remove words here. Each word must be an in-order subsequence of its line.
 // Line 0 is DATABASE; line 1 is PROJECTS.
 const WORD_GLITCHES=[
+ // After the fast one-time REJECTS, REJECTS recurs as a normal word swap.
+ {word:"REJECTS",line:1},
  // DATABASE: D A T A B A S E
  ...["DATA","BASE","ABASE","DATE","TABS","TAB","DABS","DAB",
      "ABS","ATE","DB","AS","AT","BE"].map(word=>({word,line:0})),
@@ -395,12 +451,11 @@ const WORD_GLITCHES=[
    ["D","P"],["BASE","PROJECT"],["DATA","JETS"]
  ].map(([top,bottom])=>({top,bottom}))
 ];
-// Gaps are measured from the end of one word sequence to the start of the next.
+// Words are chosen by the same scheduler as all other glitch events.
 // Every editable spelling in WORD_GLITCHES appears once in each shuffled cycle.
 const WORD_TIMING={
  minDuration:.40,maxDuration:.90,
- minGap:30,maxGap:60,
- firstMin:8,firstMax:14,
+ earlyBefore:10,
  previewMinGap:2.8,previewMaxGap:3.6
 };
 function wordMask(word,line){
@@ -425,14 +480,17 @@ for(const entry of WORD_GLITCHES){
  }else{
    if(entry.line!==0&&entry.line!==1)throw new Error("Word line must be 0 or 1");
    if(!entry.word)throw new Error("Word glitch cannot be empty");
-   entry.hidden=wordMask(entry.word,entry.line);
+   if(entry.word==="REJECTS"&&entry.line===1){
+     entry.hidden=wordMask("JECTS",1);
+     entry.recurringRejects=true;
+   }else entry.hidden=wordMask(entry.word,entry.line);
    entry.terms=[entry.word];
  }
 }
 {
  const seen=new Set();
  for(const e of WORD_GLITCHES){
-   const key=e.hidden.join(",");
+   const key=e.hidden.join(",")+(e.recurringRejects?":REJECTS":"");
    if(seen.has(key))throw new Error("Duplicate word glitch: "+e.word);
    seen.add(key);
  }
@@ -441,7 +499,7 @@ for(const entry of WORD_GLITCHES){
 let wordRandom=rngFrom(seed^0x85ebca6b);
 const wr=(a,b)=>a+(b-a)*wordRandom();
 const wp=a=>a[Math.floor(wordRandom()*a.length)];
-let specialEvents=[],nextSpecial=0;
+let specialEvents=[],lastWordEnd=0;
 let rejectsDisplayed=false;
 let wordBag=[],wordHistory=[];
 let rejectsAt=Infinity,rejectsScheduled=false;
@@ -554,10 +612,12 @@ function chooseTransitionMethods(){
 
 let captureTransitionSeed=1957;
 function makeSpecial(start,type,entry=null){
- const rejects=type==="rejects";
- if(rejects)entry={word:"JECTS",line:1,hidden:wordMask("JECTS",1)};
- const hold=rejects?wr(.30,.36):wr(WORD_TIMING.minDuration,WORD_TIMING.maxDuration);
- const speed=rejects?.72:wr(.94,1.06);
+ const intro=type==="rejects";
+ const recurring=!intro&&!!(entry&&entry.recurringRejects);
+ const rejects=intro||recurring;
+ if(intro)entry={word:"JECTS",line:1,hidden:wordMask("JECTS",1)};
+ const hold=intro?wr(.30,.36):wr(WORD_TIMING.minDuration,WORD_TIMING.maxDuration);
+ const speed=intro?.72:wr(.94,1.06);
  // Each phase gives the strength of the colour split and slice shifts at its ends.
  let phases=rejects?[
    ["onset",.24,0,.65],
@@ -595,7 +655,7 @@ function makeSpecial(start,type,entry=null){
  });
  const h=phases.find(p=>p.name==="hold");
  return {
-   type,word:rejects?"REJECTS":entry.word,start,end:at,
+   type:rejects?"rejects":type,recurring,word:rejects?"REJECTS":entry.word,start,end:at,
    flashStart:h.start,flashEnd:h.end,phases,
    affected:entry.hidden.slice(),
    noise:ALL.map(glyphNoise),prefixNoise:[glyphNoise(),glyphNoise()],
@@ -837,7 +897,7 @@ function drawMorphGlyph(c,l,m,isHalo){
 }
 
 function lineOfWord(e){return e.combo?-1:e.line;}
-function pickWord(avoidTerm=null){
+function pickWord(avoidTerm=null,allowRecurringRejects=true){
  if(!WORD_GLITCHES.length)return null;
  if(!wordBag.length){
    const remaining=wordShuffle(WORD_GLITCHES);
@@ -864,6 +924,14 @@ function pickWord(avoidTerm=null){
    const j=wordBag.findIndex(e=>!e.terms.includes(avoidTerm));
    if(j>0){[wordBag[0],wordBag[j]]=[wordBag[j],wordBag[0]];}
  }
+ if(wordBag[0].recurringRejects&&!allowRecurringRejects&&wordBag.length>1){
+   // Preserve the fast first occurrence: recurring REJECTS follows the intro.
+   const j=wordBag.findIndex((e,i)=>i>0&&!e.recurringRejects&&!(avoidTerm&&e.terms.includes(avoidTerm)));
+   if(j>0){
+     const [deferred]=wordBag.splice(0,1);
+     wordBag.splice(Math.min(wordBag.length,1+Math.floor(wordRandom()*Math.min(3,wordBag.length))),0,deferred);
+   }
+ }
  const e=wordBag.shift();
  wordHistory.push(e);
  if(wordHistory.length>3)wordHistory.shift();
@@ -876,8 +944,8 @@ function initSpecials(capture=false){
  previewTransitionIndex=0;
  rejectsScheduled=rejectsDisplayed;
  rejectsAt=Infinity;
+ lastWordEnd=0;
  specialPreview=params.get("wordpreview")==="1";
- nextSpecial=wr(WORD_TIMING.firstMin,WORD_TIMING.firstMax);
 
  if(specialPreview){
    const words=(params.get("words")||"TABS,PROS,REJECTS,BASE / ROTS,POETS,DATE / OCT").split(",").map(w=>w.trim().toUpperCase()).filter(Boolean);
@@ -897,8 +965,8 @@ function initSpecials(capture=false){
    }
    // After the selected recording, resume the slower live schedule.
    specialPreview=false;
-   nextSpecial=Math.max(t+wr(WORD_TIMING.minGap,WORD_TIMING.maxGap),45);
-   if(!rejectsScheduled)rejectsAt=nextSpecial+wr(30,60);
+   lastWordEnd=Math.max(45,t);
+   if(!rejectsScheduled)rejectsAt=Math.max(45,t)+logTime(20,90);
    return;
  }
 
@@ -908,8 +976,8 @@ function initSpecials(capture=false){
    const shifted=makeSpecial(Math.max(0,forcedReject-lead),"rejects");
    specialEvents.push(shifted);rejectsScheduled=true;
  }else if(!rejectsScheduled){
-   // REJECTS replaces one of the early word events, once per page load.
-   rejectsAt=wr(30,90);
+   // REJECTS replaces the first shared-timeline word event after this random point.
+   rejectsAt=logTime(18,85);
  }
 }
 
@@ -921,21 +989,22 @@ function ensureSpecials(until){
 
 function placeWordEvent(start){
  let e;
- const previous=specialEvents[specialEvents.length-1];
+ const previous=specialEvents.filter(x=>x.start<=start).sort((a,b)=>a.start-b.start).pop();
+ // REJECTS replaces one early word event, once per page load.
  const useReject=!rejectsScheduled&&start>=rejectsAt;
  if(useReject){
    e=makeSpecial(start,"rejects");rejectsScheduled=true;
  }else{
    let avoid=null;
    if(previous&&previous.type==="rejects")avoid="JECTS";
-   if(!rejectsScheduled&&start+WORD_TIMING.maxGap>=rejectsAt)avoid="JECTS";
-   const entry=pickWord(avoid);
+   else if(!rejectsScheduled&&start+60>=rejectsAt)avoid="JECTS";
+   const entry=pickWord(avoid,rejectsScheduled&&!(previous&&previous.type==="rejects"));
    if(!entry)return null;
    e=makeSpecial(start,"word",entry);
  }
  specialEvents.push(e);
  specialEvents.sort((a,b)=>a.start-b.start);
- nextSpecial=e.end+wr(WORD_TIMING.minGap,WORD_TIMING.maxGap);
+ lastWordEnd=Math.max(lastWordEnd,e.end);
  return e;
 }
 
@@ -946,69 +1015,264 @@ function durationFrom(index){
 function fixedConflict(a,b){
  return specialEvents.find(e=>a<e.end+.28&&b>e.start-.28);
 }
+
+function chooseEpisode(start){
+ const since=Math.max(0,start-lastWordEnd);
+ let wordFactor=1-Math.exp(-Math.pow(Math.max(0,since-5)/15,1.5));
+ if(lastWordEnd===0&&start<WORD_TIMING.earlyBefore)wordFactor*=.25;
+ // If REJECTS has waited unusually long, raise the chance that this event is a word.
+ if(!rejectsScheduled&&start>rejectsAt+30)wordFactor*=1+Math.min(3,(start-rejectsAt-30)/30);
+ if(!WORD_GLITCHES.length&&rejectsScheduled)wordFactor=0;
+ return tw(GLITCH_TIMING.episodes.map(([name,w])=>[name,name==="word"?w*wordFactor:w]));
+}
+
 function appendInterleaved(){
  const q=queuedUntil;
  const fixed=specialEvents.find(e=>q>=e.start-.55&&q<e.end+.28);
  if(fixed){
-   const wait=fixed.end+.28-q;
+   const wait=fixed.end+logTime(.15,1.2)-q;
    if(wait>0)appendHold(wait);
    return;
  }
 
- if(q>=nextSpecial){
-   // Find a live slot without overlapping a previously scheduled fixed event.
-   let start=q;
-   const probe=placeWordEvent(start);
-   if(!probe){nextSpecial=Infinity;return;}
-   let conflict=specialEvents.find(e=>e!==probe&&start<e.end+WORD_TIMING.minGap&&probe.end>e.start-WORD_TIMING.minGap);
-   if(conflict){
-     const target=conflict.end+wr(WORD_TIMING.minGap,WORD_TIMING.maxGap);
-     // Do not consume a second word: move this event and update its absolute times.
-     const delta=target-probe.start;
-     probe.start+=delta;probe.end+=delta;probe.flashStart+=delta;probe.flashEnd+=delta;
-     for(const p of probe.phases){p.start+=delta;p.end+=delta;}
-     nextSpecial=probe.end+wr(WORD_TIMING.minGap,WORD_TIMING.maxGap);
-     specialEvents.sort((a,b)=>a.start-b.start);
-     return;
+ const kind=chooseEpisode(q);
+ // Build the episode, leaving a placeholder for a word until its position is known.
+ const episode=[];
+ let hasWord=false;
+ function collect(fn){
+   const mark=timeline.length;fn();
+   episode.push(...timeline.splice(mark));
+ }
+ function normal(){collect(()=>appendEvent());}
+
+ if(kind==="cluster"){
+   const n=tw(GLITCH_TIMING.clusterSizes);
+   const rapid=timingRandom()<GLITCH_TIMING.rapidClusterChance;
+   const anchor=ri(0,n-1);
+   for(let k=0;k<n;k++){
+     if(k>0)episode.push({s:holdState(),duration:rapid?logTime(.05,.2):logTime(.08,.85)});
+     if(rapid)collect(appendRapid);
+     else if(k===anchor)normal();
+     else {
+       const member=tw([["normal",80],["rapid",13],["micro",7]]);
+       if(member==="normal")normal();
+       else collect(member==="rapid"?appendRapid:appendMicro);
+     }
    }
-   appendHold(probe.end+.28-q);
-   return;
+ }else if(kind==="single")collect(()=>appendEvent());
+ else if(kind==="micro")collect(appendMicro);
+ else{
+   // A word may stand alone or be accompanied by glitches in the same burst.
+   const before=timingRandom()<.25;
+   const after=timingRandom()<.22;
+   if(before){collect(appendRapid);episode.push({s:holdState(),duration:logTime(.1,.7)});}
+   episode.push({word:true,duration:0});hasWord=true;
+   if(after){episode.push({s:holdState(),duration:logTime(.1,.7)});collect(appendRapid);}
  }
 
- const mark=timeline.length;
- appendEvent();
- const length=durationFrom(mark);
+ // Create the word provisionally so its exact duration is known.
+ let wordEvent=null;
+ if(hasWord){
+   const at=episode.findIndex(e=>e.word);
+   const lead=episode.slice(0,at).reduce((a,e)=>a+e.duration,0);
+   wordEvent=placeWordEvent(q+lead);
+   if(wordEvent)episode[at].duration=wordEvent.end-wordEvent.start;
+   else episode.splice(at,1);
+ }
+ const length=episode.reduce((a,e)=>a+e.duration,0);
+ const othersConflict=(a,b)=>specialEvents.find(e=>e!==wordEvent&&a<e.end+.28&&b>e.start-.28);
 
- // Preview and explicitly timed REJECTS events already have fixed positions.
- let conflict=fixedConflict(q,q+length);
+ let start=q;
+ let conflict=othersConflict(start,start+length);
  if(conflict){
-   const generated=timeline.splice(mark);
-   let target=conflict.end+.28;
-   while((conflict=fixedConflict(target,target+length)))target=conflict.end+.28;
+   // Only fixed test events or events retained after a manual glitch can conflict.
+   // Show that event, then continue with this episode afterwards.
+   let target=conflict.end+logTime(.2,1.3);
+   while((conflict=othersConflict(target,target+length)))target=conflict.end+logTime(.2,1.3);
    appendHold(target-q);
-   timeline.push(...generated);
-   if(target+length>nextSpecial-.25)appendHold(.28);
-   else appendHold(quietDuration());
-   return;
+   start=target;
+   if(wordEvent){
+     const delta=target-q;
+     wordEvent.start+=delta;wordEvent.end+=delta;
+     wordEvent.flashStart+=delta;wordEvent.flashEnd+=delta;
+     for(const phase of wordEvent.phases){phase.start+=delta;phase.end+=delta;}
+     specialEvents.sort((a,b)=>a.start-b.start);
+     lastWordEnd=wordEvent.end;
+   }
  }
-
- if(q+length>nextSpecial-.25){
-   // Finish the current normal glitch before beginning the word sequence.
-   appendHold(.28);
-   return;
+ for(const e of episode){
+   if(e.word)appendHold(e.duration);
+   else timeline.push(e);
  }
 
  let quiet=quietDuration();
- const nextFixed=specialEvents.find(e=>e.start>=q+length);
- if(q+length+quiet>nextSpecial)quiet=Math.max(.25,nextSpecial-(q+length));
- if(nextFixed&&q+length+quiet>nextFixed.start-.55)quiet=Math.max(.25,nextFixed.start-.28-(q+length));
- appendHold(quiet);
+ const end=start+length;
+ // Fixed test events interrupt a quiet stretch; rejoin after showing them.
+ const nextFixed=specialEvents.find(e=>e!==wordEvent&&e.start>=end&&e.start<end+quiet);
+ if(nextFixed)quiet=nextFixed.end+logTime(.15,1.0)-end;
+ appendHold(Math.max(.01,quiet));
 }
+
+// Independent, sparse glitches overlaid on quiet stretches. This random stream
+// never changes the main episode scheduler and never produces word swaps.
+const QUIET_GLITCHES={
+ minimumQuiet:5,
+ longQuiet:8,
+ perTenSeconds:2.4,
+ mediumPerTenSeconds:.8,
+ types:[["twitch",31],["flicker",23],["jitter",36],["code",10]]
+};
+let quietRandom=rngFrom((seed^0x6a09e667)>>>0);
+let previousQuietType=null,previousQuietLetter=-1;
+const qr=(a=0,b=1)=>a+(b-a)*quietRandom();
+function quietLetters(count){
+ const order=ALL.slice();
+ for(let i=order.length-1;i>0;i--){
+   const j=Math.floor(quietRandom()*(i+1));
+   [order[i],order[j]]=[order[j],order[i]];
+ }
+ if(order[0]===previousQuietLetter){
+   const j=1+Math.floor(quietRandom()*(order.length-1));
+   [order[0],order[j]]=[order[j],order[0]];
+ }
+ return order.slice(0,count);
+}
+function makeQuietGlitch(){
+ const type=weighted(QUIET_GLITCHES.types.filter(([name])=>name!==previousQuietType),quietRandom);
+ const intensity=qr(.25,1);
+ const sign=()=>quietRandom()<.5?-1:1;
+ const phases=[];
+ const count=type==="code"?1+Math.floor(qr(0,1+3*intensity)):
+   type==="jitter"&&intensity>.72?(quietRandom()<.3?3:2):1;
+ const chosen=quietLetters(Math.min(4,count));
+ previousQuietType=type;previousQuietLetter=chosen[0];
+ function add(duration,draw){
+   const s=holdState();
+   s.kind="glitch";
+   s.quiet=type;
+   s.intensity=intensity;
+   const glyphs=Array.from({length:18},()=>({profile:"still",dx:0,dy:0,slice:null,rgb:null,drop:false,duplicate:null}));
+   draw(s,glyphs);
+   s.micro={frame:0,localFrame:0,glyphs,alpha:1,ghosts:[]};
+   phases.push({s,duration});
+ }
+ const glyph=(g,patch)=>{patch.profile="mixed";Object.assign(g,patch);};
+ const frameTime=d=>Math.round(d*30)/30;
+ if(type==="twitch"){
+   const i=chosen[0];
+   add(frameTime(qr(.12,.18)+.06*intensity),(s,g)=>{
+     const l=letters[i],kind=weighted([["shift",50],["slice",25],["colour",25]],quietRandom);
+     if(kind==="shift"){
+       if(quietRandom()<.75)glyph(g[i],{dx:sign()*Math.max(4,Math.round(4+6*intensity))});
+       else glyph(g[i],{dy:sign()*Math.max(3,Math.round(3+5*intensity))});
+     }else if(kind==="slice"){
+       const top=l.line===0?DB_TOP:PR_TOP+bottomShift;
+       const height=l.line===0?100:40.5;
+       glyph(g[i],{slice:{y:top+height*qr(.15,.73),h:height*qr(.14,.28),dx:sign()*(5+13*intensity)}});
+     }else glyph(g[i],{rgb:[sign()*(2+5*intensity),0]});
+   });
+ }else if(type==="flicker"){
+   // Only one letter disappears, so a flicker cannot create a word swap.
+   const i=chosen[0];
+   const off=(s,g)=>{s.hidden=NONE().map((_,k)=>k===i);};
+   const back=(s,g)=>{
+     if(intensity>.45)glyph(g[i],{rgb:[sign()*(2+4*intensity),0]});
+   };
+   add(frameTime(qr(.067,.10)),off);
+   if(intensity>.4){
+     add(frameTime(qr(.067,.10)),(s,g)=>back(s,g));
+     add(frameTime(qr(.067,.10)),off);
+   }else{
+     // A gentler flicker leaves a faint copy instead of removing the letter fully.
+     phases[0].s.hidden=null;
+     phases[0].s.micro.ghosts.push({i,asCode:false,alpha:qr(.15,.35)});
+     add(frameTime(qr(.067,.10)),off);
+   }
+ }else if(type==="jitter"){
+   const steps=2+Math.floor(qr(0,2+2*intensity));
+   for(let k=0;k<steps;k++){
+     add(frameTime(qr(.067,.11)),(s,g)=>{
+       for(const i of chosen){
+         const amount=Math.max(3,Math.round((3+5*intensity)*qr(.65,1)));
+         const d=k%2===0?1:-1;
+         const axis=quietRandom();
+         const patch={dx:axis<.7?d*amount*sign():0,dy:axis>=.4?sign()*Math.max(1,Math.round(amount*.5)):0};
+         if(!patch.dx&&k%2===0)patch.dx=3;
+         if(k===0){
+           const l=letters[i];
+           const top=l.line===0?DB_TOP:PR_TOP+bottomShift;
+           const height=l.line===0?100:40.5;
+           patch.slice={y:top+height*.4,h:height*.2,dx:patch.dx<0?-8-6*intensity:8+6*intensity};
+         }
+         if(intensity>.55&&quietRandom()<.35)patch.rgb=[sign()*(2+4*intensity),0];
+         glyph(g[i],patch);
+       }
+     });
+   }
+ }else{
+   const duration=frameTime(qr(.13,.30));
+   const first=duration>.23&&quietRandom()<.65?frameTime(duration*.4):0;
+   const code=(s,g)=>{
+     for(const i of chosen)s.code[i]=true;
+     if(intensity>.55)glyph(g[chosen[0]],{rgb:[sign()*(2+3*intensity),0]});
+   };
+   if(first>0){
+     add(first,(s)=>{
+       for(const i of chosen)s.splits.push({i,at:qr(.3,.7),flip:quietRandom()<.5});
+     });
+     add(duration-first,code);
+   }else add(duration,code);
+ }
+ let at=0;
+ for(const p of phases){p.from=at;at+=p.duration;p.to=at;}
+ return {type,letter:chosen[0],letters:chosen,intensity,phases,duration:at};
+}
+
+function scheduleQuietGlitches(entry){
+ if(entry.s.kind!=="hold"||entry.duration<=QUIET_GLITCHES.minimumQuiet)return;
+ const conflict=(a,b)=>specialEvents.some(e=>a<e.end+.35&&b>e.start-.35);
+ if(specialEvents.some(e=>entry.start<e.end-1e-6&&entry.end>e.start+1e-6))return;
+ const long=entry.duration>QUIET_GLITCHES.longQuiet;
+ const rate=(long?QUIET_GLITCHES.perTenSeconds:QUIET_GLITCHES.mediumPerTenSeconds)/10*
+   qr(.85,1.15);
+ const lower=entry.start+qr(.55,1.05);
+ const upper=entry.end-qr(.55,1.05);
+ const starts=[];
+ // Poisson arrivals with a varying rate; discard arrivals too close to another.
+ let cursor=entry.start;
+ while(true){
+   cursor+=-Math.log(1-quietRandom())/rate;
+   if(cursor>=upper-.65)break;
+   if(cursor<lower)continue;
+   if(starts.length&&cursor-starts[starts.length-1]<1.1)continue;
+   starts.push(cursor);
+ }
+ // Every long quiet stretch gets at least one small glitch.
+ if(long&&!starts.length)starts.push(qr(lower,upper-.65));
+ // Occasionally break up an unusually long absence, at a random point.
+ if(long){
+   for(let k=0;k<=starts.length;k++){
+     const a=k===0?entry.start:starts[k-1];
+     const b=k===starts.length?entry.end:starts[k];
+     if(b-a>qr(11,15)){
+       starts.splice(k,0,a+(b-a)*qr(.28,.72));
+     }
+   }
+ }
+ entry.quiet=[];
+ for(const start of starts){
+   if(conflict(start,start+.7))continue;
+   const q=makeQuietGlitch();
+   q.start=start;q.end=start+q.duration;
+   if(q.end<=entry.end-.3)entry.quiet.push(q);
+ }
+}
+
 function ensureTimeline(until=clock+1){
  let guard=0;
  while(guard++<10000){
    for(const t of timeline){
-     if(t.end===undefined){t.start=queuedUntil;queuedUntil+=t.duration;t.end=queuedUntil;}
+     if(t.end===undefined){t.start=queuedUntil;queuedUntil+=t.duration;t.end=queuedUntil;scheduleQuietGlitches(t);}
    }
    if(timeline.length&&timeline[timeline.length-1].end>=until)break;
    appendInterleaved();
@@ -1183,7 +1447,21 @@ function stateAt(t){
  ensureSpecials(t);
  const entry=timeline.find(e=>t>=e.start&&t<e.end);
  if(!entry)return quietState;
- if(entry.s.kind==="hold"){normalJitterEvent=null;return entry.s;}
+ if(entry.s.micro)return {...entry.s,jitter:entry.s.micro};
+ if(entry.s.kind==="hold"){
+   normalJitterEvent=null;
+   if(entry.quiet&&(mode==="capture"||!motion.matches)){
+     for(const q of entry.quiet){
+       if(t>=q.start&&t<q.end){
+         if(specialEvents.some(e=>t>=e.start-.35&&t<e.end+.35))break;
+         const local=t-q.start;
+         const phase=q.phases.find(p=>local>=p.from&&local<p.to)||q.phases[q.phases.length-1];
+         return {...phase.s,jitter:phase.s.micro};
+       }
+     }
+   }
+   return entry.s;
+ }
  if(!normalJitterEvent||t<normalJitterEvent.start||entry.start>normalJitterEvent.lastEnd+1e-6){
    let idx=timeline.indexOf(entry);
    while(idx>0&&timeline[idx-1].s.kind!=="hold")idx--;
@@ -1643,10 +1921,15 @@ document.getElementById("glitch").addEventListener("click",()=>{
  const mark=timeline.length;
  appendEvent(weighted([["full",4],["partial",3],["stutter",2],["line",1]]));
  const length=durationFrom(mark);
- if(fixedConflict(clock,clock+length)||clock+length>nextSpecial-.25){
+ if(fixedConflict(clock,clock+length)){
    timeline.splice(mark);
    appendInterleaved();
- }else appendHold(Math.min(quietDuration(),Math.max(.25,nextSpecial-clock-length)));
+ }else{
+   let quiet=quietDuration();
+   const nextFixed=specialEvents.find(e=>e.start>=clock+length&&e.start<clock+length+quiet);
+   if(nextFixed)quiet=nextFixed.end+logTime(.15,1.0)-clock-length;
+   appendHold(quiet);
+ }
  ensureTimeline();
  setPaused(false);
 });
@@ -1674,14 +1957,19 @@ if(window.IntersectionObserver){
 
 resize();
 applyTheme();
-const initialHold=rr(.65,1.15);
+const initialHold=initialDuration();
 initBackground();
 initSpecials(false);
 appendHold(initialHold);
 ensureTimeline();
 if(motion.matches)setPaused(true);
 paint(stateAt(time));
-motion.addEventListener?.("change",e=>{if(e.matches)setPaused(true);});
+motion.addEventListener?.("change",e=>{
+ if(e.matches){
+   setPaused(true);
+   if(mode==="live"&&current.quiet)paint(holdState());
+ }
+});
 window.addEventListener("resize",()=>{resize(mode==="capture");paint(current);});
 requestAnimationFrame(frame);
 
@@ -1703,7 +1991,10 @@ window.logoDemo={
    resize(true);time=0;clock=0;
    initBackground();
    timeline=[];queuedUntil=0;eventCount=0;recentEvents=[];
-   appendHold(rr(.65,1.15));
+   timingRandom=rngFrom((captureSeed^0x27d4eb2f)>>>0);
+   quietRandom=rngFrom((captureSeed^0x6a09e667)>>>0);
+   previousQuietType=null;previousQuietLetter=-1;
+   appendHold(initialDuration());
    initSpecials(true);
    ensureSpecials(duration+4);
    // The foreground timeline is generated incrementally, but foreground and
@@ -1723,8 +2014,9 @@ window.logoDemo={
  },
  setTheme(t,clear=false){applyTheme(t,clear);paint(current);},
  getWordGlitches(){return WORD_GLITCHES.map(e=>({word:e.word,top:e.top||null,bottom:e.bottom||null,line:e.combo?null:e.line,hidden:e.hidden.slice()}));},
- getSpecials(){return specialEvents.map(e=>({type:e.type,word:e.word,entry:e.entry,exit:e.exit,start:e.start,end:e.end,flashStart:e.flashStart,flashEnd:e.flashEnd,phases:e.phases.map(p=>({...p}))}));},
- getTimeline(){return timeline.map(e=>({start:e.start,end:e.end,kind:e.s.kind,event:e.event||null}));},
+ getSpecials(){return specialEvents.map(e=>({type:e.type,recurring:!!e.recurring,word:e.word,entry:e.entry,exit:e.exit,start:e.start,end:e.end,flashStart:e.flashStart,flashEnd:e.flashEnd,phases:e.phases.map(p=>({...p}))}));},
+ getTimeline(){return timeline.map(e=>({start:e.start,end:e.end,kind:e.s.kind,event:e.event||null,
+     quiet:(e.quiet||[]).map(q=>({type:"quiet",effect:q.type,start:q.start,end:q.end,intensity:q.intensity,letters:q.letters.slice()}))}));},
  getBackground(){return field;},
  getTime(){return time;},
  inspect(){
