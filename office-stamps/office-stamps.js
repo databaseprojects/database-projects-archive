@@ -339,6 +339,8 @@
     var bw = iw * Math.cos(rad) + ih * Math.sin(rad);
     var bh = iw * Math.sin(rad) + ih * Math.cos(rad);
     var zoom = phone ? 1.8 : 1.7;
+    // Include the lifted stamp's white sheet when keeping it inside the viewport.
+    bw = Math.max(bw, el.offsetWidth + 4);
     zoom = Math.min(zoom, (vw - 24) / Math.max(1, bw));
     zoom = Math.min(zoom, (vh * (phone ? 0.46 : 0.58)) / Math.max(1, bh));
     zoom = Math.max(1, zoom);
@@ -806,7 +808,7 @@
   });
   setInk(currentInk(), false);
 
-  fetch('data/stamps.json?v=20261230g').then(function (r) { return r.json(); }).then(function (data) {
+  fetch('data/stamps.json?v=20261230h').then(function (r) { return r.json(); }).then(function (data) {
     stamps = data;
     fill(cat, Array.from(new Set(data.map(function (s) { return s.category; }))).sort());
     fill(shape, Array.from(new Set(data.map(function (s) { return s.shape; }))).sort());
