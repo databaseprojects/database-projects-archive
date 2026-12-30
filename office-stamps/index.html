@@ -9,7 +9,7 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../css/site.css?v=20261011a">
 <link rel="stylesheet" href="../css/found.css?v=20261230e">
-<link rel="stylesheet" href="office-stamps.css?v=20261230f">
+<link rel="stylesheet" href="office-stamps.css?v=20261230g">
 <script>
     try {
       var ink = localStorage.getItem('office-stamps-ink');
@@ -50,6 +50,12 @@
         <output id="os-count" class="os-count" aria-live="polite"></output>
       </div>
     </form>
+    <div class="os-table-row">
+      <span class="fp-zoom">
+        <input id="os-size" class="fp-zslider" type="range" min="50" max="150" step="any" value="100" aria-label="Size" title="Size">
+        <button type="button" id="os-shuffle" class="fp-shuffle" aria-label="Shuffle order" title="Shuffle order"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg></button>
+      </span>
+    </div>
 
     <div id="os-grid" class="os-grid" aria-live="polite"></div>
     <p id="os-none" class="os-none" hidden>NO IMPRESSION MATCHES. THE RECORD IS NOT ABSENT. IT IS NOT HERE.</p>
@@ -60,6 +66,6 @@
       <p class="os-foot-r">RETAINED BY UNIT 2 · OFFICE STAMPS · <span id="os-total"></span> IMPRESSIONS</p>
     </footer>
   </main>
-  <script src="office-stamps.js?v=20261230f" defer></script>
+  <script src="office-stamps.js?v=20261230g" defer></script>
 </body>
 </html>
