@@ -1,0 +1,14 @@
+/* v7 glitch logo band, shared placement on the home page. */
+.logo-band{position:relative;background:#fff;border-bottom:1px solid #111;max-width:1040px;margin:0 auto}
+.logo-crop{position:relative;width:min(760px,100%);margin:0 auto;aspect-ratio:1280/600;overflow:hidden}
+.logo-crop iframe{position:absolute;left:0;width:100%;border:0;height:calc(100% * 720 / 600);top:calc(-100% * 62 / 600);pointer-events:none}
+
+.job-programme{margin-top:10px}
+.job-continue{margin-top:2px}
+.job-log{position:relative;display:grid;margin:2px 0 8px}
+.job-log-sizer,.job-log-line{grid-area:1/1}
+.job-log-sizer{visibility:hidden}
+.job-log-line{align-self:start}
+.job-survey{padding:5px 0 5px 2.4em;border-bottom:1px dotted rgba(0,0,0,.35);font-size:var(--fs)}
+.job-history{margin-top:2px}
+.job-file-link{color:#000;text-decoration:underline;text-underline-offset:3px}

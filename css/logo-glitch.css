@@ -1,0 +1,50 @@
+@font-face{font-family:"Fjalla One";font-style:normal;font-weight:400;src:url("../fonts/FjallaOne.woff2") format("woff2");}@font-face{font-family:"Libre Franklin";font-style:normal;font-weight:600;src:url("../fonts/LibreFranklin.woff2") format("woff2");}
+*{box-sizing:border-box}
+:root,:root[data-theme="dark"]{
+ color-scheme:dark;
+ --dp-background:#000000;
+ --dp-ink:#ffffff;
+ --dp-code-guide:#292929;
+ --dp-slot-1:#3d3d3d;
+ --dp-slot-2:#454545;
+ --dp-slot-3:#4c4c4c;
+ --dp-slot-word:#565656;
+ --dp-slot-empty:#191919;
+ --dp-card-border:#202020;
+ --dp-glitch-1:#ff0000;
+ --dp-glitch-2:#00ff00;
+ --dp-glitch-3:#0000ff;
+ --dp-control:#bbbbbb;
+ --dp-control-border:#444444;
+}
+:root[data-theme="light"]{
+ color-scheme:light;
+ --dp-background:#ffffff;
+ --dp-ink:#000000;
+ --dp-code-guide:#d6d6d6;
+ --dp-slot-1:#d6d6d6;
+ --dp-slot-2:#cfcfcf;
+ --dp-slot-3:#c9c9c9;
+ --dp-slot-word:#bdbdbd;
+ --dp-slot-empty:#eeeeee;
+ --dp-card-border:#e5e5e5;
+ --dp-glitch-1:#00c5e8;
+ --dp-glitch-2:#ffffff;
+ --dp-glitch-3:#f0188c;
+ --dp-control:#444444;
+ --dp-control-border:#bbbbbb;
+}
+html,body{margin:0;width:100%;height:100%;background:var(--dp-background);color:var(--dp-ink);overflow:hidden}
+:root[data-transparent="true"],:root[data-transparent="true"] body,:root[data-transparent="true"] main{background:transparent}
+body{font-family:"Libre Franklin",sans-serif}
+main{position:fixed;inset:0;display:grid;place-items:center;background:var(--dp-background);}
+#stage{display:block;width:100%;height:100%;object-fit:contain}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+nav{display:none!important;position:fixed;bottom:16px;right:18px;display:flex;gap:8px;opacity:0;transition:opacity .15s}
+body:hover nav,body:focus-within nav,body.paused nav{opacity:1}
+button{font:600 12px/1 "Libre Franklin",sans-serif;letter-spacing:.04em;color:var(--dp-control);background:var(--dp-background);border:1px solid var(--dp-control-border);padding:9px 12px;cursor:pointer}
+button:hover,button:focus-visible{color:var(--dp-ink);border-color:var(--dp-ink);outline:none}
+#brand-font{font-family:"Fjalla One",sans-serif}
+@media(hover:none){nav{opacity:1}}
+body.capture nav{display:none}
+@media(max-width:640px){nav{left:8px;right:8px;bottom:8px;flex-wrap:wrap;justify-content:center;gap:4px}button{padding:7px 8px;font-size:11px}}
