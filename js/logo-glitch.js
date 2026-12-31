@@ -438,19 +438,24 @@ const WORD_GLITCHES=[
  // After the fast one-time REJECTS, REJECTS recurs as a normal word swap.
  {word:"REJECTS",line:1},
  // DATABASE: D A T A B A S E
- ...["DATA","BASE","ABASE","DATE","TABS","TAB","DABS","DAB",
+ ...["DATA","BASE","ABASE","TABS","TAB","DABS","DAB",
      "ABS","ATE","DB","AS","AT","BE"].map(word=>({word,line:0})),
  // PROJECTS: P R O J E C T S
  ...["PROS","PRO","PROJECT","ROTS","ROT","POTS","POT","POET","POETS",
-     "PETS","PET","JETS","JET","PRE","REC","RECS","RECT","OCT","ROC",
+     "PETS","PET","JETS","JET","PRE","REC","RECS","RECT","ROC",
      "ROE","PECTS","OJECTS","JECTS","ROJECTS"].map(word=>({word,line:1})),
  // Occasional two-line combinations: top comes from DATABASE, bottom from PROJECTS.
  ...[
-   ["DATA","PROS"],["BASE","ROTS"],["DATE","PROJECT"],
-   ["DATA","ROTS"],["TABS","REC"],["DATE","OCT"],["BE","PRO"],
+   ["DATA","PROS"],["BASE","ROTS"],
+   ["DATA","ROTS"],["TABS","REC"],["BE","PRO"],
    ["D","P"],["BASE","PROJECT"],["DATA","JETS"]
  ].map(([top,bottom])=>({top,bottom}))
 ];
+WORD_GLITCHES.push({
+ word:"19██",line:0,combo:true,top:"19██",bottom:"19██",
+ terms:["19██"],hidden:Array(16).fill(true),redactedDate:true
+});
+
 // Words are chosen by the same scheduler as all other glitch events.
 // Every editable spelling in WORD_GLITCHES appears once in each shuffled cycle.
 const WORD_TIMING={
@@ -471,6 +476,7 @@ function wordMask(word,line){
  return hidden;
 }
 for(const entry of WORD_GLITCHES){
+ if(entry.redactedDate)continue;
  if(entry.top!==undefined||entry.bottom!==undefined){
    if(!entry.top||!entry.bottom)throw new Error("A combination needs both top and bottom words");
    const top=wordMask(entry.top,0),bottom=wordMask(entry.bottom,1);
@@ -656,7 +662,7 @@ function makeSpecial(start,type,entry=null){
  const h=phases.find(p=>p.name==="hold");
  return {
    type:rejects?"rejects":type,recurring,word:rejects?"REJECTS":entry.word,start,end:at,
-   flashStart:h.start,flashEnd:h.end,phases,
+   flashStart:h.start,flashEnd:h.end,phases,redactedDate:!!entry.redactedDate,
    affected:entry.hidden.slice(),
    noise:ALL.map(glyphNoise),prefixNoise:[glyphNoise(),glyphNoise()],
    visualSeed:Math.floor(wordRandom()*4294967296),
@@ -749,7 +755,7 @@ function originalTransitionState(e,t){
  return resolveSlices(st);
 }
 
-function transitionState(e,t){
+function unredactedTransitionState(e,t){
  const st=originalTransitionState(e,t);
  const rejects=e.type==="rejects";
  const exiting=t>=e.flashEnd;
@@ -807,6 +813,41 @@ function transitionState(e,t){
      st.morph[i].hiddenByAlternate=true;
    }
  }
+ return st;
+}
+
+function transitionState(e,t){
+ if(!e.redactedDate)return unredactedTransitionState(e,t);
+ const phase=e.phases.find(p=>t>=p.start&&t<p.end)||e.phases[e.phases.length-1];
+ const p=clamp((t-phase.start)/(phase.end-phase.start));
+ const st=holdState();
+ st.kind="word";st.word="19██";st.phase=phase.name;
+ st.entry=e.entry;st.exit=e.exit;
+ st.direction=t>=e.flashEnd?"exit":"entry";
+ st.hidden=Array(16).fill(false);
+ st.redactedDate=true;
+ if(phase.name==="onset"||phase.name==="encode"){
+   st.dateBase=1-(phase.name==="onset"?p*.25:.25+p*.75);
+   st.dateAlpha=phase.name==="onset"?p*.25:.25+p*.75;
+   st.dateCode=true;
+ }else if(phase.name==="code"){
+   st.dateBase=0;st.dateAlpha=1;st.dateCode=true;
+ }else if(phase.name==="dissolve"){
+   st.dateBase=0;st.dateAlpha=1;st.dateCode=p<.5;
+   if(p<.15||p>.85){st.dateShift=Math.round((p-.5)*12);}
+ }else if(phase.name==="settle"||phase.name==="hold"){
+   st.dateBase=0;st.dateAlpha=1;st.dateCode=false;
+ }else if(phase.name==="emerge"){
+   st.dateBase=0;st.dateAlpha=1;st.dateCode=p>.5;
+ }else if(phase.name==="code-return"){
+   st.dateBase=0;st.dateAlpha=1;st.dateCode=true;
+ }else{
+   st.dateBase=phase.name==="decode"?p:1;
+   st.dateAlpha=phase.name==="decode"?1-p:0;
+   st.dateCode=true;
+ }
+ st.morph={};
+ for(const i of ALL)st.morph[i]={convert:0,visible:0,meta:e.noise[i],alternate:true,hiddenByAlternate:true};
  return st;
 }
 
@@ -948,7 +989,7 @@ function initSpecials(capture=false){
  specialPreview=params.get("wordpreview")==="1";
 
  if(specialPreview){
-   const words=(params.get("words")||"TABS,PROS,REJECTS,BASE / ROTS,POETS,DATE / OCT").split(",").map(w=>w.trim().toUpperCase()).filter(Boolean);
+   const words=(params.get("words")||"TABS,PROS,REJECTS,BASE / ROTS,POETS,19██").split(",").map(w=>w.trim().toUpperCase()).filter(Boolean);
    let t=1.4;
    for(const word of words){
      let e;
@@ -1639,7 +1680,71 @@ layer.x.save();
  layer.x.restore();
 }
 
+function drawRedactedDate(layer,s,isHalo){
+ const c=layer.x;
+ c.save();
+ c.setTransform(R,0,0,R,0,0);c.translate(LX,LY);c.scale(scale,scale);
+ const ink="#0b0b0b";
+ if(s.dateBase>0){
+   c.globalAlpha=s.dateBase;
+   for(const l of letters){
+     if(isHalo){
+       c.strokeStyle="#fff";c.lineWidth=8;c.stroke(l.path);
+       c.fillStyle="#fff";
+     }else c.fillStyle=C.ink;
+     c.fill(l.path);
+   }
+ }
+ c.globalAlpha=s.dateAlpha;
+ const colour=isHalo?"#fff":(theme==="dark"?C.ink:"#0b0b0b");
+ c.fillStyle=colour;
+ const top=DB_TOP+10, bottom=PR_BOTTOM+bottomShift-8;
+ const height=bottom-top;
+ const cell=112,gap=12;
+ const total=cell*4+gap*3;
+ const left=(LW-total)/2+(s.dateShift||0);
+ for(let i=0;i<4;i++){
+   const x=left+i*(cell+gap);
+   if(i>=2){
+     c.beginPath();
+     c.moveTo(x,top+height*.19);
+     c.lineTo(x+cell,top+height*.17);
+     c.lineTo(x+cell-1,top+height*.82);
+     c.lineTo(x+cell*.48,top+height*.84);
+     c.lineTo(x+1,top+height*.81);
+     c.closePath();c.fill();
+   }else if(s.dateCode){
+     const punched=new Set(hollerith("19"[i]));
+     for(let r=0;r<12;r++){
+       const y=top+height*.1+r*(height*.8/12);
+       if(punched.has(r))c.fillRect(x+cell*.25,y,cell*.5,height*.8/12*.68);
+       else{
+         c.save();c.globalAlpha=s.dateAlpha*.22;
+         c.fillRect(x+cell*.44,y+height*.012,cell*.12,height*.018);
+         c.restore();
+       }
+     }
+   }else{
+     c.font='140px "Fjalla One", Impact, sans-serif';
+     c.textAlign="center";c.textBaseline="alphabetic";
+     c.save();
+     c.translate(x+cell/2,top+height*.88);
+     const metrics=c.measureText("19"[i]);
+     const gh=metrics.actualBoundingBoxAscent||100;
+     c.scale(1,(height*.78)/gh);
+     c.fillText("19"[i],0,0);
+     c.restore();
+   }
+ }
+ c.restore();
+}
+
 function drawGlyphs(layer,s,isHalo=false){
+ if(s.redactedDate){
+   resetLayer(layer);
+   drawRedactedDate(layer,s,isHalo);
+   return;
+ }
  const j=s.jitter;
  if(!j){drawOriginalGlyphs(layer,s,isHalo);return;}
 
