@@ -7,7 +7,6 @@
   --h3: 12px;
   --h4: 11px;
   --small: 11px;
-  --counter: 12px;
 }
 
 html, body {
@@ -50,28 +49,6 @@ body.memo-home {
   pointer-events: none;
   mix-blend-mode: multiply;
   z-index: 6;
-}
-
-.margin-note {
-  position: absolute;
-  transform: rotate(180deg);
-  z-index: 3;
-  white-space: nowrap;
-}
-
-.note-file {
-  left: 14px;
-  top: 210px;
-  color: #1d2a6b;
-  font-size: 16px;
-  letter-spacing: 0.04em;
-}
-
-.note-check {
-  left: 40px;
-  top: 520px;
-  color: #7a1d1d;
-  font-size: 15px;
 }
 
 .content {
@@ -128,25 +105,6 @@ body.memo-home {
   font-size: var(--fs);
 }
 
-.hand-blue { color: #1d2a6b; }
-
-.ink {
-  display: inline-block;
-  overflow: visible;
-  flex: 0 0 auto;
-}
-
-.margin-note {
-  writing-mode: horizontal-tb;
-}
-
-.margin-note .ink {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%) rotate(90deg);
-}
-
 .routing-lines > div {
   display: flex;
   align-items: center;
@@ -200,16 +158,6 @@ body.memo-home {
   gap: 2px;
   height: 80px;
 }
-
-.bracket-svg {
-  display: block;
-  width: 14px;
-  height: 80px;
-  color: #1d2a6b;
-}
-
-.bracket-svg.only-wide { display: block; }
-.bracket-svg.only-narrow { display: none; }
 
 .bracket-label {
   color: #1d2a6b;
@@ -297,43 +245,6 @@ body.memo-home {
 .hid-bar .redaction {
   width: 100% !important;
   height: 100% !important;
-}
-
-.counter-box {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 10px;
-  align-items: baseline;
-  border: 1px solid rgba(0, 0, 0, 0.6);
-  padding: 6px 8px;
-  margin-bottom: 14px;
-}
-
-.counter {
-  font-family: 'Courier New', Courier, 'Nimbus Mono PS', monospace;
-  font-size: 12px;
-}
-
-.counter-val {
-  margin-right: 8px;
-  position: relative;
-  display: inline-block;
-  color: #000;
-}
-
-.counter-strike {
-  position: absolute;
-  left: -2px;
-  right: -2px;
-  top: 52%;
-  height: 1.5px;
-  background: #1d2a6b;
-  transform: rotate(-4deg);
-}
-
-.recount {
-  color: #1d2a6b;
-  font-size: 13px;
 }
 
 .routing {
@@ -433,21 +344,16 @@ body.memo-home {
     --h3: 11px;
     --h4: 10px;
     --small: 10px;
-    --counter: 10px;
   }
   .only-narrow { display: contents; }
   .only-wide { display: none; }
   .content { padding: 22px 14px 26px 34px; }
-  .note-file { left: 4px; top: 150px; font-size: 13px; }
-  .note-check { left: 18px; top: 420px; font-size: 12px; }
   .seal { width: 60px; height: 60px; }
   .letterhead-text { flex: 1 1 100%; order: 3; }
   .letterhead-date { min-width: 70px; margin-left: auto; }
   .memo-head { grid-template-columns: 64px 1fr; }
   .bracket-slot { margin-left: -30px; }
-  .bracket, .bracket-svg { height: 70px; }
-  .bracket-svg.only-wide { display: none; }
-  .bracket-svg.only-narrow { display: block; }
+  .bracket { height: 78px; }
   .routing-slip { min-width: 150px; }
   .footer-left { font-size: 9px; }
   .dr { font-size: 18px; }
@@ -533,3 +439,92 @@ html.typing-pending .memo .sheet {
   background-size: 14.4px 954px;
   }
 }
+
+/* Redacted dates */
+.date-value { display:inline-block; white-space:nowrap; letter-spacing:.02em; }
+.redaction.date-redaction {
+ display:inline-block; position:relative; width:1.25em; height:.82em;
+ background:#0b0b0b; vertical-align:-.04em; margin-left:.06em;
+ clip-path:polygon(0.8% 0.0%, 1.8% 14.3%, 2.3% 28.6%, 1.5% 42.9%, 1.0% 57.1%, 0.6% 71.4%, 0.5% 85.7%, 0.6% 100.0%, 0% 0%, 98.4% 0.0%, 98.1% 14.3%, 94.1% 28.6%, 93.3% 42.9%, 93.1% 57.1%, 98.4% 71.4%, 96.3% 85.7%, 99.1% 100.0%, 0% 100%); box-shadow:inset 0 0 0 1px rgba(0,0,0,.9);
+}
+
+/* Later amendments typed on a different machine. */
+@font-face {
+ font-family:"Cutive Amendment";
+ src:url("../assets/fonts/cutive-amendment.woff2") format("woff2");
+ font-style:normal; font-weight:400; font-display:swap;
+}
+.typed-edit {
+ font-family:"Cutive Amendment", "American Typewriter", serif;
+ font-size:14px; font-weight:400; letter-spacing:0; line-height:1.45;
+ position:relative; top:-1px; left:2px;
+ transform:rotate(-.35deg); transform-origin:left center;
+}
+.typed-edit.blue { color:#293e70; }
+.typed-edit.red { color:#a64b43; transform:rotate(.3deg); }
+.amendment {
+ display:block; width:fit-content; max-width:calc(100% - 16px);
+ margin:0 0 12px 24px; padding-left:3px;
+}
+.inline-edit { display:inline-block; font-size:12px; line-height:1; left:1px; }
+.bracket { height:80px; }
+.typed-bracket {
+ display:flex; flex-direction:column; justify-content:space-between;
+ height:80px; font-size:15px; line-height:.8; white-space:pre;
+}
+.bracket-label { left:3px; }
+.circled-s { line-height:1.2; transform:rotate(.3deg); }
+.routing-slip { border-color:#293e70; color:#293e70; }
+.routing-slip .routing-title {
+ font-family:"Cutive Amendment", "American Typewriter", serif;
+ font-size:11px; color:#293e70;
+}
+.routing-lines { font-size:14px; line-height:1.45; }
+.routing-lines > div:nth-child(even) { left:4px; top:0; transform:rotate(.25deg); }
+.overstrike { display:inline-grid; vertical-align:baseline; }
+.overstrike > span { grid-area:1/1; }
+.overstrike-x { text-align:center; }
+@media (max-width:559px) {
+ .typed-edit { font-size:12px; }
+ .amendment { margin-left:8px; max-width:calc(100% - 12px); }
+ .bracket, .typed-bracket { height:78px; }
+ .bracket-block { flex-wrap:wrap; }
+}
+
+.redaction.clock-redaction { width:2.8em; }
+.bracket-slot { margin-left:-70px; width:66px; flex:0 0 66px; }
+.bracket { justify-content:flex-end; gap:2px; }
+.bracket-label { font-size:11px; left:0; line-height:1; }
+.typed-bracket { position:relative; top:0; left:0; font-size:11px; line-height:1; letter-spacing:-.08em; }
+.typed-bracket > span:nth-child(2), .typed-bracket > span:nth-child(3) { display:block; }
+.typed-edit { word-spacing:0; }
+@media (max-width:559px) {
+ .bracket-block { flex-direction:column; align-items:flex-start; gap:3px; }
+ .bracket-slot { margin-left:0; width:auto; flex:0 0 auto; padding:0; }
+ .bracket { height:auto; justify-content:flex-start; }
+ .typed-bracket { display:none; }
+ .bracket-label::before { content:"["; }
+ .bracket-label::after { content:"]"; }
+}
+
+@media (min-width:560px) {
+ .bracket-slot { margin-left:-76px; width:68px; flex:0 0 68px; }
+ .bracket-label { font-size:12px; }
+ .typed-bracket { font-size:12px; }
+}
+.circled-s { font-size:15px; }
+.typed-edit { -webkit-text-stroke:.15px currentColor; }
+
+.overstrike { margin:0 .3em 0 .15em; }
+.routing-lines > div:nth-child(even) { left:2px; }
+.routing-slip { min-width:0; }
+@media (min-width:560px) {
+ .typed-bracket {
+   font-size:14px; line-height:12px; letter-spacing:-.12em;
+   justify-content:space-between; margin-right:4px;
+ }
+ .typed-bracket > span { display:block; white-space:nowrap; }
+ .bracket-slot { margin-left:-84px; width:76px; flex-basis:76px; }
+ .bracket { gap:4px; }
+}
+.seal > rect { transform:translateY(-.6px); }
