@@ -77,46 +77,6 @@
     }
   }
 
-  var TYPE = "'Courier New', Courier, 'Nimbus Mono PS', monospace";
-  var WORN = { e: -0.05, t: 0.04 };
-  function twNumber(text) {
-    var out = '<span class="tw" style="font-family:' + TYPE + ';font-size:12px;letter-spacing:0em;font-weight:400;color:#000">';
-    var parts = String(text).split(" ");
-    parts.forEach(function (word, wi) {
-      out += '<span data-tw-word="" style="position:relative;white-space:nowrap">';
-      Array.from(word).forEach(function (ch) {
-        var dy = WORN[ch] || 0;
-        if (dy) out += '<span style="position:relative;top:' + dy + 'em">' + ch + "</span>";
-        else out += ch;
-      });
-      out += "</span>";
-      if (wi < parts.length - 1) out += " ";
-    });
-    out += "</span>";
-    return out;
-  }
-
-  var counter = document.getElementById("counter");
-  if (counter) {
-    var vals = [4182];
-    function render() {
-      counter.innerHTML = vals.map(function (v, i) {
-        var last = i === vals.length - 1;
-        return '<span class="counter-val">' + twNumber(String(v).padStart(6, "0")) +
-          (last ? "" : '<span aria-hidden="true" class="counter-strike"></span>') +
-          "</span>";
-      }).join("");
-    }
-    function tick() {
-      var last = vals[vals.length - 1];
-      var next = Math.random() < 0.3 ? Math.max(1, last - (1 + Math.floor(Math.random() * 12))) : last + 1 + Math.floor(Math.random() * 3);
-      vals = vals.concat([next]);
-      if (vals.length > 4) vals = vals.slice(vals.length - 4);
-      render();
-      window.setTimeout(tick, 1800 + Math.random() * 2200);
-    }
-    window.setTimeout(tick, 2000);
-  }
 })();
 
 (function () {
@@ -186,12 +146,11 @@
       if (kind === "text") return;
       if (!el.getClientRects().length) return;
     }
-    var vertical = !!el.closest(".margin-note");
     items.push({
       el: el,
       kind: kind,
       x: rect.left,
-      y: vertical ? rect.top + 6 : rect.top + rect.height / 2,
+      y: rect.top + rect.height / 2,
       top: rect.top
     });
   }
@@ -234,8 +193,6 @@
             add(el, "block");
           } else if (el.parentElement && el.parentElement.hasAttribute("data-tw-word") && el.querySelector('[aria-hidden="true"]')) {
             add(el, "text");
-          } else if (el.id === "counter") {
-            add(el, "block");
           } else {
             walk(el);
           }
@@ -246,8 +203,6 @@
 
     var chars = [];
     var index = sheet.querySelector(".index");
-    var notes = sheet.querySelectorAll(".margin-note svg");
-    Array.prototype.forEach.call(notes, function (note) { add(note, "block"); });
     walk(content);
 
     // Measure wrapped characters in one batch.
