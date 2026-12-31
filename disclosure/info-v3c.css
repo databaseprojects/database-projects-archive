@@ -116,6 +116,7 @@ strong{font-weight:400}
 .check-box{font:inherit;color:#171717}
 .assignments-list a,.correspondence-link{color:#171717;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .correspondence-link{font-family:"Courier Prime","Courier New",Courier,monospace;font-size:13.5px;line-height:1.55;text-transform:uppercase}
+.name-email-link,.name-email-link:visited{color:inherit;font:inherit;letter-spacing:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(23,23,23,.4)}
 .correspondence-sub{display:block;font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:#555;margin-top:.25rem}
 .sig-line{font-size:13.5px;margin:0}
 .sig-hash{font-size:11px;color:#555;margin:.15rem 0 0}
