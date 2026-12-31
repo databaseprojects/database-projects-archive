@@ -853,7 +853,7 @@
   });
   setInk(currentInk(), false);
 
-  fetch('data/stamps.json?v=20261230j').then(function (r) { return r.json(); }).then(function (data) {
+  fetch('data/stamps.json?v=20261230k').then(function (r) { return r.json(); }).then(function (data) {
     stamps = data;
     fillSets();
     fill(cat, Array.from(new Set(data.map(function (s) { return s.category; }))).sort());
