@@ -1,0 +1,8 @@
+/* Selected technical-manual treatments; other artifacts retain their own formats. */
+@font-face{font-family:"TM Oswald";src:url("../assets/fonts/tm-oswald.woff2") format("woff2");font-weight:200 700;font-style:normal;font-display:swap}
+/* Light influence only: retain the home bulletin's typewritten layout. */
+body.memo-home .bulletin-title .tw{font-family:"TM Oswald",sans-serif!important;font-weight:700!important;letter-spacing:.08em!important;text-decoration:none!important;font-size:calc(var(--h1) * 1.35)!important}
+body.memo-home .tm-home-stamp{display:flex;justify-content:flex-end;margin:.8rem 3% .8rem 0}
+body.memo-home .tm-home-stamp img{display:block;width:166px;max-width:70%;height:auto;mix-blend-mode:multiply}
+body.memo-home .distribution{border-top:1px solid #555;padding-top:.7rem}
+@media(max-width:600px){body.memo-home .tm-home-stamp img{width:145px}}
